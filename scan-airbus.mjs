@@ -6,7 +6,6 @@ const HEXDB_URL = "https://hexdb.io/api/v1/aircraft";
 const BSKY_FEED_URL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed";
 const OUTPUT_FILE = "deliveries-december.json";
 
-// Paramètres du compteur annuel Airbus 2026
 const BASELINE_BEFORE_DEC = 709;
 const ANNUAL_TARGET = 870;
 const DEC_START_ISO = "2026-12-01T00:00:00.000Z";
@@ -22,46 +21,66 @@ const ZONES = [
   { code: "MOB", label: "Mobile (BFM)", lamin: 30.50, lomin: -88.25, lamax: 30.80, lomax: -87.90 },
 ];
 
-function loadStore() {
-  if (!fs.existsSync(OUTPUT_FILE)) {
-    return {
-      updatedAt: null,
-      counter: {},
-      decemberDeliveriesByMsn: {},
-      quota: { day: new Date().toISOString().slice(0, 10), usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP },
-      icaoMetaCache: {},
-      aircraftByIcao: {},
-      transitions: [],
-      latestActiveSnapshots: [],
-    };
-  }
-  const parsed = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
-  if (!parsed.icaoMetaCache) parsed.icaoMetaCache = {};
-  if (!parsed.decemberDeliveriesByMsn) parsed.decemberDeliveriesByMsn = {};
-  if (!parsed.counter) parsed.counter = {};
-  return parsed;
+function createEmptyStore() {
+  return {
+    updatedAt: null,
+    counter: {},
+    decemberDeliveriesByMsn: {},
+    quota: {
+      day: new Date().toISOString().slice(0, 10),
+      usedToday: 0,
+      dailyLimit: DAILY_REQUEST_LIMIT,
+      safeCap: DAILY_SAFE_CAP,
+    },
+    icaoMetaCache: {},
+    aircraftByIcao: {},
+    transitions: [],
+    latestActiveSnapshots: [],
+    totalTrackedAircraft: 0,
+  };
 }
 
-function parseDeliveryPost(text, createdAt, uri) {
+function loadStore() {
+  if (!fs.existsSync(OUTPUT_FILE)) {
+    return createEmptyStore();
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
+    if (!parsed.icaoMetaCache) parsed.icaoMetaCache = {};
+    if (!parsed.decemberDeliveriesByMsn) parsed.decemberDeliveriesByMsn = {};
+    if (!parsed.aircraftByIcao) parsed.aircraftByIcao = {};
+    if (!Array.isArray(parsed.transitions)) parsed.transitions = [];
+    if (!Array.isArray(parsed.latestActiveSnapshots)) parsed.latestActiveSnapshots = [];
+    if (!parsed.counter) parsed.counter = {};
+    return parsed;
+  } catch (err) {
+    console.warn("Fichier JSON existant illisible, réinitialisation :", err.message);
+    return createEmptyStore();
+  }
+}
+
+function parseDeliveryPost(text, createdAt, uri, actor) {
   const raw = String(text || "");
-  // Uniquement les vols de livraison confirmés (on exclut les First Flight / Test Flight / CAF)
-  const isDelivery = /\b(delivery\s*flight|delivered|#delivery)\b/i.test(raw);
-  const isTestOnly = /\b(first\s*flight|test\s*flight|customer\s*acceptance|caf|taxi\s*check|rto)\b/i.test(raw);
+
+  // Détecte les annonces de livraison confirmées
+  const isDelivery = /(?:^|\s|#|\[)(?:delivery|delivered)(?:\s*flight|\s*:|\s*\]|\b)/i.test(raw);
+  // Exclut les vols d'essais purs (First Flight, Test Flight, CAF, RTO)
+  const isTestOnly = /\b(first\s*flight|test\s*flight|customer\s*acceptance|caf\b|taxi\s*check|rto\b)\b/i.test(raw);
   if (!isDelivery || isTestOnly) return null;
 
   const msnMatch = raw.match(/\bMSN\s*[:#-]?\s*(\d{3,5})\b/i);
   const typeMatch = raw.match(/\b(A319(?:-\d{3}|neo)?|A320(?:-\d{3}|neo)?|A321(?:-\d{3}|neo|XLR|LR)?|A330(?:-\d{3}|neo)?|A350(?:-\d{3}|F|ULR)?|A220(?:-\d{3})?|BCS[13])\b/i);
   const routeMatch = raw.match(/\b([A-Z]{3})\s*(?:->|→|–|-|to)\s*([A-Z]{3})\b/);
-  const regs = raw.match(/\b(?:[A-Z]{1,2}-[A-Z0-9]{3,4}|N\d{1,5}[A-Z]{0,2}|JA\d{2,4}[A-Z]{0,2}|B-\d{4}[A-Z0-9]?|HL\d{4})\b/g) || [];
+  const regs = raw.match(/\b(?:[A-Z]{1,2}-[A-Z0-9]{2,5}|N\d{1,5}[A-Z]{0,2}|JA\d{2,4}[A-Z]{0,2}|B-\d{4}[A-Z0-9]?|HL\d{4})\b/g) || [];
 
   const msn = msnMatch ? msnMatch[1] : "";
-  const uniqueKey = msn ? `MSN-${msn}` : (regs[regs.length - 1] || "");
+  const finalReg = regs.length ? regs[regs.length - 1].toUpperCase() : "";
+  const uniqueKey = msn ? `MSN-${msn}` : (finalReg ? `REG-${finalReg}` : "");
   if (!uniqueKey) return null;
 
   const rkey = String(uri || "").split("/").pop();
-  const postUrl = rkey ? `https://bsky.app/profile/aviation.flights/post/${rkey}` : "";
+  const postUrl = rkey ? `https://bsky.app/profile/${actor}/post/${rkey}` : "";
 
-  // Nettoyer le texte pour afficher compagnie / détails lisibles
   const cleanSummary = raw
     .replace(/https?:\/\/\S+/g, "")
     .replace(/#[A-Za-z0-9_]+/g, "")
@@ -72,7 +91,7 @@ function parseDeliveryPost(text, createdAt, uri) {
     key: uniqueKey,
     msn: msn || "—",
     type: typeMatch ? typeMatch[1].toUpperCase() : "Airbus",
-    registrations: [...new Set(regs)].join(" → ") || "—",
+    registrations: [...new Set(regs.map((r) => r.toUpperCase()))].join(" → ") || "—",
     route: routeMatch ? `${routeMatch[1]} → ${routeMatch[2]}` : "—",
     deliveredAt: createdAt,
     summary: cleanSummary,
@@ -80,53 +99,86 @@ function parseDeliveryPost(text, createdAt, uri) {
   };
 }
 
-async function syncDecemberDeliveries(store) {
+async function syncFromBskyActor(actor, store) {
   let cursor = null;
   let pages = 0;
   let reachedBeforeDec = false;
+  let scannedPosts = 0;
+  let oldestSeen = "";
 
-  try {
-    while (pages < 18 && !reachedBeforeDec) {
-      const url = new URL(BSKY_FEED_URL);
-      url.searchParams.set("actor", "aviation.flights");
-      url.searchParams.set("filter", "posts_no_replies");
-      url.searchParams.set("limit", "100");
-      if (cursor) url.searchParams.set("cursor", cursor);
+  while (pages < 35 && !reachedBeforeDec) {
+    const url = new URL(BSKY_FEED_URL);
+    url.searchParams.set("actor", actor);
+    url.searchParams.set("filter", "posts_no_replies");
+    url.searchParams.set("limit", "100");
+    if (cursor) url.searchParams.set("cursor", cursor);
 
-      const res = await fetch(url.toString(), { headers: { Accept: "application/json" } });
-      if (!res.ok) {
-        console.warn(`Sync livraisons décembre interrompue (${res.status})`);
+    const res = await fetch(url.toString(), { headers: { Accept: "application/json" } });
+    if (!res.ok) {
+      console.warn(`Flux ${actor} indisponible (HTTP ${res.status})`);
+      return { ok: false, scannedPosts, oldestSeen };
+    }
+
+    const data = await res.json();
+    const feed = Array.isArray(data.feed) ? data.feed : [];
+    if (feed.length === 0) break;
+
+    for (const item of feed) {
+      if (item.reason) continue;
+      const record = item.post?.record;
+      const createdAt = record?.createdAt || "";
+      if (!createdAt) continue;
+
+      scannedPosts += 1;
+      oldestSeen = createdAt;
+
+      if (createdAt < DEC_START_ISO) {
+        reachedBeforeDec = true;
         break;
       }
 
-      const data = await res.json();
-      const feed = Array.isArray(data.feed) ? data.feed : [];
-      if (feed.length === 0) break;
+      const parsed = parseDeliveryPost(record.text, createdAt, item.post?.uri, actor);
+      if (parsed) {
+        const finalReg = parsed.registrations !== "—"
+          ? parsed.registrations.split(" → ").pop().trim()
+          : "";
 
-      for (const item of feed) {
-        if (item.reason) continue; // Ignorer les reposts
-        const record = item.post?.record;
-        const createdAt = record?.createdAt || "";
-        if (!createdAt) continue;
+        // Déduplication : évite de compter deux fois un avion déjà importé (via REG-xxx ou MSN-xxx)
+        const existingEntry = Object.values(store.decemberDeliveriesByMsn).find(
+          (e) =>
+            e.key === parsed.key ||
+            (finalReg && String(e.registrations || "").toUpperCase().includes(finalReg))
+        );
 
-        if (createdAt < DEC_START_ISO) {
-          reachedBeforeDec = true;
-          break;
-        }
-
-        const parsed = parseDeliveryPost(record.text, createdAt, item.post?.uri);
-        if (parsed && !store.decemberDeliveriesByMsn[parsed.key]) {
+        if (!existingEntry) {
           store.decemberDeliveriesByMsn[parsed.key] = parsed;
+        } else if (existingEntry.msn === "—" && parsed.msn !== "—") {
+          existingEntry.msn = parsed.msn;
         }
       }
-
-      cursor = data.cursor || null;
-      if (!cursor) break;
-      pages += 1;
-      await new Promise((r) => setTimeout(r, 200));
     }
-  } catch (err) {
-    console.warn("Erreur lors du rattrapage des livraisons décembre :", err.message);
+
+    cursor = data.cursor || null;
+    if (!cursor) break;
+    pages += 1;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+
+  return { ok: true, scannedPosts, oldestSeen };
+}
+
+async function syncDecemberDeliveries(store) {
+  const candidates = ["aviation.flights", "aviation-flights.bsky.social"];
+  for (const actor of candidates) {
+    try {
+      const result = await syncFromBskyActor(actor, store);
+      if (result.ok && result.scannedPosts > 0) {
+        console.log(`Sync ${actor} : ${result.scannedPosts} posts lus (jusqu'au ${result.oldestSeen || "n/a"}).`);
+        return;
+      }
+    } catch (err) {
+      console.warn(`Erreur sync ${actor} :`, err.message);
+    }
   }
 }
 
@@ -232,6 +284,7 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
   const reg = normAlnum(meta?.registration);
   const cleanMsn = normAlnum(meta?.msn);
 
+  // Règle commune (TLS, TIA, MOB et base HAM/MIR) : AIB..., F-Wxxx (FW...), ou numéro MSN
   const baseCallsignMatch =
     Boolean(cs) &&
     (cs.startsWith("AIB") ||
@@ -239,11 +292,13 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
       (cleanMsn && cs.startsWith(cleanMsn)) ||
       /^\d{4,5}[A-Z0-9]*$/.test(cs));
 
+  // HAM (XFW) : accepte également D-Axxx (DA...)
   if (zoneCode === "HAM") {
     const dAMatch = cs.startsWith("DA") || reg.startsWith("DA");
     return baseCallsignMatch || dAMatch;
   }
 
+  // MIR (YMX) : accepte également C-Fxxx (CF...) + callsign ABK + appareil A220 (BCS3)
   if (zoneCode === "MIR") {
     const mirSpecificMatch =
       (reg.startsWith("CF") || cs.startsWith("CF")) &&
@@ -262,6 +317,7 @@ function isAirbusOwner(zoneCode, callsign, meta) {
 
   if (owner) return owner.includes("AIRBUS");
 
+  // Repli si hexdb n'a pas encore enregistré le propriétaire de l'appareil neuf
   if (reg.startsWith("FW") || cs.startsWith("AIB") || cs.startsWith("FW")) return true;
   if (zoneCode === "HAM" && (reg.startsWith("DA") || cs.startsWith("DA"))) return true;
   if (zoneCode === "MIR" && (reg.startsWith("CF") || cs.startsWith("CF")) && cs.startsWith("ABK") && isA220Bcs3(meta)) {
@@ -276,8 +332,13 @@ async function fetchZoneStates(zone, token) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(url, { headers });
-  if (res.status === 429) return [];
-  if (!res.ok) throw new Error(`Erreur OpenSky ${zone.code} (${res.status})`);
+  if (res.status === 429) {
+    console.warn(`Rate limit 429 sur ${zone.code}`);
+    return [];
+  }
+  if (!res.ok) {
+    throw new Error(`Erreur OpenSky ${zone.code} (${res.status})`);
+  }
 
   const data = await res.json();
   return Array.isArray(data.states) ? data.states : [];
@@ -292,7 +353,7 @@ async function main() {
     store.quota = { day: today, usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP };
   }
 
-  // 1. Rattrapage et mise à jour des livraisons confirmées depuis le 1er décembre 2026
+  // 1. Synchronisation des livraisons confirmées et mise à jour du compteur 709 -> 870
   await syncDecemberDeliveries(store);
   computeCounter(store, nowIso);
 
@@ -301,7 +362,10 @@ async function main() {
   const activeSnapshots = [];
 
   for (const zone of ZONES) {
-    if (store.quota.usedToday + 1 > DAILY_SAFE_CAP) break;
+    if (store.quota.usedToday + 1 > DAILY_SAFE_CAP) {
+      console.warn(`Plafond journalier atteint (${DAILY_SAFE_CAP}/${DAILY_REQUEST_LIMIT}).`);
+      break;
+    }
 
     store.quota.usedToday += 1;
     const states = await fetchZoneStates(zone, token);
@@ -323,7 +387,9 @@ async function main() {
       const validFilter = matchesZoneAirbusFilter(zone.code, callsign, meta);
       const validCompany = isAirbusOwner(zone.code, callsign, meta);
 
-      if (!alreadyTracked && (!validFilter || !validCompany)) continue;
+      if (!alreadyTracked && (!validFilter || !validCompany)) {
+        continue;
+      }
 
       if (!alreadyTracked) {
         store.aircraftByIcao[icao24] = {
@@ -394,7 +460,9 @@ async function main() {
   store.totalTrackedAircraft = Object.keys(store.aircraftByIcao).length;
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(store, null, 2), "utf8");
-  console.log(`Compteur Airbus 2026 : ${store.counter.ytdDelivered}/${ANNUAL_TARGET} (${store.counter.decemberDelivered} en déc., reste ${store.counter.remainingToTarget}).`);
+  console.log(
+    `Somme décembre : ${store.counter.decemberDelivered} | Total 2026 : ${store.counter.ytdDelivered}/${ANNUAL_TARGET} | Manquants : ${store.counter.remainingToTarget}`
+  );
 }
 
 main().catch((err) => {
