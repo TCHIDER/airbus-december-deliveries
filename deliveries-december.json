@@ -1,0 +1,469 @@
+{
+  "updatedAt": "2026-12-14T18:00:35.411Z",
+  "quota": {
+    "day": "2026-12-14",
+    "usedToday": 5,
+    "dailyLimit": 4000,
+    "safeCap": 3950
+  },
+  "aircraftByIcao": {
+    "39348e": {
+      "icao24": "39348e",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "",
+      "callsignHistory": [],
+      "airborneSeen": false
+    },
+    "38107a": {
+      "icao24": "38107a",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "4Y13790",
+      "callsignHistory": [
+        "4Y13790"
+      ],
+      "airborneSeen": false
+    },
+    "38293a": {
+      "icao24": "38293a",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "",
+      "callsignHistory": [],
+      "airborneSeen": false
+    },
+    "88822f": {
+      "icao24": "88822f",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "AIB08AE3",
+      "callsignHistory": [
+        "AIB08AE3"
+      ],
+      "airborneSeen": false
+    },
+    "38a6fb": {
+      "icao24": "38a6fb",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "FWXWB",
+      "callsignHistory": [
+        "FWXWB"
+      ],
+      "airborneSeen": false
+    },
+    "388c7b": {
+      "icao24": "388c7b",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "FWZFB",
+      "callsignHistory": [
+        "FWZFB"
+      ],
+      "airborneSeen": false
+    },
+    "389e1b": {
+      "icao24": "389e1b",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "FWZNA",
+      "callsignHistory": [
+        "FWZNA"
+      ],
+      "airborneSeen": false
+    },
+    "392da3": {
+      "icao24": "392da3",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "TJT1518",
+      "callsignHistory": [
+        "TJT1518"
+      ],
+      "airborneSeen": false
+    },
+    "3c17db": {
+      "icao24": "3c17db",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "13500R8B",
+      "callsignHistory": [
+        "13500R8B"
+      ],
+      "airborneSeen": false
+    },
+    "3c1a6b": {
+      "icao24": "3c1a6b",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "AIB3207",
+      "callsignHistory": [
+        "AIB3207"
+      ],
+      "airborneSeen": false
+    },
+    "38087a": {
+      "icao24": "38087a",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "13471R7B",
+      "callsignHistory": [
+        "13471R7B"
+      ],
+      "airborneSeen": false
+    },
+    "39e686": {
+      "icao24": "39e686",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "AFR47CD",
+      "callsignHistory": [
+        "AFR47CD"
+      ],
+      "airborneSeen": false
+    },
+    "c08193": {
+      "icao24": "c08193",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "3096R12C",
+      "callsignHistory": [
+        "3096R12C"
+      ],
+      "airborneSeen": false
+    },
+    "4baa6d": {
+      "icao24": "4baa6d",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "THY6WM",
+      "callsignHistory": [
+        "THY6WM"
+      ],
+      "airborneSeen": false
+    },
+    "3c1cc6": {
+      "icao24": "3c1cc6",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "",
+      "callsignHistory": [],
+      "airborneSeen": false
+    },
+    "48ad10": {
+      "icao24": "48ad10",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "LOT3JK",
+      "callsignHistory": [
+        "LOT3JK"
+      ],
+      "airborneSeen": false
+    },
+    "4d2204": {
+      "icao24": "4d2204",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "VCJ55J",
+      "callsignHistory": [
+        "VCJ55J"
+      ],
+      "airborneSeen": false
+    },
+    "3c41d3": {
+      "icao24": "3c41d3",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "",
+      "callsignHistory": [],
+      "airborneSeen": false
+    },
+    "a77ed4": {
+      "icao24": "a77ed4",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "MOB",
+      "lastZone": "MOB",
+      "lastCallsign": "N582RG",
+      "callsignHistory": [
+        "N582RG"
+      ],
+      "airborneSeen": false
+    },
+    "a74269": {
+      "icao24": "a74269",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "MOB",
+      "lastZone": "MOB",
+      "lastCallsign": "N567RG",
+      "callsignHistory": [
+        "N567RG"
+      ],
+      "airborneSeen": false
+    },
+    "a37714": {
+      "icao24": "a37714",
+      "firstSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "firstZone": "MOB",
+      "lastZone": "MOB",
+      "lastCallsign": "N322PS",
+      "callsignHistory": [
+        "N322PS"
+      ],
+      "airborneSeen": false
+    }
+  },
+  "transitions": [],
+  "latestActiveSnapshots": [
+    {
+      "zone": "TLS",
+      "icao24": "39348e",
+      "callsign": "",
+      "lat": 43.6296,
+      "lon": 1.3719,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "38107a",
+      "callsign": "4Y13790",
+      "lat": 43.6165,
+      "lon": 1.3599,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "38293a",
+      "callsign": "",
+      "lat": 43.6182,
+      "lon": 1.3637,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "88822f",
+      "callsign": "AIB08AE3",
+      "lat": 43.6493,
+      "lon": 1.3556,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "38a6fb",
+      "callsign": "FWXWB",
+      "lat": 43.6161,
+      "lon": 1.3643,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "388c7b",
+      "callsign": "FWZFB",
+      "lat": 43.6318,
+      "lon": 1.3519,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "389e1b",
+      "callsign": "FWZNA",
+      "lat": 43.6205,
+      "lon": 1.364,
+      "onGround": true,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "392da3",
+      "callsign": "TJT1518",
+      "lat": 43.6272,
+      "lon": 1.3772,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c17db",
+      "callsign": "13500R8B",
+      "lat": 53.544,
+      "lon": 9.8223,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1a6b",
+      "callsign": "AIB3207",
+      "lat": 53.5441,
+      "lon": 9.8216,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "38087a",
+      "callsign": "13471R7B",
+      "lat": 53.5314,
+      "lon": 9.8335,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "39e686",
+      "callsign": "AFR47CD",
+      "lat": 53.632,
+      "lon": 10.0025,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "c08193",
+      "callsign": "3096R12C",
+      "lat": 53.5321,
+      "lon": 9.839,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "4baa6d",
+      "callsign": "THY6WM",
+      "lat": 53.5728,
+      "lon": 9.8711,
+      "onGround": true,
+      "geoAltitude": 1165.86,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1cc6",
+      "callsign": "",
+      "lat": 53.5384,
+      "lon": 9.822,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "48ad10",
+      "callsign": "LOT3JK",
+      "lat": 53.6293,
+      "lon": 10.003,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "4d2204",
+      "callsign": "VCJ55J",
+      "lat": 53.627,
+      "lon": 9.9871,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c41d3",
+      "callsign": "",
+      "lat": 53.6264,
+      "lon": 10.0026,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "MOB",
+      "icao24": "a77ed4",
+      "callsign": "N582RG",
+      "lat": 30.5165,
+      "lon": -87.9398,
+      "onGround": true,
+      "geoAltitude": 251.46,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "MOB",
+      "icao24": "a74269",
+      "callsign": "N567RG",
+      "lat": 30.6622,
+      "lon": -87.9261,
+      "onGround": true,
+      "geoAltitude": 883.92,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    },
+    {
+      "zone": "MOB",
+      "icao24": "a37714",
+      "callsign": "N322PS",
+      "lat": 30.6823,
+      "lon": -88.1845,
+      "onGround": true,
+      "geoAltitude": 944.88,
+      "seenAt": "2026-12-14T18:00:35.411Z"
+    }
+  ],
+  "totalTrackedAircraft": 21
+}
