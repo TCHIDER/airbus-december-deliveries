@@ -1,317 +1,201 @@
 {
-  "updatedAt": "2026-12-14T19:01:17.751Z",
+  "updatedAt": "2026-12-14T19:14:44.107Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
     "decemberTarget": 161,
-    "decemberDelivered": 0,
-    "ytdDelivered": 709,
-    "remainingToTarget": 161,
-    "annualProgressPct": 81.5,
-    "decProgressPct": 0,
+    "decemberDelivered": 32,
+    "ytdDelivered": 741,
+    "remainingToTarget": 129,
+    "annualProgressPct": 85.2,
+    "decProgressPct": 19.9,
     "dayOfMonth": 14,
     "remainingDaysInDec": 18,
-    "actualDailyPace": 0,
-    "requiredDailyPace": 8.94
+    "actualDailyPace": 2.29,
+    "requiredDailyPace": 7.17
   },
-  "decemberDeliveriesByMsn": {},
-  "quota": {
-    "day": "2026-12-14",
-    "usedToday": 5,
-    "dailyLimit": 4000,
-    "safeCap": 3950
-  },
-  "icaoMetaCache": {
-    "395184": {
-      "checkedAt": "2026-12-14T19:01:21.493Z",
-      "owner": "Twin Jet",
-      "registration": "F-GUME",
-      "type": "1900 D",
-      "msn": ""
+  "decemberDeliveriesByMsn": {
+    "REG-N74756": {
+      "key": "REG-N74756",
+      "msn": "—",
+      "type": "A321NX",
+      "registrations": "N74756",
+      "airline": "United Airlines",
+      "route": "TLS → United Airlines",
+      "deliveredAt": "2026-12-14T15:35:42.000Z",
+      "summary": "On delivery to United Airlines is Airbus A321NX, N74756, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2132499780974919761"
     },
-    "39de55": {
-      "checkedAt": "2026-12-14T19:01:20.374Z",
-      "owner": "",
-      "registration": "F-HXSV",
-      "type": "A-320NEO",
-      "msn": ""
+    "REG-HB-IFB": {
+      "key": "REG-HB-IFB",
+      "msn": "—",
+      "type": "A350-900",
+      "registrations": "HB-IFB",
+      "airline": "Swiss",
+      "route": "TLS → Swiss",
+      "deliveredAt": "2026-12-14T15:33:04.000Z",
+      "summary": "On delivery to Swiss is Airbus A350-900, HB-IFB, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2132499119243436032"
     },
-    "38293a": {
-      "checkedAt": "2026-12-14T19:01:20.634Z",
-      "owner": "",
-      "registration": "F-WWYK",
-      "type": "A332",
-      "msn": ""
+    "REG-HZ-RXFA": {
+      "key": "REG-HZ-RXFA",
+      "msn": "—",
+      "type": "A321NX",
+      "registrations": "HZ-RXFA",
+      "airline": "Riyadh Air",
+      "route": "XFW → Riyadh Air",
+      "deliveredAt": "2026-12-14T11:31:04.000Z",
+      "summary": "On delivery to Riyadh Air is Airbus A321NX, HZ-RXFA, from Hamburg",
+      "postUrl": "https://x.com/NikPhillips666/status/2132438217874125176"
     },
-    "88822f": {
-      "checkedAt": "2026-12-14T19:01:20.898Z",
-      "owner": "",
-      "registration": "",
-      "type": "",
-      "msn": ""
+    "REG-B-32UD": {
+      "key": "REG-B-32UD",
+      "msn": "—",
+      "type": "A320N",
+      "registrations": "B-32UD",
+      "airline": "China Express Airlines",
+      "route": "TLS → China Express Airlines",
+      "deliveredAt": "2026-12-13T13:48:06.000Z",
+      "summary": "On delivery to China Express Airlines is Airbus A320N, B-32UD, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2132110314238087535"
     },
-    "388c7b": {
-      "checkedAt": "2026-12-14T19:01:21.191Z",
-      "owner": "",
-      "registration": "F-WZFB",
-      "type": "A-350-900",
-      "msn": ""
+    "REG-B-32T1": {
+      "key": "REG-B-32T1",
+      "msn": "—",
+      "type": "A320N",
+      "registrations": "B-32T1",
+      "airline": "China Express Airlines",
+      "route": "TLS → China Express Airlines",
+      "deliveredAt": "2026-12-13T13:47:33.000Z",
+      "summary": "On delivery to China Express Airlines is Airbus A320N, B-32T1, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2132110178699121047"
     },
-    "389e1b": {
-      "checkedAt": "2026-12-14T19:01:21.805Z",
-      "owner": "",
-      "registration": "F-WZNA",
-      "type": "A-350-900",
-      "msn": ""
+    "REG-C-GXBS": {
+      "key": "REG-C-GXBS",
+      "msn": "—",
+      "type": "A321NY(XLR)",
+      "registrations": "C-GXBS",
+      "airline": "Air Canada",
+      "route": "XFW → Air Canada",
+      "deliveredAt": "2026-12-12T13:24:28.000Z",
+      "summary": "On delivery to Air Canada is Airbus A321NY(XLR), C-GXBS, from Hamburg",
+      "postUrl": "https://x.com/NikPhillips666/status/2131741981592203370"
     },
-    "3c17ca": {
-      "checkedAt": "2026-12-14T19:01:22.723Z",
-      "owner": "",
-      "registration": "D-AYAF",
-      "type": "A-321NEO",
-      "msn": ""
+    "REG-VT-NHY": {
+      "key": "REG-VT-NHY",
+      "msn": "—",
+      "type": "A321NX",
+      "registrations": "VT-NHY",
+      "airline": "IndiGo",
+      "route": "XFW → IndiGo",
+      "deliveredAt": "2026-12-12T13:22:01.000Z",
+      "summary": "On delivery to IndiGo is Airbus A321NX, VT-NHY, from Hamburg",
+      "postUrl": "https://x.com/NikPhillips666/status/2131741363557544419"
     },
-    "3c17db": {
-      "checkedAt": "2026-12-14T19:01:23.003Z",
-      "owner": "",
-      "registration": "D-AYAW",
-      "type": "A-321NEO",
-      "msn": ""
+    "REG-PR-ANR": {
+      "key": "REG-PR-ANR",
+      "msn": "—",
+      "type": "A330-900",
+      "registrations": "PR-ANR",
+      "airline": "Azul",
+      "route": "TLS → Azul",
+      "deliveredAt": "2026-12-12T13:21:18.000Z",
+      "summary": "On delivery to Azul is Airbus A330-900, PR-ANR, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131741181964939350"
     },
-    "3c1a6b": {
-      "checkedAt": "2026-12-14T19:01:23.305Z",
-      "owner": "",
-      "registration": "D-AZAC",
-      "type": "A-321NEO",
-      "msn": ""
+    "REG-N3327J": {
+      "key": "REG-N3327J",
+      "msn": "—",
+      "type": "A220-300",
+      "registrations": "N3327J",
+      "airline": "JetBlue",
+      "route": "BFM → JetBlue",
+      "deliveredAt": "2026-12-11T22:01:31.000Z",
+      "summary": "On delivery to JetBlue is Airbus A220-300, N3327J, from Mobile",
+      "postUrl": "https://x.com/NikPhillips666/status/2131509711711220143"
     },
-    "406ca3": {
-      "checkedAt": "2026-12-14T19:01:23.611Z",
-      "owner": "Titan Airways",
-      "registration": "G-POWK",
-      "type": "A320 233",
-      "msn": ""
+    "REG-TC-LRM": {
+      "key": "REG-TC-LRM",
+      "msn": "—",
+      "type": "A321NX",
+      "registrations": "TC-LRM",
+      "airline": "Turkish Airlines",
+      "route": "XFW → Turkish Airlines",
+      "deliveredAt": "2026-12-11T19:28:45.000Z",
+      "summary": "On delivery to Turkish Airlines is Airbus A321NX, TC-LRM, from Hamburg",
+      "postUrl": "https://x.com/NikPhillips666/status/2131471267119177945"
     },
-    "3c6584": {
-      "checkedAt": "2026-12-14T19:01:23.875Z",
-      "owner": "Lufthansa",
-      "registration": "D-AILD",
-      "type": "A319 114",
-      "msn": ""
+    "REG-B-32UH": {
+      "key": "REG-B-32UH",
+      "msn": "—",
+      "type": "A320N",
+      "registrations": "B-32UH",
+      "airline": "Colorful Guizhou Airlines",
+      "route": "TLS → Colorful Guizhou Airlines",
+      "deliveredAt": "2026-12-11T19:03:49.000Z",
+      "summary": "On delivery to Colorful Guizhou Airlines is Airbus A320N, B-32UH, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131464992129958322"
     },
-    "3c6650": {
-      "checkedAt": "2026-12-14T19:01:24.166Z",
-      "owner": "Lufthansa",
-      "registration": "D-AIRP",
-      "type": "A321 131",
-      "msn": ""
+    "REG-CS-TVU": {
+      "key": "REG-CS-TVU",
+      "msn": "—",
+      "type": "A320N",
+      "registrations": "CS-TVU",
+      "airline": "TAP Air Portugal",
+      "route": "XFW → TAP Air Portugal",
+      "deliveredAt": "2026-12-11T19:03:14.000Z",
+      "summary": "On delivery to TAP Air Portugal is Airbus A320 N, CS-TVU, from Hamburg",
+      "postUrl": "https://x.com/NikPhillips666/status/2131464846721860092"
     },
-    "c08193": {
-      "checkedAt": "2026-12-14T19:01:24.445Z",
-      "owner": "",
-      "registration": "",
-      "type": "",
-      "msn": ""
+    "REG-OH-LWU": {
+      "key": "REG-OH-LWU",
+      "msn": "—",
+      "type": "A350-900",
+      "registrations": "OH-LWU",
+      "airline": "Finnair",
+      "route": "TLS → Finnair",
+      "deliveredAt": "2026-12-11T16:17:32.000Z",
+      "summary": "On delivery to Finnair is Airbus A350-900, OH-LWU, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131423143793185170"
     },
-    "3c41d3": {
-      "checkedAt": "2026-12-14T19:01:24.663Z",
-      "owner": "",
-      "registration": "",
-      "type": "",
-      "msn": ""
+    "REG-OD-MEH": {
+      "key": "REG-OD-MEH",
+      "msn": "—",
+      "type": "A330-900",
+      "registrations": "OD-MEH",
+      "airline": "MEA",
+      "route": "TLS → MEA",
+      "deliveredAt": "2026-12-11T14:43:45.000Z",
+      "summary": "On delivery to MEA is Airbus A330-900, OD-MEH, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131399544147464643"
     },
-    "c07c7b": {
-      "checkedAt": "2026-12-14T19:01:25.570Z",
-      "owner": "Air Canada",
-      "registration": "C-GVDQ",
-      "type": "A220 300",
-      "msn": ""
-    }
-  },
-  "aircraftByIcao": {
-    "88822f": {
-      "icao24": "88822f",
-      "registration": "",
-      "msn": "",
-      "type": "",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "TLS",
-      "lastZone": "TLS",
-      "lastCallsign": "AIB08AE3",
-      "callsignHistory": [
-        "AIB08AE3"
-      ],
-      "airborneSeen": false
+    "REG-9K-CBM": {
+      "key": "REG-9K-CBM",
+      "msn": "—",
+      "type": "A320N",
+      "registrations": "9K-CBM",
+      "airline": "Jazeera Airways",
+      "route": "TLS → Jazeera Airways",
+      "deliveredAt": "2026-12-11T13:37:12.000Z",
+      "summary": "On delivery to Jazeera Airways is Airbus A320N, 9K-CBM, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131382795087892886"
     },
-    "388c7b": {
-      "icao24": "388c7b",
-      "registration": "F-WZFB",
-      "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "TLS",
-      "lastZone": "TLS",
-      "lastCallsign": "FWZFB",
-      "callsignHistory": [
-        "FWZFB"
-      ],
-      "airborneSeen": false
+    "REG-N74755": {
+      "key": "REG-N74755",
+      "msn": "—",
+      "type": "A321NX",
+      "registrations": "N74755",
+      "airline": "United Airlines",
+      "route": "TLS → United Airlines",
+      "deliveredAt": "2026-12-11T11:39:24.000Z",
+      "summary": "On delivery to United Airlines is Airbus A321NX, N74755, from Toulouse",
+      "postUrl": "https://x.com/NikPhillips666/status/2131353149567008966"
     },
-    "389e1b": {
-      "icao24": "389e1b",
-      "registration": "F-WZNA",
-      "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "TLS",
-      "lastZone": "TLS",
-      "lastCallsign": "FWZNA",
-      "callsignHistory": [
-        "FWZNA"
-      ],
-      "airborneSeen": false
-    },
-    "3c17ca": {
-      "icao24": "3c17ca",
-      "registration": "D-AYAF",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "HAM",
-      "lastZone": "HAM",
-      "lastCallsign": "13386R7B",
-      "callsignHistory": [
-        "13386R7B"
-      ],
-      "airborneSeen": false
-    },
-    "3c17db": {
-      "icao24": "3c17db",
-      "registration": "D-AYAW",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "HAM",
-      "lastZone": "HAM",
-      "lastCallsign": "13500R8B",
-      "callsignHistory": [
-        "13500R8B"
-      ],
-      "airborneSeen": false
-    },
-    "3c1a6b": {
-      "icao24": "3c1a6b",
-      "registration": "D-AZAC",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "firstSeen": "2026-12-14T19:01:17.751Z",
-      "lastSeen": "2026-12-14T19:01:17.751Z",
-      "firstZone": "HAM",
-      "lastZone": "HAM",
-      "lastCallsign": "AIB3207",
-      "callsignHistory": [
-        "AIB3207"
-      ],
-      "airborneSeen": false
-    }
-  },
-  "transitions": [],
-  "latestActiveSnapshots": [
-    {
-      "zone": "TLS",
-      "icao24": "88822f",
-      "registration": "",
-      "msn": "",
-      "type": "",
-      "owner": "Airbus",
-      "callsign": "AIB08AE3",
-      "lat": 43.6493,
-      "lon": 1.3556,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "388c7b",
-      "registration": "F-WZFB",
-      "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "callsign": "FWZFB",
-      "lat": 43.6318,
-      "lon": 1.3519,
-      "onGround": true,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "389e1b",
-      "registration": "F-WZNA",
-      "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "callsign": "FWZNA",
-      "lat": 43.6205,
-      "lon": 1.364,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "3c17ca",
-      "registration": "D-AYAF",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "callsign": "13386R7B",
-      "lat": 53.5308,
-      "lon": 9.8359,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "3c17db",
-      "registration": "D-AYAW",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "callsign": "13500R8B",
-      "lat": 53.544,
-      "lon": 9.8222,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "3c1a6b",
-      "registration": "D-AZAC",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "callsign": "AIB3207",
-      "lat": 53.5441,
-      "lon": 9.8216,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T19:01:17.751Z"
-    }
-  ],
-  "totalTrackedAircraft": 6
-}
+    "REG-N310NY": {
+      "key": "REG-N310NY",
+      "msn": "—",
+      "type": "A321NY(XLR)",
+      "registrations": "N310NY",
+      "airline": "American Airlines",
+      "route": "XFW → American Airlines",
+      "deliveredAt":
