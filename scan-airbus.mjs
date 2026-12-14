@@ -77,7 +77,7 @@ async function getAircraftMeta(icao24, cache) {
       checkedAt: new Date().toISOString(),
       owner: String(data.RegisteredOwners || "").trim(),
       registration: String(data.Registration || "").trim().toUpperCase(),
-      type: String(data.Type || data.ICAOTypeCode || "").trim(),
+      type: String(data.Type || data.ICAOTypeCode || "").trim().toUpperCase(),
       msn: String(data.SerialNumber || "").trim(),
     };
     cache[icao24] = meta;
@@ -87,31 +87,61 @@ async function getAircraftMeta(icao24, cache) {
   }
 }
 
-function matchesAirbusCallsign(callsign, meta) {
-  const cs = String(callsign || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (!cs) return false;
-
-  // 1. Commence par AIB (Airbus)
-  if (cs.startsWith("AIB")) return true;
-
-  // 2. Commence par FW (F-Wxxx)
-  if (cs.startsWith("FW")) return true;
-
-  // 3. Commence par le numéro MSN (soit le MSN connu en base, soit un indicatif numérique de 4 à 5 chiffres typique des essais MSN)
-  const cleanMsn = String(meta?.msn || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (cleanMsn && cs.startsWith(cleanMsn)) return true;
-  if (/^\d{4,5}[A-Z0-9]*$/.test(cs)) return true;
-
-  return false;
+function normAlnum(val) {
+  return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
-function isAirbusOwner(meta) {
+function isA220Bcs3(meta) {
+  const t = String(meta?.type || "").toUpperCase();
+  return t.includes("BCS3") || t.includes("A220") || t.includes("220-300") || t.includes("BD500");
+}
+
+function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
+  const cs = normAlnum(callsign);
+  const reg = normAlnum(meta?.registration);
+  const cleanMsn = normAlnum(meta?.msn);
+
+  // Règle commune : AIB..., F-Wxxx (FW...), ou numéro MSN
+  const baseCallsignMatch =
+    Boolean(cs) &&
+    (cs.startsWith("AIB") ||
+      cs.startsWith("FW") ||
+      (cleanMsn && cs.startsWith(cleanMsn)) ||
+      /^\d{4,5}[A-Z0-9]*$/.test(cs));
+
+  // Règle spécifique HAM (XFW) : D-Axxx (DA...) en plus de la règle commune
+  if (zoneCode === "HAM") {
+    const dAMatch = cs.startsWith("DA") || reg.startsWith("DA");
+    return baseCallsignMatch || dAMatch;
+  }
+
+  // Règle spécifique MIR (YMX) : C-Fxxx (CF...) + callsign ABK + appareil A220 (BCS3), en plus de la règle commune
+  if (zoneCode === "MIR") {
+    const mirSpecificMatch =
+      (reg.startsWith("CF") || cs.startsWith("CF")) &&
+      cs.startsWith("ABK") &&
+      isA220Bcs3(meta);
+    return baseCallsignMatch || mirSpecificMatch;
+  }
+
+  // TLS, TIA, MOB : logique commune
+  return baseCallsignMatch;
+}
+
+function isAirbusOwner(zoneCode, callsign, meta) {
   const owner = String(meta?.owner || "").toUpperCase();
-  const reg = String(meta?.registration || "").toUpperCase();
-  // Si hexdb renseigne le propriétaire, il doit contenir AIRBUS
+  const reg = normAlnum(meta?.registration);
+  const cs = normAlnum(callsign);
+
   if (owner) return owner.includes("AIRBUS");
-  // Si hexdb n'a pas encore l'entrée en base (appareil tout neuf sorti de chaîne), on tolère les immatriculations d'essais F-W...
-  return reg.startsWith("F-W") || reg.startsWith("FW");
+
+  // Repli si la base hexdb n'a pas encore enregistré l'avion neuf :
+  if (reg.startsWith("FW") || cs.startsWith("AIB") || cs.startsWith("FW")) return true;
+  if (zoneCode === "HAM" && (reg.startsWith("DA") || cs.startsWith("DA"))) return true;
+  if (zoneCode === "MIR" && (reg.startsWith("CF") || cs.startsWith("CF")) && cs.startsWith("ABK") && isA220Bcs3(meta)) {
+    return true;
+  }
+  return false;
 }
 
 async function fetchZoneStates(zone, token) {
@@ -167,11 +197,10 @@ async function main() {
       const alreadyTracked = Boolean(store.aircraftByIcao[icao24]);
       const meta = await getAircraftMeta(icao24, store.icaoMetaCache);
 
-      // Filtrage strict : callsign (F-Wxxx, AIB, MSN) + compagnie Airbus (sauf appareil déjà suivi qui bascule de callsign lors d'un ToT)
-      const validCallsign = matchesAirbusCallsign(callsign, meta);
-      const validCompany = isAirbusOwner(meta) || (!meta.owner && (callsign.startsWith("AIB") || callsign.startsWith("FW") || callsign.startsWith("F-W")));
+      const validFilter = matchesZoneAirbusFilter(zone.code, callsign, meta);
+      const validCompany = isAirbusOwner(zone.code, callsign, meta);
 
-      if (!alreadyTracked && (!validCallsign || !validCompany)) {
+      if (!alreadyTracked && (!validFilter || !validCompany)) {
         continue;
       }
 
@@ -244,7 +273,7 @@ async function main() {
   store.totalTrackedAircraft = Object.keys(store.aircraftByIcao).length;
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(store, null, 2), "utf8");
-  console.log(`Scan Airbus terminé : ${activeSnapshots.length} appareils Airbus actifs, ${store.totalTrackedAircraft} suivis au total.`);
+  console.log(`Scan Airbus terminé : ${activeSnapshots.length} appareils actifs, ${store.totalTrackedAircraft} suivis au total.`);
 }
 
 main().catch((err) => {
