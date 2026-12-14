@@ -3,7 +3,13 @@ import fs from "node:fs";
 const TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token";
 const STATES_URL = "https://opensky-network.org/api/states/all";
 const HEXDB_URL = "https://hexdb.io/api/v1/aircraft";
+const BSKY_FEED_URL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed";
 const OUTPUT_FILE = "deliveries-december.json";
+
+// Paramètres du compteur annuel Airbus 2026
+const BASELINE_BEFORE_DEC = 709;
+const ANNUAL_TARGET = 870;
+const DEC_START_ISO = "2026-12-01T00:00:00.000Z";
 
 const DAILY_REQUEST_LIMIT = 4000;
 const DAILY_SAFE_CAP = 3950;
@@ -20,6 +26,8 @@ function loadStore() {
   if (!fs.existsSync(OUTPUT_FILE)) {
     return {
       updatedAt: null,
+      counter: {},
+      decemberDeliveriesByMsn: {},
       quota: { day: new Date().toISOString().slice(0, 10), usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP },
       icaoMetaCache: {},
       aircraftByIcao: {},
@@ -29,7 +37,130 @@ function loadStore() {
   }
   const parsed = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
   if (!parsed.icaoMetaCache) parsed.icaoMetaCache = {};
+  if (!parsed.decemberDeliveriesByMsn) parsed.decemberDeliveriesByMsn = {};
+  if (!parsed.counter) parsed.counter = {};
   return parsed;
+}
+
+function parseDeliveryPost(text, createdAt, uri) {
+  const raw = String(text || "");
+  // Uniquement les vols de livraison confirmés (on exclut les First Flight / Test Flight / CAF)
+  const isDelivery = /\b(delivery\s*flight|delivered|#delivery)\b/i.test(raw);
+  const isTestOnly = /\b(first\s*flight|test\s*flight|customer\s*acceptance|caf|taxi\s*check|rto)\b/i.test(raw);
+  if (!isDelivery || isTestOnly) return null;
+
+  const msnMatch = raw.match(/\bMSN\s*[:#-]?\s*(\d{3,5})\b/i);
+  const typeMatch = raw.match(/\b(A319(?:-\d{3}|neo)?|A320(?:-\d{3}|neo)?|A321(?:-\d{3}|neo|XLR|LR)?|A330(?:-\d{3}|neo)?|A350(?:-\d{3}|F|ULR)?|A220(?:-\d{3})?|BCS[13])\b/i);
+  const routeMatch = raw.match(/\b([A-Z]{3})\s*(?:->|→|–|-|to)\s*([A-Z]{3})\b/);
+  const regs = raw.match(/\b(?:[A-Z]{1,2}-[A-Z0-9]{3,4}|N\d{1,5}[A-Z]{0,2}|JA\d{2,4}[A-Z]{0,2}|B-\d{4}[A-Z0-9]?|HL\d{4})\b/g) || [];
+
+  const msn = msnMatch ? msnMatch[1] : "";
+  const uniqueKey = msn ? `MSN-${msn}` : (regs[regs.length - 1] || "");
+  if (!uniqueKey) return null;
+
+  const rkey = String(uri || "").split("/").pop();
+  const postUrl = rkey ? `https://bsky.app/profile/aviation.flights/post/${rkey}` : "";
+
+  // Nettoyer le texte pour afficher compagnie / détails lisibles
+  const cleanSummary = raw
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/#[A-Za-z0-9_]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return {
+    key: uniqueKey,
+    msn: msn || "—",
+    type: typeMatch ? typeMatch[1].toUpperCase() : "Airbus",
+    registrations: [...new Set(regs)].join(" → ") || "—",
+    route: routeMatch ? `${routeMatch[1]} → ${routeMatch[2]}` : "—",
+    deliveredAt: createdAt,
+    summary: cleanSummary,
+    postUrl,
+  };
+}
+
+async function syncDecemberDeliveries(store) {
+  let cursor = null;
+  let pages = 0;
+  let reachedBeforeDec = false;
+
+  try {
+    while (pages < 18 && !reachedBeforeDec) {
+      const url = new URL(BSKY_FEED_URL);
+      url.searchParams.set("actor", "aviation.flights");
+      url.searchParams.set("filter", "posts_no_replies");
+      url.searchParams.set("limit", "100");
+      if (cursor) url.searchParams.set("cursor", cursor);
+
+      const res = await fetch(url.toString(), { headers: { Accept: "application/json" } });
+      if (!res.ok) {
+        console.warn(`Sync livraisons décembre interrompue (${res.status})`);
+        break;
+      }
+
+      const data = await res.json();
+      const feed = Array.isArray(data.feed) ? data.feed : [];
+      if (feed.length === 0) break;
+
+      for (const item of feed) {
+        if (item.reason) continue; // Ignorer les reposts
+        const record = item.post?.record;
+        const createdAt = record?.createdAt || "";
+        if (!createdAt) continue;
+
+        if (createdAt < DEC_START_ISO) {
+          reachedBeforeDec = true;
+          break;
+        }
+
+        const parsed = parseDeliveryPost(record.text, createdAt, item.post?.uri);
+        if (parsed && !store.decemberDeliveriesByMsn[parsed.key]) {
+          store.decemberDeliveriesByMsn[parsed.key] = parsed;
+        }
+      }
+
+      cursor = data.cursor || null;
+      if (!cursor) break;
+      pages += 1;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  } catch (err) {
+    console.warn("Erreur lors du rattrapage des livraisons décembre :", err.message);
+  }
+}
+
+function computeCounter(store, nowIso) {
+  const deliveries = Object.values(store.decemberDeliveriesByMsn || {});
+  const decemberDelivered = deliveries.length;
+  const ytdDelivered = BASELINE_BEFORE_DEC + decemberDelivered;
+  const decemberTarget = ANNUAL_TARGET - BASELINE_BEFORE_DEC; // 161
+  const remainingToTarget = Math.max(0, ANNUAL_TARGET - ytdDelivered);
+
+  const now = new Date(nowIso);
+  const isDec2026 = now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11;
+  const dayOfMonth = isDec2026 ? now.getUTCDate() : 31;
+  const remainingDaysInDec = isDec2026 ? Math.max(1, 31 - dayOfMonth + 1) : 1;
+
+  const actualDailyPace = Number((decemberDelivered / Math.max(1, dayOfMonth)).toFixed(2));
+  const requiredDailyPace = Number((remainingToTarget / remainingDaysInDec).toFixed(2));
+  const annualProgressPct = Number(((ytdDelivered / ANNUAL_TARGET) * 100).toFixed(1));
+  const decProgressPct = Number(((decemberDelivered / decemberTarget) * 100).toFixed(1));
+
+  store.counter = {
+    baselineBeforeDec: BASELINE_BEFORE_DEC,
+    annualTarget: ANNUAL_TARGET,
+    decemberTarget,
+    decemberDelivered,
+    ytdDelivered,
+    remainingToTarget,
+    annualProgressPct,
+    decProgressPct,
+    dayOfMonth,
+    remainingDaysInDec,
+    actualDailyPace,
+    requiredDailyPace,
+  };
 }
 
 async function getAccessToken() {
@@ -101,7 +232,6 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
   const reg = normAlnum(meta?.registration);
   const cleanMsn = normAlnum(meta?.msn);
 
-  // Règle commune : AIB..., F-Wxxx (FW...), ou numéro MSN
   const baseCallsignMatch =
     Boolean(cs) &&
     (cs.startsWith("AIB") ||
@@ -109,13 +239,11 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
       (cleanMsn && cs.startsWith(cleanMsn)) ||
       /^\d{4,5}[A-Z0-9]*$/.test(cs));
 
-  // Règle spécifique HAM (XFW) : D-Axxx (DA...) en plus de la règle commune
   if (zoneCode === "HAM") {
     const dAMatch = cs.startsWith("DA") || reg.startsWith("DA");
     return baseCallsignMatch || dAMatch;
   }
 
-  // Règle spécifique MIR (YMX) : C-Fxxx (CF...) + callsign ABK + appareil A220 (BCS3), en plus de la règle commune
   if (zoneCode === "MIR") {
     const mirSpecificMatch =
       (reg.startsWith("CF") || cs.startsWith("CF")) &&
@@ -124,7 +252,6 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
     return baseCallsignMatch || mirSpecificMatch;
   }
 
-  // TLS, TIA, MOB : logique commune
   return baseCallsignMatch;
 }
 
@@ -135,7 +262,6 @@ function isAirbusOwner(zoneCode, callsign, meta) {
 
   if (owner) return owner.includes("AIRBUS");
 
-  // Repli si la base hexdb n'a pas encore enregistré l'avion neuf :
   if (reg.startsWith("FW") || cs.startsWith("AIB") || cs.startsWith("FW")) return true;
   if (zoneCode === "HAM" && (reg.startsWith("DA") || cs.startsWith("DA"))) return true;
   if (zoneCode === "MIR" && (reg.startsWith("CF") || cs.startsWith("CF")) && cs.startsWith("ABK") && isA220Bcs3(meta)) {
@@ -150,13 +276,8 @@ async function fetchZoneStates(zone, token) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(url, { headers });
-  if (res.status === 429) {
-    console.warn(`Rate limit 429 sur ${zone.code}`);
-    return [];
-  }
-  if (!res.ok) {
-    throw new Error(`Erreur OpenSky ${zone.code} (${res.status})`);
-  }
+  if (res.status === 429) return [];
+  if (!res.ok) throw new Error(`Erreur OpenSky ${zone.code} (${res.status})`);
 
   const data = await res.json();
   return Array.isArray(data.states) ? data.states : [];
@@ -165,20 +286,22 @@ async function fetchZoneStates(zone, token) {
 async function main() {
   const store = loadStore();
   const today = new Date().toISOString().slice(0, 10);
+  const nowIso = new Date().toISOString();
 
   if (!store.quota || store.quota.day !== today) {
     store.quota = { day: today, usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP };
   }
 
+  // 1. Rattrapage et mise à jour des livraisons confirmées depuis le 1er décembre 2026
+  await syncDecemberDeliveries(store);
+  computeCounter(store, nowIso);
+
+  // 2. Scan radar OpenSky sur les 5 zones Airbus
   const token = await getAccessToken();
-  const nowIso = new Date().toISOString();
   const activeSnapshots = [];
 
   for (const zone of ZONES) {
-    if (store.quota.usedToday + 1 > DAILY_SAFE_CAP) {
-      console.warn(`Plafond journalier atteint (${DAILY_SAFE_CAP}/${DAILY_REQUEST_LIMIT}).`);
-      break;
-    }
+    if (store.quota.usedToday + 1 > DAILY_SAFE_CAP) break;
 
     store.quota.usedToday += 1;
     const states = await fetchZoneStates(zone, token);
@@ -200,9 +323,7 @@ async function main() {
       const validFilter = matchesZoneAirbusFilter(zone.code, callsign, meta);
       const validCompany = isAirbusOwner(zone.code, callsign, meta);
 
-      if (!alreadyTracked && (!validFilter || !validCompany)) {
-        continue;
-      }
+      if (!alreadyTracked && (!validFilter || !validCompany)) continue;
 
       if (!alreadyTracked) {
         store.aircraftByIcao[icao24] = {
@@ -273,7 +394,7 @@ async function main() {
   store.totalTrackedAircraft = Object.keys(store.aircraftByIcao).length;
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(store, null, 2), "utf8");
-  console.log(`Scan Airbus terminé : ${activeSnapshots.length} appareils actifs, ${store.totalTrackedAircraft} suivis au total.`);
+  console.log(`Compteur Airbus 2026 : ${store.counter.ytdDelivered}/${ANNUAL_TARGET} (${store.counter.decemberDelivered} en déc., reste ${store.counter.remainingToTarget}).`);
 }
 
 main().catch((err) => {
