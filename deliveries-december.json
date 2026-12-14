@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-14T18:00:35.411Z",
+  "updatedAt": "2026-12-14T18:06:07.520Z",
   "quota": {
     "day": "2026-12-14",
-    "usedToday": 5,
+    "usedToday": 10,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -10,17 +10,19 @@
     "39348e": {
       "icao24": "39348e",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
-      "lastCallsign": "",
-      "callsignHistory": [],
+      "lastCallsign": "TVF58FR",
+      "callsignHistory": [
+        "TVF58FR"
+      ],
       "airborneSeen": false
     },
     "38107a": {
       "icao24": "38107a",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "4Y13790",
@@ -32,7 +34,7 @@
     "38293a": {
       "icao24": "38293a",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "",
@@ -42,7 +44,7 @@
     "88822f": {
       "icao24": "88822f",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "AIB08AE3",
@@ -54,7 +56,7 @@
     "38a6fb": {
       "icao24": "38a6fb",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWXWB",
@@ -66,7 +68,7 @@
     "388c7b": {
       "icao24": "388c7b",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWZFB",
@@ -78,7 +80,7 @@
     "389e1b": {
       "icao24": "389e1b",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWZNA",
@@ -90,7 +92,7 @@
     "392da3": {
       "icao24": "392da3",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "TJT1518",
@@ -102,7 +104,7 @@
     "3c17db": {
       "icao24": "3c17db",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "13500R8B",
@@ -114,7 +116,7 @@
     "3c1a6b": {
       "icao24": "3c1a6b",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "AIB3207",
@@ -126,7 +128,7 @@
     "38087a": {
       "icao24": "38087a",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "13471R7B",
@@ -138,7 +140,7 @@
     "39e686": {
       "icao24": "39e686",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "AFR47CD",
@@ -150,7 +152,7 @@
     "c08193": {
       "icao24": "c08193",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "3096R12C",
@@ -174,7 +176,7 @@
     "3c1cc6": {
       "icao24": "3c1cc6",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "",
@@ -196,7 +198,7 @@
     "4d2204": {
       "icao24": "4d2204",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "VCJ55J",
@@ -242,12 +244,60 @@
     "a37714": {
       "icao24": "a37714",
       "firstSeen": "2026-12-14T18:00:35.411Z",
-      "lastSeen": "2026-12-14T18:00:35.411Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
       "firstZone": "MOB",
       "lastZone": "MOB",
       "lastCallsign": "N322PS",
       "callsignHistory": [
         "N322PS"
+      ],
+      "airborneSeen": false
+    },
+    "3c7985": {
+      "icao24": "3c7985",
+      "firstSeen": "2026-12-14T18:06:07.520Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "CFG3EA",
+      "callsignHistory": [
+        "CFG3EA"
+      ],
+      "airborneSeen": false
+    },
+    "4ab565": {
+      "icao24": "4ab565",
+      "firstSeen": "2026-12-14T18:06:07.520Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "SAS651",
+      "callsignHistory": [
+        "SAS651"
+      ],
+      "airborneSeen": false
+    },
+    "4008b1": {
+      "icao24": "4008b1",
+      "firstSeen": "2026-12-14T18:06:07.520Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "BAW969H",
+      "callsignHistory": [
+        "BAW969H"
+      ],
+      "airborneSeen": false
+    },
+    "a0f869": {
+      "icao24": "a0f869",
+      "firstSeen": "2026-12-14T18:06:07.520Z",
+      "lastSeen": "2026-12-14T18:06:07.520Z",
+      "firstZone": "MOB",
+      "lastZone": "MOB",
+      "lastCallsign": "UCA4293",
+      "callsignHistory": [
+        "UCA4293"
       ],
       "airborneSeen": false
     }
@@ -257,12 +307,12 @@
     {
       "zone": "TLS",
       "icao24": "39348e",
-      "callsign": "",
-      "lat": 43.6296,
-      "lon": 1.3719,
+      "callsign": "TVF58FR",
+      "lat": 43.619,
+      "lon": 1.3799,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
@@ -272,17 +322,27 @@
       "lon": 1.3599,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
       "icao24": "38293a",
       "callsign": "",
-      "lat": 43.6182,
+      "lat": 43.6181,
       "lon": 1.3637,
       "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "geoAltitude": -960.12,
+      "seenAt": "2026-12-14T18:06:07.520Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "3c7985",
+      "callsign": "CFG3EA",
+      "lat": 43.6116,
+      "lon": 1.3143,
+      "onGround": true,
+      "geoAltitude": 11353.8,
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
@@ -292,17 +352,17 @@
       "lon": 1.3556,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
       "icao24": "38a6fb",
       "callsign": "FWXWB",
-      "lat": 43.6161,
+      "lat": 43.616,
       "lon": 1.3643,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
@@ -310,9 +370,9 @@
       "callsign": "FWZFB",
       "lat": 43.6318,
       "lon": 1.3519,
-      "onGround": false,
+      "onGround": true,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
@@ -322,7 +382,7 @@
       "lon": 1.364,
       "onGround": true,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "TLS",
@@ -330,9 +390,9 @@
       "callsign": "TJT1518",
       "lat": 43.6272,
       "lon": 1.3772,
-      "onGround": false,
+      "onGround": true,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
@@ -342,7 +402,17 @@
       "lon": 9.8223,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "4ab565",
+      "callsign": "SAS651",
+      "lat": 53.6277,
+      "lon": 9.9871,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
@@ -352,7 +422,7 @@
       "lon": 9.8216,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
@@ -362,37 +432,37 @@
       "lon": 9.8335,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "4008b1",
+      "callsign": "BAW969H",
+      "lat": 53.6299,
+      "lon": 10.0018,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
       "icao24": "39e686",
       "callsign": "AFR47CD",
-      "lat": 53.632,
-      "lon": 10.0025,
+      "lat": 53.6359,
+      "lon": 9.9993,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
       "icao24": "c08193",
       "callsign": "3096R12C",
-      "lat": 53.5321,
-      "lon": 9.839,
+      "lat": 53.5323,
+      "lon": 9.8388,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "4baa6d",
-      "callsign": "THY6WM",
-      "lat": 53.5728,
-      "lon": 9.8711,
-      "onGround": true,
-      "geoAltitude": 1165.86,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
@@ -402,17 +472,7 @@
       "lon": 9.822,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "48ad10",
-      "callsign": "LOT3JK",
-      "lat": 53.6293,
-      "lon": 10.003,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "HAM",
@@ -422,48 +482,28 @@
       "lon": 9.9871,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
-    },
-    {
-      "zone": "HAM",
-      "icao24": "3c41d3",
-      "callsign": "",
-      "lat": 53.6264,
-      "lon": 10.0026,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "MOB",
-      "icao24": "a77ed4",
-      "callsign": "N582RG",
-      "lat": 30.5165,
-      "lon": -87.9398,
+      "icao24": "a0f869",
+      "callsign": "UCA4293",
+      "lat": 30.7376,
+      "lon": -88.1843,
       "onGround": true,
-      "geoAltitude": 251.46,
-      "seenAt": "2026-12-14T18:00:35.411Z"
-    },
-    {
-      "zone": "MOB",
-      "icao24": "a74269",
-      "callsign": "N567RG",
-      "lat": 30.6622,
-      "lon": -87.9261,
-      "onGround": true,
-      "geoAltitude": 883.92,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "geoAltitude": 5410.2,
+      "seenAt": "2026-12-14T18:06:07.520Z"
     },
     {
       "zone": "MOB",
       "icao24": "a37714",
       "callsign": "N322PS",
-      "lat": 30.6823,
-      "lon": -88.1845,
+      "lat": 30.6413,
+      "lon": -87.9884,
       "onGround": true,
-      "geoAltitude": 944.88,
-      "seenAt": "2026-12-14T18:00:35.411Z"
+      "geoAltitude": 1226.82,
+      "seenAt": "2026-12-14T18:06:07.520Z"
     }
   ],
-  "totalTrackedAircraft": 21
+  "totalTrackedAircraft": 25
 }
