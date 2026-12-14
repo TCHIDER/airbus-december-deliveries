@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi Airbus — Décembre</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+    .card .label { font-size: 0.8rem; color: #94a3b8; }
+    .card .val { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    button.active { background: #2563eb; border-color: #3b82f6; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; }
+    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #334155; }
+    .air { background: #14532d; color: #86efac; }
+  </style>
+</head>
+<body>
+  <h1>Suivi des mouvements &amp; transitions — Décembre</h1>
+  <div class="meta" id="meta">Chargement de deliveries-december.json...</div>
+
+  <div class="cards">
+    <div class="card"><div class="label">Actifs (dernier scan)</div><div class="val" id="c-active">-</div></div>
+    <div class="card"><div class="label">Appareils suivis (total)</div><div class="val" id="c-total">-</div></div>
+    <div class="card"><div class="label">Changements callsign</div><div class="val" id="c-trans">-</div></div>
+    <div class="card"><div class="label">Quota jour utilisé</div><div class="val" id="c-quota">-</div></div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="active" data-zone="ALL">Toutes zones</button>
+    <button data-zone="TLS">TLS</button>
+    <button data-zone="HAM">HAM</button>
+    <button data-zone="MIR">MIR</button>
+    <button data-zone="TIA">TIA</button>
+    <button data-zone="MOB">MOB</button>
+  </div>
+
+  <h2>Changements d'indicatif détectés (piste ToT / convoyage)</h2>
+  <table>
+    <thead>
+      <tr><th>Date (UTC)</th><th>Zone</th><th>ICAO24</th><th>Ancien callsign</th><th>Nouveau callsign</th></tr>
+    </thead>
+    <tbody id="trans-body"></tbody>
+  </table>
+
+  <h2 style="margin-top:24px;">Dernier scan par zone</h2>
+  <table>
+    <thead>
+      <tr><th>Zone</th><th>ICAO24</th><th>Callsign</th><th>État</th><th>Altitude (m)</th></tr>
+    </thead>
+    <tbody id="snap-body"></tbody>
+  </table>
+
+  <script>
+    const DATA_URL = "./deliveries-december.json";
+    let currentZone = "ALL";
+    let store = null;
+
+    async function loadData() {
+      const res = await fetch(`${DATA_URL}?t=${Date.now()}`);
+      store = await res.json();
+      render();
+    }
+
+    function render() {
+      if (!store) return;
+      const snaps = store.latestActiveSnapshots || [];
+      const trans = store.transitions || [];
+      const q = store.quota || {};
+
+      document.getElementById("meta").textContent =
+        `Dernière mise à jour : ${store.updatedAt || "—"}`;
+      document.getElementById("c-active").textContent = snaps.length;
+      document.getElementById("c-total").textContent = store.totalTrackedAircraft ?? Object.keys(store.aircraftByIcao || {}).length;
+      document.getElementById("c-trans").textContent = trans.length;
+      document.getElementById("c-quota").textContent = `${q.usedToday ?? 0} / ${q.dailyLimit ?? 4000}`;
+
+      const filteredTrans = currentZone === "ALL" ? trans : trans.filter(t => t.zone === currentZone);
+      document.getElementById("trans-body").innerHTML = filteredTrans.length
+        ? filteredTrans.slice().reverse().map(t => `
+            <tr>
+              <td>${t.detectedAt}</td>
+              <td><span class="badge">${t.zone}</span></td>
+              <td><code>${t.icao24}</code></td>
+              <td>${t.fromCallsign || "—"}</td>
+              <td><strong>${t.toCallsign || "—"}</strong></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5">Aucun changement de callsign détecté pour le moment.</td></tr>`;
+
+      const filteredSnaps = currentZone === "ALL" ? snaps : snaps.filter(s => s.zone === currentZone);
+      document.getElementById("snap-body").innerHTML = filteredSnaps.length
+        ? filteredSnaps.map(s => {
+            const inAir = !s.onGround && typeof s.geoAltitude === "number" && s.geoAltitude > 100;
+            return `
+              <tr>
+                <td><span class="badge">${s.zone}</span></td>
+                <td><code>${s.icao24}</code></td>
+                <td>${s.callsign || "—"}</td>
+                <td><span class="badge ${inAir ? "air" : ""}">${inAir ? "En vol" : "Au sol / bas"}</span></td>
+                <td>${typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : "—"}</td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="5">Aucun appareil détecté sur cette zone au dernier scan.</td></tr>`;
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentZone = e.target.dataset.zone;
+      render();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
