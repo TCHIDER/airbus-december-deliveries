@@ -21,11 +21,367 @@ const ZONES = [
   { code: "MOB", label: "Mobile (BFM)", lamin: 30.50, lomin: -88.25, lamax: 30.80, lomax: -87.90 },
 ];
 
+// Base permanente des 32 livraisons confirmées du 01/12 au 14/12/2026 (@NikPhillips666)
+const INITIAL_DEC_DELIVERIES = {
+  "REG-N74756": {
+    key: "REG-N74756",
+    msn: "—",
+    type: "A321NX",
+    registrations: "N74756",
+    airline: "United Airlines",
+    route: "TLS → United Airlines",
+    deliveredAt: "2026-12-14T15:35:42.000Z",
+    summary: "On delivery to United Airlines is Airbus A321NX, N74756, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2132499780974919761",
+  },
+  "REG-HB-IFB": {
+    key: "REG-HB-IFB",
+    msn: "—",
+    type: "A350-900",
+    registrations: "HB-IFB",
+    airline: "Swiss",
+    route: "TLS → Swiss",
+    deliveredAt: "2026-12-14T15:33:04.000Z",
+    summary: "On delivery to Swiss is Airbus A350-900, HB-IFB, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2132499119243436032",
+  },
+  "REG-HZ-RXFA": {
+    key: "REG-HZ-RXFA",
+    msn: "—",
+    type: "A321NX",
+    registrations: "HZ-RXFA",
+    airline: "Riyadh Air",
+    route: "XFW → Riyadh Air",
+    deliveredAt: "2026-12-14T11:31:04.000Z",
+    summary: "On delivery to Riyadh Air is Airbus A321NX, HZ-RXFA, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2132438217874125176",
+  },
+  "REG-B-32UD": {
+    key: "REG-B-32UD",
+    msn: "—",
+    type: "A320N",
+    registrations: "B-32UD",
+    airline: "China Express Airlines",
+    route: "TLS → China Express Airlines",
+    deliveredAt: "2026-12-13T13:48:06.000Z",
+    summary: "On delivery to China Express Airlines is Airbus A320N, B-32UD, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2132110314238087535",
+  },
+  "REG-B-32T1": {
+    key: "REG-B-32T1",
+    msn: "—",
+    type: "A320N",
+    registrations: "B-32T1",
+    airline: "China Express Airlines",
+    route: "TLS → China Express Airlines",
+    deliveredAt: "2026-12-13T13:47:33.000Z",
+    summary: "On delivery to China Express Airlines is Airbus A320N, B-32T1, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2132110178699121047",
+  },
+  "REG-C-GXBS": {
+    key: "REG-C-GXBS",
+    msn: "—",
+    type: "A321NY(XLR)",
+    registrations: "C-GXBS",
+    airline: "Air Canada",
+    route: "XFW → Air Canada",
+    deliveredAt: "2026-12-12T13:24:28.000Z",
+    summary: "On delivery to Air Canada is Airbus A321NY(XLR), C-GXBS, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2131741981592203370",
+  },
+  "REG-VT-NHY": {
+    key: "REG-VT-NHY",
+    msn: "—",
+    type: "A321NX",
+    registrations: "VT-NHY",
+    airline: "IndiGo",
+    route: "XFW → IndiGo",
+    deliveredAt: "2026-12-12T13:22:01.000Z",
+    summary: "On delivery to IndiGo is Airbus A321NX, VT-NHY, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2131741363557544419",
+  },
+  "REG-PR-ANR": {
+    key: "REG-PR-ANR",
+    msn: "—",
+    type: "A330-900",
+    registrations: "PR-ANR",
+    airline: "Azul",
+    route: "TLS → Azul",
+    deliveredAt: "2026-12-12T13:21:18.000Z",
+    summary: "On delivery to Azul is Airbus A330-900, PR-ANR, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131741181964939350",
+  },
+  "REG-N3327J": {
+    key: "REG-N3327J",
+    msn: "—",
+    type: "A220-300",
+    registrations: "N3327J",
+    airline: "JetBlue",
+    route: "BFM → JetBlue",
+    deliveredAt: "2026-12-11T22:01:31.000Z",
+    summary: "On delivery to JetBlue is Airbus A220-300, N3327J, from Mobile",
+    postUrl: "https://x.com/NikPhillips666/status/2131509711711220143",
+  },
+  "REG-TC-LRM": {
+    key: "REG-TC-LRM",
+    msn: "—",
+    type: "A321NX",
+    registrations: "TC-LRM",
+    airline: "Turkish Airlines",
+    route: "XFW → Turkish Airlines",
+    deliveredAt: "2026-12-11T19:28:45.000Z",
+    summary: "On delivery to Turkish Airlines is Airbus A321NX, TC-LRM, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2131471267119177945",
+  },
+  "REG-B-32UH": {
+    key: "REG-B-32UH",
+    msn: "—",
+    type: "A320N",
+    registrations: "B-32UH",
+    airline: "Colorful Guizhou Airlines",
+    route: "TLS → Colorful Guizhou Airlines",
+    deliveredAt: "2026-12-11T19:03:49.000Z",
+    summary: "On delivery to Colorful Guizhou Airlines is Airbus A320N, B-32UH, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131464992129958322",
+  },
+  "REG-CS-TVU": {
+    key: "REG-CS-TVU",
+    msn: "—",
+    type: "A320N",
+    registrations: "CS-TVU",
+    airline: "TAP Air Portugal",
+    route: "XFW → TAP Air Portugal",
+    deliveredAt: "2026-12-11T19:03:14.000Z",
+    summary: "On delivery to TAP Air Portugal is Airbus A320 N, CS-TVU, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2131464846721860092",
+  },
+  "REG-OH-LWU": {
+    key: "REG-OH-LWU",
+    msn: "—",
+    type: "A350-900",
+    registrations: "OH-LWU",
+    airline: "Finnair",
+    route: "TLS → Finnair",
+    deliveredAt: "2026-12-11T16:17:32.000Z",
+    summary: "On delivery to Finnair is Airbus A350-900, OH-LWU, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131423143793185170",
+  },
+  "REG-OD-MEH": {
+    key: "REG-OD-MEH",
+    msn: "—",
+    type: "A330-900",
+    registrations: "OD-MEH",
+    airline: "MEA",
+    route: "TLS → MEA",
+    deliveredAt: "2026-12-11T14:43:45.000Z",
+    summary: "On delivery to MEA is Airbus A330-900, OD-MEH, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131399544147464643",
+  },
+  "REG-9K-CBM": {
+    key: "REG-9K-CBM",
+    msn: "—",
+    type: "A320N",
+    registrations: "9K-CBM",
+    airline: "Jazeera Airways",
+    route: "TLS → Jazeera Airways",
+    deliveredAt: "2026-12-11T13:37:12.000Z",
+    summary: "On delivery to Jazeera Airways is Airbus A320N, 9K-CBM, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131382795087892886",
+  },
+  "REG-N74755": {
+    key: "REG-N74755",
+    msn: "—",
+    type: "A321NX",
+    registrations: "N74755",
+    airline: "United Airlines",
+    route: "TLS → United Airlines",
+    deliveredAt: "2026-12-11T11:39:24.000Z",
+    summary: "On delivery to United Airlines is Airbus A321NX, N74755, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131353149567008966",
+  },
+  "REG-N310NY": {
+    key: "REG-N310NY",
+    msn: "—",
+    type: "A321NY(XLR)",
+    registrations: "N310NY",
+    airline: "American Airlines",
+    route: "XFW → American Airlines",
+    deliveredAt: "2026-12-11T11:38:50.000Z",
+    summary: "On delivery to American Airlines is Airbus A321NY(XLR), N310NY, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2131353009192100200",
+  },
+  "REG-AP-PAU": {
+    key: "REG-AP-PAU",
+    msn: "—",
+    type: "A320N",
+    registrations: "AP-PAU",
+    airline: "airblue",
+    route: "TLS → airblue",
+    deliveredAt: "2026-12-11T01:17:21.000Z",
+    summary: "On delivery to airblue is Airbus A320N, AP-PAU, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131196606578139284",
+  },
+  "REG-VH-X4T": {
+    key: "REG-VH-X4T",
+    msn: "—",
+    type: "A220-300",
+    registrations: "VH-X4T",
+    airline: "QantasLink",
+    route: "YMX → QantasLink",
+    deliveredAt: "2026-12-11T01:15:17.000Z",
+    summary: "On delivery to QantasLink is Airbus A220-300, VH-X4T, from Montreal",
+    postUrl: "https://x.com/NikPhillips666/status/2131196088417730975",
+  },
+  "REG-HL8777": {
+    key: "REG-HL8777",
+    msn: "—",
+    type: "A321NX",
+    registrations: "HL8777",
+    airline: "Jin Air",
+    route: "TLS → Jin Air",
+    deliveredAt: "2026-12-11T01:13:56.000Z",
+    summary: "On delivery Jin Air is Airbus A321NX, HL8777, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131195746326290527",
+  },
+  "REG-VT-NZD": {
+    key: "REG-VT-NZD",
+    msn: "—",
+    type: "A320N",
+    registrations: "VT-NZD",
+    airline: "IndiGo",
+    route: "TLS → IndiGo",
+    deliveredAt: "2026-12-11T01:13:06.000Z",
+    summary: "On delivery to IndiGo is Airbus A320 N, VT-NZD, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2131195539022873022",
+  },
+  "REG-VT-JRP": {
+    key: "REG-VT-JRP",
+    msn: "—",
+    type: "A350-1000",
+    registrations: "VT-JRP",
+    airline: "Air India",
+    route: "TLS → Air India",
+    deliveredAt: "2026-12-08T19:32:45.000Z",
+    summary: "On delivery to Air India is Airbus A350-1000, VT-JRP, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2130385108721123378",
+  },
+  "REG-N94750": {
+    key: "REG-N94750",
+    msn: "—",
+    type: "A321NX",
+    registrations: "N94750",
+    airline: "United Airlines",
+    route: "XFW → United Airlines",
+    deliveredAt: "2026-12-03T12:08:57.000Z",
+    summary: "On delivery to United Airlines is Airbus A321NX, N94750, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2128461486053884383",
+  },
+  "REG-N277BZ": {
+    key: "REG-N277BZ",
+    msn: "—",
+    type: "A220-300",
+    registrations: "N277BZ",
+    airline: "Breeze Airways",
+    route: "BFM → Breeze Airways",
+    deliveredAt: "2026-12-02T17:03:27.000Z",
+    summary: "On delivery to Breeze Airways is Airbus A220-300, N277BZ, from Mobile",
+    postUrl: "https://x.com/NikPhillips666/status/2128173208675164176",
+  },
+  "REG-CC-DOF": {
+    key: "REG-CC-DOF",
+    msn: "—",
+    type: "A320N",
+    registrations: "CC-DOF",
+    airline: "JetSMART",
+    route: "BFM → JetSMART",
+    deliveredAt: "2026-12-01T19:53:37.000Z",
+    summary: "On delivery to JetSMART is Airbus A320N, CC-DOF, from Mobile",
+    postUrl: "https://x.com/NikPhillips666/status/2127853646042071483",
+  },
+  "REG-TF-IAI": {
+    key: "REG-TF-IAI",
+    msn: "—",
+    type: "A321NX",
+    registrations: "TF-IAI",
+    airline: "Icelandair",
+    route: "XFW → Icelandair",
+    deliveredAt: "2026-12-01T17:58:31.000Z",
+    summary: "On delivery to Icelandair is Airbus A321NX, TF-IAI, from Hamburg",
+    postUrl: "https://x.com/NikPhillips666/status/2127824678412841279",
+  },
+  "REG-9A-CAY": {
+    key: "REG-9A-CAY",
+    msn: "—",
+    type: "A220-300",
+    registrations: "9A-CAY",
+    airline: "Croatia Airlines",
+    route: "YMX → Croatia Airlines",
+    deliveredAt: "2026-12-01T13:58:56.000Z",
+    summary: "On delivery to Croatia Airlines is Airbus A220-300, 9A-CAY, from Montreal",
+    postUrl: "https://x.com/NikPhillips666/status/2127764388564406699",
+  },
+  "REG-TC-LHM": {
+    key: "REG-TC-LHM",
+    msn: "—",
+    type: "A350-900",
+    registrations: "TC-LHM",
+    airline: "Turkish Airlines",
+    route: "TLS → Turkish Airlines",
+    deliveredAt: "2026-12-01T13:58:06.000Z",
+    summary: "On delivery to Turkish Airlines is Airbus A350-900, TC-LHM, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2127764177057927620",
+  },
+  "REG-B-32UC": {
+    key: "REG-B-32UC",
+    msn: "—",
+    type: "A320N",
+    registrations: "B-32UC",
+    airline: "China Express Airlines",
+    route: "TLS → China Express Airlines",
+    deliveredAt: "2026-12-01T13:57:28.000Z",
+    summary: "On delivery to China Express Airlines is Airbus A320N, B-32UC, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2127764016290267557",
+  },
+  "REG-B-32UE": {
+    key: "REG-B-32UE",
+    msn: "—",
+    type: "A320N",
+    registrations: "B-32UE",
+    airline: "West Air",
+    route: "TLS → West Air",
+    deliveredAt: "2026-12-01T13:56:49.000Z",
+    summary: "On delivery to West Air is Airbus A320N, B-32UE, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2127763855157694750",
+  },
+  "REG-A9C-TJ": {
+    key: "REG-A9C-TJ",
+    msn: "—",
+    type: "A320N",
+    registrations: "A9C-TJ",
+    airline: "Gulf Air",
+    route: "TLS → Gulf Air",
+    deliveredAt: "2026-12-01T12:16:50.000Z",
+    summary: "On delivery to Gulf Air is Airbus A320N, A9C-TJ, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2127738692681036232",
+  },
+  "REG-OE-LUJ": {
+    key: "REG-OE-LUJ",
+    msn: "—",
+    type: "A320N",
+    registrations: "OE-LUJ",
+    airline: "easyJet",
+    route: "TLS → easyJet",
+    deliveredAt: "2026-12-01T12:15:56.000Z",
+    summary: "On delivery to easyJet is Airbus A320N, OE-LUJ, from Toulouse",
+    postUrl: "https://x.com/NikPhillips666/status/2127738466012205339",
+  },
+};
+
 function createEmptyStore() {
   return {
     updatedAt: null,
     counter: {},
-    decemberDeliveriesByMsn: {},
+    decemberDeliveriesByMsn: { ...INITIAL_DEC_DELIVERIES },
     quota: {
       day: new Date().toISOString().slice(0, 10),
       usedToday: 0,
@@ -52,6 +408,13 @@ function loadStore() {
     if (!Array.isArray(parsed.transitions)) parsed.transitions = [];
     if (!Array.isArray(parsed.latestActiveSnapshots)) parsed.latestActiveSnapshots = [];
     if (!parsed.counter) parsed.counter = {};
+
+    // Garantit que les 32 livraisons initiales sont toujours conservées
+    for (const [key, item] of Object.entries(INITIAL_DEC_DELIVERIES)) {
+      if (!parsed.decemberDeliveriesByMsn[key]) {
+        parsed.decemberDeliveriesByMsn[key] = { ...item };
+      }
+    }
     return parsed;
   } catch (err) {
     console.warn("Fichier JSON existant illisible, réinitialisation :", err.message);
@@ -62,9 +425,7 @@ function loadStore() {
 function parseDeliveryPost(text, createdAt, uri, actor) {
   const raw = String(text || "");
 
-  // Détecte les annonces de livraison confirmées
   const isDelivery = /(?:^|\s|#|\[)(?:delivery|delivered)(?:\s*flight|\s*:|\s*\]|\b)/i.test(raw);
-  // Exclut les vols d'essais purs (First Flight, Test Flight, CAF, RTO)
   const isTestOnly = /\b(first\s*flight|test\s*flight|customer\s*acceptance|caf\b|taxi\s*check|rto\b)\b/i.test(raw);
   if (!isDelivery || isTestOnly) return null;
 
@@ -143,7 +504,6 @@ async function syncFromBskyActor(actor, store) {
           ? parsed.registrations.split(" → ").pop().trim()
           : "";
 
-        // Déduplication : évite de compter deux fois un avion déjà importé (via REG-xxx ou MSN-xxx)
         const existingEntry = Object.values(store.decemberDeliveriesByMsn).find(
           (e) =>
             e.key === parsed.key ||
@@ -284,7 +644,6 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
   const reg = normAlnum(meta?.registration);
   const cleanMsn = normAlnum(meta?.msn);
 
-  // Règle commune (TLS, TIA, MOB et base HAM/MIR) : AIB..., F-Wxxx (FW...), ou numéro MSN
   const baseCallsignMatch =
     Boolean(cs) &&
     (cs.startsWith("AIB") ||
@@ -292,13 +651,11 @@ function matchesZoneAirbusFilter(zoneCode, callsign, meta) {
       (cleanMsn && cs.startsWith(cleanMsn)) ||
       /^\d{4,5}[A-Z0-9]*$/.test(cs));
 
-  // HAM (XFW) : accepte également D-Axxx (DA...)
   if (zoneCode === "HAM") {
     const dAMatch = cs.startsWith("DA") || reg.startsWith("DA");
     return baseCallsignMatch || dAMatch;
   }
 
-  // MIR (YMX) : accepte également C-Fxxx (CF...) + callsign ABK + appareil A220 (BCS3)
   if (zoneCode === "MIR") {
     const mirSpecificMatch =
       (reg.startsWith("CF") || cs.startsWith("CF")) &&
@@ -317,7 +674,6 @@ function isAirbusOwner(zoneCode, callsign, meta) {
 
   if (owner) return owner.includes("AIRBUS");
 
-  // Repli si hexdb n'a pas encore enregistré le propriétaire de l'appareil neuf
   if (reg.startsWith("FW") || cs.startsWith("AIB") || cs.startsWith("FW")) return true;
   if (zoneCode === "HAM" && (reg.startsWith("DA") || cs.startsWith("DA"))) return true;
   if (zoneCode === "MIR" && (reg.startsWith("CF") || cs.startsWith("CF")) && cs.startsWith("ABK") && isA220Bcs3(meta)) {
@@ -353,11 +709,9 @@ async function main() {
     store.quota = { day: today, usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP };
   }
 
-  // 1. Synchronisation des livraisons confirmées et mise à jour du compteur 709 -> 870
   await syncDecemberDeliveries(store);
   computeCounter(store, nowIso);
 
-  // 2. Scan radar OpenSky sur les 5 zones Airbus
   const token = await getAccessToken();
   const activeSnapshots = [];
 
