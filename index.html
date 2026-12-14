@@ -3,54 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suivi Airbus — Décembre</title>
+  <title>Compteur Livraisons Airbus 2026 (Objectif 870)</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
-    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    h2 { font-size: 1.15rem; margin-top: 28px; }
     .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .hero { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+    .progress-wrap { background: #0f172a; border-radius: 999px; height: 18px; overflow: hidden; border: 1px solid #334155; margin: 12px 0 8px; position: relative; }
+    .progress-base { background: #3b82f6; height: 100%; float: left; }
+    .progress-dec { background: #22c55e; height: 100%; float: left; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; color: #94a3b8; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
     .card .label { font-size: 0.8rem; color: #94a3b8; }
-    .card .val { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .card .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .card .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
     button.active { background: #2563eb; border-color: #3b82f6; }
-    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.88rem; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; }
     th { background: #0f172a; color: #94a3b8; font-weight: 600; }
     .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #334155; }
     .air { background: #14532d; color: #86efac; }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <h1>Suivi des appareils Airbus (F-Wxxx / AIB / MSN) — Décembre</h1>
-  <div class="meta" id="meta">Chargement de deliveries-december.json...</div>
+  <h1>Compteur Livraisons Airbus 2026 — Objectif 870</h1>
+  <div class="meta" id="meta">Chargement des données...</div>
 
-  <div class="cards">
-    <div class="card"><div class="label">Airbus actifs (dernier scan)</div><div class="val" id="c-active">-</div></div>
-    <div class="card"><div class="label">Appareils Airbus suivis</div><div class="val" id="c-total">-</div></div>
-    <div class="card"><div class="label">Changements callsign</div><div class="val" id="c-trans">-</div></div>
-    <div class="card"><div class="label">Quota jour utilisé</div><div class="val" id="c-quota">-</div></div>
+  <div class="hero">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:1.1rem;" id="hero-title">Progression annuelle : — / 870</strong>
+      <span style="color:#94a3b8; font-size:0.9rem;" id="hero-sub">Base fin nov. : 709 • Objectif déc. : 161</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-base" id="bar-base" style="width:81.5%"></div>
+      <div class="progress-dec" id="bar-dec" style="width:0%"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#3b82f6"></i>Janv.–Nov. 2026 (709)</span>
+      <span><i class="dot" style="background:#22c55e"></i>Livraisons Décembre (<span id="leg-dec">0</span>)</span>
+      <span><i class="dot" style="background:#0f172a; border:1px solid #475569"></i>Restant (<span id="leg-rem">161</span>)</span>
+    </div>
   </div>
 
+  <div class="cards">
+    <div class="card">
+      <div class="label">Total livré 2026</div>
+      <div class="val" id="c-ytd">— / 870</div>
+      <div class="sub" id="c-pct">— % de l'objectif annuel</div>
+    </div>
+    <div class="card">
+      <div class="label">Manquants pour 870</div>
+      <div class="val" style="color:#f59e0b" id="c-rem">—</div>
+      <div class="sub" id="c-days">— jours restants en déc.</div>
+    </div>
+    <div class="card">
+      <div class="label">Livrés en Décembre</div>
+      <div class="val" style="color:#22c55e" id="c-dec">— / 161</div>
+      <div class="sub" id="c-decpct">— % de l'objectif de déc.</div>
+    </div>
+    <div class="card">
+      <div class="label">Cadence Décembre</div>
+      <div class="val" id="c-pace">— / j</div>
+      <div class="sub" id="c-reqpace">Requis : — avions/jour</div>
+    </div>
+  </div>
+
+  <h2>Livraisons confirmées depuis le 1er décembre 2026 (<span id="deliv-count">0</span>)</h2>
+  <table>
+    <thead>
+      <tr><th>Date (UTC)</th><th>MSN</th><th>Modèle</th><th>Immat.</th><th>Route</th><th>Détails / Compagnie</th><th>Source</th></tr>
+    </thead>
+    <tbody id="deliv-body"></tbody>
+  </table>
+
+  <h2>Radar Live Airbus (Essais &amp; Convoyages actifs)</h2>
   <div class="filters" id="filters">
     <button class="active" data-zone="ALL">Toutes zones</button>
     <button data-zone="TLS">TLS</button>
-    <button data-zone="HAM">HAM</button>
-    <button data-zone="MIR">MIR</button>
+    <button data-zone="HAM">HAM (D-Axxx)</button>
+    <button data-zone="MIR">MIR (C-Fxxx/ABK/BCS3)</button>
     <button data-zone="TIA">TIA</button>
     <button data-zone="MOB">MOB</button>
   </div>
 
-  <h2>Changements d'indicatif détectés (ToT / Convoyage)</h2>
-  <table>
-    <thead>
-      <tr><th>Date (UTC)</th><th>Zone</th><th>MSN</th><th>Immat.</th><th>Modèle</th><th>Ancien callsign</th><th>Nouveau callsign</th></tr>
-    </thead>
-    <tbody id="trans-body"></tbody>
-  </table>
-
-  <h2 style="margin-top:24px;">Appareils Airbus détectés au dernier scan</h2>
   <table>
     <thead>
       <tr><th>Zone</th><th>MSN</th><th>Immat.</th><th>Modèle</th><th>Callsign</th><th>Compagnie</th><th>État</th><th>Altitude (m)</th></tr>
@@ -71,32 +113,49 @@
 
     function render() {
       if (!store) return;
-      const snaps = store.latestActiveSnapshots || [];
-      const trans = store.transitions || [];
-      const q = store.quota || {};
+      const c = store.counter || {};
+      const base = c.baselineBeforeDec ?? 709;
+      const target = c.annualTarget ?? 870;
+      const decTarget = c.decemberTarget ?? 161;
+      const decDeliv = c.decemberDelivered ?? 0;
+      const ytd = c.ytdDelivered ?? (base + decDeliv);
+      const rem = c.remainingToTarget ?? Math.max(0, target - ytd);
 
-      document.getElementById("meta").textContent =
-        `Dernière mise à jour : ${store.updatedAt || "—"}`;
-      document.getElementById("c-active").textContent = snaps.length;
-      document.getElementById("c-total").textContent = store.totalTrackedAircraft ?? Object.keys(store.aircraftByIcao || {}).length;
-      document.getElementById("c-trans").textContent = trans.length;
-      document.getElementById("c-quota").textContent = `${q.usedToday ?? 0} / ${q.dailyLimit ?? 4000}`;
+      document.getElementById("meta").textContent = `Dernière mise à jour : ${store.updatedAt || "—"}`;
+      document.getElementById("hero-title").textContent = `Progression annuelle : ${ytd} / ${target} appareils (${c.annualProgressPct ?? ((ytd/target)*100).toFixed(1)} %)`;
+      document.getElementById("bar-base").style.width = `${Math.min(100, (base / target) * 100)}%`;
+      document.getElementById("bar-dec").style.width = `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
+      document.getElementById("leg-dec").textContent = decDeliv;
+      document.getElementById("leg-rem").textContent = rem;
 
-      const filteredTrans = currentZone === "ALL" ? trans : trans.filter(t => t.zone === currentZone);
-      document.getElementById("trans-body").innerHTML = filteredTrans.length
-        ? filteredTrans.slice().reverse().map(t => `
+      document.getElementById("c-ytd").textContent = `${ytd} / ${target}`;
+      document.getElementById("c-pct").textContent = `${c.annualProgressPct ?? ((ytd/target)*100).toFixed(1)} % de l'objectif annuel`;
+      document.getElementById("c-rem").textContent = `${rem} avions`;
+      document.getElementById("c-days").textContent = `${c.remainingDaysInDec ?? "—"} jours restants en déc.`;
+      document.getElementById("c-dec").textContent = `${decDeliv} / ${decTarget}`;
+      document.getElementById("c-decpct").textContent = `${c.decProgressPct ?? ((decDeliv/decTarget)*100).toFixed(1)} % de l'objectif de déc.`;
+      document.getElementById("c-pace").textContent = `${c.actualDailyPace ?? "—"} / j`;
+      document.getElementById("c-reqpace").textContent = `Requis : ${c.requiredDailyPace ?? "—"} avions/jour`;
+
+      const deliveries = Object.values(store.decemberDeliveriesByMsn || {})
+        .sort((a, b) => String(b.deliveredAt).localeCompare(String(a.deliveredAt)));
+
+      document.getElementById("deliv-count").textContent = deliveries.length;
+      document.getElementById("deliv-body").innerHTML = deliveries.length
+        ? deliveries.map(d => `
             <tr>
-              <td>${t.detectedAt}</td>
-              <td><span class="badge">${t.zone}</span></td>
-              <td><strong>${t.msn || "—"}</strong></td>
-              <td>${t.registration || "—"}</td>
-              <td>${t.type || "—"}</td>
-              <td>${t.fromCallsign || "—"}</td>
-              <td><strong>${t.toCallsign || "—"}</strong></td>
+              <td>${String(d.deliveredAt || "").replace("T", " ").slice(0, 16)}</td>
+              <td><strong>${d.msn}</strong></td>
+              <td>${d.type}</td>
+              <td><code>${d.registrations}</code></td>
+              <td>${d.route}</td>
+              <td>${d.summary}</td>
+              <td>${d.postUrl ? `<a href="${d.postUrl}" target="_blank" rel="noopener">Voir</a>` : "—"}</td>
             </tr>
           `).join("")
-        : `<tr><td colspan="7">Aucun changement de callsign détecté pour le moment.</td></tr>`;
+        : `<tr><td colspan="7">Aucune livraison confirmée récupérée pour le moment.</td></tr>`;
 
+      const snaps = store.latestActiveSnapshots || [];
       const filteredSnaps = currentZone === "ALL" ? snaps : snaps.filter(s => s.zone === currentZone);
       document.getElementById("snap-body").innerHTML = filteredSnaps.length
         ? filteredSnaps.map(s => {
