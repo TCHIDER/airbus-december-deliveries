@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 const TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token";
 const STATES_URL = "https://opensky-network.org/api/states/all";
+const HEXDB_URL = "https://hexdb.io/api/v1/aircraft";
 const OUTPUT_FILE = "deliveries-december.json";
 
 const DAILY_REQUEST_LIMIT = 4000;
@@ -20,12 +21,15 @@ function loadStore() {
     return {
       updatedAt: null,
       quota: { day: new Date().toISOString().slice(0, 10), usedToday: 0, dailyLimit: DAILY_REQUEST_LIMIT, safeCap: DAILY_SAFE_CAP },
+      icaoMetaCache: {},
       aircraftByIcao: {},
       transitions: [],
       latestActiveSnapshots: [],
     };
   }
-  return JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
+  const parsed = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
+  if (!parsed.icaoMetaCache) parsed.icaoMetaCache = {};
+  return parsed;
 }
 
 async function getAccessToken() {
@@ -46,17 +50,68 @@ async function getAccessToken() {
       body,
     });
 
-    if (!res.ok) {
-      console.warn(`OAuth2 OpenSky indisponible (${res.status}), passage en mode sans jeton.`);
-      return null;
-    }
-
+    if (!res.ok) return null;
     const data = await res.json();
     return data.access_token || null;
-  } catch (err) {
-    console.warn(`Erreur OAuth2 (${err.message}), passage en mode sans jeton.`);
+  } catch {
     return null;
   }
+}
+
+async function getAircraftMeta(icao24, cache) {
+  if (cache[icao24] && cache[icao24].checkedAt) {
+    return cache[icao24];
+  }
+
+  try {
+    const res = await fetch(`${HEXDB_URL}/${icao24}`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) {
+      const fallback = { checkedAt: new Date().toISOString(), owner: "", registration: "", type: "", msn: "" };
+      cache[icao24] = fallback;
+      return fallback;
+    }
+    const data = await res.json();
+    const meta = {
+      checkedAt: new Date().toISOString(),
+      owner: String(data.RegisteredOwners || "").trim(),
+      registration: String(data.Registration || "").trim().toUpperCase(),
+      type: String(data.Type || data.ICAOTypeCode || "").trim(),
+      msn: String(data.SerialNumber || "").trim(),
+    };
+    cache[icao24] = meta;
+    return meta;
+  } catch {
+    return { checkedAt: null, owner: "", registration: "", type: "", msn: "" };
+  }
+}
+
+function matchesAirbusCallsign(callsign, meta) {
+  const cs = String(callsign || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!cs) return false;
+
+  // 1. Commence par AIB (Airbus)
+  if (cs.startsWith("AIB")) return true;
+
+  // 2. Commence par FW (F-Wxxx)
+  if (cs.startsWith("FW")) return true;
+
+  // 3. Commence par le numéro MSN (soit le MSN connu en base, soit un indicatif numérique de 4 à 5 chiffres typique des essais MSN)
+  const cleanMsn = String(meta?.msn || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (cleanMsn && cs.startsWith(cleanMsn)) return true;
+  if (/^\d{4,5}[A-Z0-9]*$/.test(cs)) return true;
+
+  return false;
+}
+
+function isAirbusOwner(meta) {
+  const owner = String(meta?.owner || "").toUpperCase();
+  const reg = String(meta?.registration || "").toUpperCase();
+  // Si hexdb renseigne le propriétaire, il doit contenir AIRBUS
+  if (owner) return owner.includes("AIRBUS");
+  // Si hexdb n'a pas encore l'entrée en base (appareil tout neuf sorti de chaîne), on tolère les immatriculations d'essais F-W...
+  return reg.startsWith("F-W") || reg.startsWith("FW");
 }
 
 async function fetchZoneStates(zone, token) {
@@ -102,16 +157,31 @@ async function main() {
       const icao24 = String(s[0] || "").trim().toLowerCase();
       if (!icao24) continue;
 
-      const callsign = String(s[1] || "").trim();
+      const callsign = String(s[1] || "").trim().toUpperCase();
       const lon = s[5];
       const lat = s[6];
       const onGround = Boolean(s[7]);
       const geoAltitude = s[13];
       const isAirborne = !onGround && typeof geoAltitude === "number" && geoAltitude > 100;
 
-      if (!store.aircraftByIcao[icao24]) {
+      const alreadyTracked = Boolean(store.aircraftByIcao[icao24]);
+      const meta = await getAircraftMeta(icao24, store.icaoMetaCache);
+
+      // Filtrage strict : callsign (F-Wxxx, AIB, MSN) + compagnie Airbus (sauf appareil déjà suivi qui bascule de callsign lors d'un ToT)
+      const validCallsign = matchesAirbusCallsign(callsign, meta);
+      const validCompany = isAirbusOwner(meta) || (!meta.owner && (callsign.startsWith("AIB") || callsign.startsWith("FW") || callsign.startsWith("F-W")));
+
+      if (!alreadyTracked && (!validCallsign || !validCompany)) {
+        continue;
+      }
+
+      if (!alreadyTracked) {
         store.aircraftByIcao[icao24] = {
           icao24,
+          registration: meta.registration || "",
+          msn: meta.msn || "",
+          type: meta.type || "",
+          owner: meta.owner || "Airbus",
           firstSeen: nowIso,
           lastSeen: nowIso,
           firstZone: zone.code,
@@ -122,11 +192,18 @@ async function main() {
         };
       } else {
         const rec = store.aircraftByIcao[icao24];
+        if (!rec.registration && meta.registration) rec.registration = meta.registration;
+        if (!rec.msn && meta.msn) rec.msn = meta.msn;
+        if (!rec.type && meta.type) rec.type = meta.type;
+        if (meta.owner) rec.owner = meta.owner;
 
         if (callsign && rec.lastCallsign && callsign !== rec.lastCallsign) {
           store.transitions.push({
             detectedAt: nowIso,
             icao24,
+            registration: rec.registration || "",
+            msn: rec.msn || "",
+            type: rec.type || "",
             zone: zone.code,
             fromCallsign: rec.lastCallsign,
             toCallsign: callsign,
@@ -146,6 +223,10 @@ async function main() {
       activeSnapshots.push({
         zone: zone.code,
         icao24,
+        registration: meta.registration || "",
+        msn: meta.msn || "",
+        type: meta.type || "",
+        owner: meta.owner || "Airbus",
         callsign,
         lat,
         lon,
@@ -163,7 +244,7 @@ async function main() {
   store.totalTrackedAircraft = Object.keys(store.aircraftByIcao).length;
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(store, null, 2), "utf8");
-  console.log(`Scan terminé : ${activeSnapshots.length} appareils actifs détectés, quota ${store.quota.usedToday}/${DAILY_REQUEST_LIMIT}.`);
+  console.log(`Scan Airbus terminé : ${activeSnapshots.length} appareils Airbus actifs, ${store.totalTrackedAircraft} suivis au total.`);
 }
 
 main().catch((err) => {
