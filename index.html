@@ -23,12 +23,12 @@
   </style>
 </head>
 <body>
-  <h1>Suivi des mouvements &amp; transitions — Décembre</h1>
+  <h1>Suivi des appareils Airbus (F-Wxxx / AIB / MSN) — Décembre</h1>
   <div class="meta" id="meta">Chargement de deliveries-december.json...</div>
 
   <div class="cards">
-    <div class="card"><div class="label">Actifs (dernier scan)</div><div class="val" id="c-active">-</div></div>
-    <div class="card"><div class="label">Appareils suivis (total)</div><div class="val" id="c-total">-</div></div>
+    <div class="card"><div class="label">Airbus actifs (dernier scan)</div><div class="val" id="c-active">-</div></div>
+    <div class="card"><div class="label">Appareils Airbus suivis</div><div class="val" id="c-total">-</div></div>
     <div class="card"><div class="label">Changements callsign</div><div class="val" id="c-trans">-</div></div>
     <div class="card"><div class="label">Quota jour utilisé</div><div class="val" id="c-quota">-</div></div>
   </div>
@@ -42,18 +42,18 @@
     <button data-zone="MOB">MOB</button>
   </div>
 
-  <h2>Changements d'indicatif détectés (piste ToT / convoyage)</h2>
+  <h2>Changements d'indicatif détectés (ToT / Convoyage)</h2>
   <table>
     <thead>
-      <tr><th>Date (UTC)</th><th>Zone</th><th>ICAO24</th><th>Ancien callsign</th><th>Nouveau callsign</th></tr>
+      <tr><th>Date (UTC)</th><th>Zone</th><th>MSN</th><th>Immat.</th><th>Modèle</th><th>Ancien callsign</th><th>Nouveau callsign</th></tr>
     </thead>
     <tbody id="trans-body"></tbody>
   </table>
 
-  <h2 style="margin-top:24px;">Dernier scan par zone</h2>
+  <h2 style="margin-top:24px;">Appareils Airbus détectés au dernier scan</h2>
   <table>
     <thead>
-      <tr><th>Zone</th><th>ICAO24</th><th>Callsign</th><th>État</th><th>Altitude (m)</th></tr>
+      <tr><th>Zone</th><th>MSN</th><th>Immat.</th><th>Modèle</th><th>Callsign</th><th>Compagnie</th><th>État</th><th>Altitude (m)</th></tr>
     </thead>
     <tbody id="snap-body"></tbody>
   </table>
@@ -88,12 +88,14 @@
             <tr>
               <td>${t.detectedAt}</td>
               <td><span class="badge">${t.zone}</span></td>
-              <td><code>${t.icao24}</code></td>
+              <td><strong>${t.msn || "—"}</strong></td>
+              <td>${t.registration || "—"}</td>
+              <td>${t.type || "—"}</td>
               <td>${t.fromCallsign || "—"}</td>
               <td><strong>${t.toCallsign || "—"}</strong></td>
             </tr>
           `).join("")
-        : `<tr><td colspan="5">Aucun changement de callsign détecté pour le moment.</td></tr>`;
+        : `<tr><td colspan="7">Aucun changement de callsign détecté pour le moment.</td></tr>`;
 
       const filteredSnaps = currentZone === "ALL" ? snaps : snaps.filter(s => s.zone === currentZone);
       document.getElementById("snap-body").innerHTML = filteredSnaps.length
@@ -102,14 +104,17 @@
             return `
               <tr>
                 <td><span class="badge">${s.zone}</span></td>
-                <td><code>${s.icao24}</code></td>
-                <td>${s.callsign || "—"}</td>
+                <td><strong>${s.msn || "—"}</strong></td>
+                <td>${s.registration || "—"}</td>
+                <td>${s.type || "—"}</td>
+                <td><code>${s.callsign || "—"}</code></td>
+                <td>${s.owner || "Airbus"}</td>
                 <td><span class="badge ${inAir ? "air" : ""}">${inAir ? "En vol" : "Au sol / bas"}</span></td>
                 <td>${typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : "—"}</td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="5">Aucun appareil détecté sur cette zone au dernier scan.</td></tr>`;
+        : `<tr><td colspan="8">Aucun appareil Airbus détecté sur cette zone au dernier scan.</td></tr>`;
     }
 
     document.getElementById("filters").addEventListener("click", (e) => {
