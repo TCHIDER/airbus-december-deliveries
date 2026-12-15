@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T03:33:35.640Z",
+  "updatedAt": "2026-12-15T05:35:38.290Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-15",
-    "usedToday": 10,
+    "usedToday": 15,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -382,6 +382,13 @@
       "type": "A321 231SL",
       "msn": ""
     },
+    "395184": {
+      "checkedAt": "2026-12-15T05:35:40.083Z",
+      "owner": "Twin Jet",
+      "registration": "F-GUME",
+      "type": "1900 D",
+      "msn": ""
+    },
     "440667": {
       "checkedAt": "2026-12-14T19:24:56.186Z",
       "owner": "Austrian Airlines",
@@ -389,11 +396,25 @@
       "type": "A320 214",
       "msn": ""
     },
+    "494119": {
+      "checkedAt": "2026-12-15T05:35:40.971Z",
+      "owner": "NetJets Europe",
+      "registration": "CS-PHY",
+      "type": "PHENOM 300",
+      "msn": ""
+    },
     "780255": {
       "checkedAt": "2026-12-15T03:33:39.239Z",
       "owner": "Air China",
       "registration": "B-5229",
       "type": "737NG 79L/W",
+      "msn": ""
+    },
+    "780487": {
+      "checkedAt": "2026-12-15T05:35:42.845Z",
+      "owner": "China Southern Airlines",
+      "registration": "B-6355",
+      "type": "A321 231",
       "msn": ""
     },
     "780617": {
@@ -415,6 +436,13 @@
       "owner": "Capital Airlines",
       "registration": "B-1013",
       "type": "A321 231SL",
+      "msn": ""
+    },
+    "781480": {
+      "checkedAt": "2026-12-15T05:35:43.214Z",
+      "owner": "",
+      "registration": "B-007E",
+      "type": "A-320NEO",
       "msn": ""
     },
     "781526": {
@@ -800,6 +828,62 @@
       "owner": "American Airlines",
       "registration": "N176UW",
       "type": "A321 211",
+      "msn": ""
+    },
+    "45ce57": {
+      "checkedAt": "2026-12-15T05:35:39.901Z",
+      "owner": "Maersk Air Cargo",
+      "registration": "OY-SRW",
+      "type": "767 346F/W",
+      "msn": ""
+    },
+    "380f5a": {
+      "checkedAt": "2026-12-15T05:35:40.266Z",
+      "owner": "",
+      "registration": "F-WWBT",
+      "type": "A-320",
+      "msn": ""
+    },
+    "3c5eed": {
+      "checkedAt": "2026-12-15T05:35:40.931Z",
+      "owner": "Eurowings",
+      "registration": "D-AGWM",
+      "type": "A319 132",
+      "msn": ""
+    },
+    "4baa6a": {
+      "checkedAt": "2026-12-15T05:35:41.158Z",
+      "owner": "Turkish Airlines",
+      "registration": "TC-JSJ",
+      "type": "A321 231SL",
+      "msn": ""
+    },
+    "3c56ee": {
+      "checkedAt": "2026-12-15T05:35:41.342Z",
+      "owner": "Eurowings",
+      "registration": "D-AEWN",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "3c41d1": {
+      "checkedAt": "2026-12-15T05:35:41.511Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
+      "msn": ""
+    },
+    "780c98": {
+      "checkedAt": "2026-12-15T05:35:42.658Z",
+      "owner": "Air China",
+      "registration": "B-1976",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "7bb0ff": {
+      "checkedAt": "2026-12-15T05:35:43.040Z",
+      "owner": "Air China",
+      "registration": "B-2700",
+      "type": "737NG 79L",
       "msn": ""
     }
   },
