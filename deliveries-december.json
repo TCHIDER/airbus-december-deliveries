@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T21:02:18.634Z",
+  "updatedAt": "2026-12-15T23:09:59.404Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-15",
-    "usedToday": 55,
+    "usedToday": 60,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -1858,6 +1858,34 @@
       "registration": "166191",
       "type": "T-6B TEXAN II",
       "msn": ""
+    },
+    "c06d9b": {
+      "checkedAt": "2026-12-15T23:10:01.834Z",
+      "owner": "PAL Airlines",
+      "registration": "C-GPNE",
+      "type": "DHC-8 402",
+      "msn": ""
+    },
+    "ae269e": {
+      "checkedAt": "2026-12-15T23:10:03.138Z",
+      "owner": "United States Coast Guard",
+      "registration": "6572",
+      "type": "MH-65D DOLPHIN",
+      "msn": ""
+    },
+    "ae54ee": {
+      "checkedAt": "2026-12-15T23:10:03.313Z",
+      "owner": "",
+      "registration": "166220",
+      "type": "RAYTHEON T-6B TEXAN II",
+      "msn": ""
+    },
+    "ae54ec": {
+      "checkedAt": "2026-12-15T23:10:03.533Z",
+      "owner": "",
+      "registration": "166218",
+      "type": "RAYTHEON T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2452,63 +2480,6 @@
       "toCallsign": "CFG7NY"
     }
   ],
-  "latestActiveSnapshots": [
-    {
-      "zone": "TLS",
-      "icao24": "38143a",
-      "registration": "F-WWIN",
-      "msn": "",
-      "type": "A-320NEO",
-      "owner": "Airbus",
-      "callsign": "1234",
-      "lat": 43.6128,
-      "lon": 1.3637,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-15T21:02:18.634Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "39a53b",
-      "registration": "F-WXLD",
-      "msn": "",
-      "type": "A-350-1000",
-      "owner": "Airbus",
-      "callsign": "AIB35LD",
-      "lat": 43.6145,
-      "lon": 1.3634,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-15T21:02:18.634Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "38293a",
-      "registration": "F-WWYK",
-      "msn": "",
-      "type": "A332",
-      "owner": "Airbus",
-      "callsign": "AIB2149",
-      "lat": 43.6181,
-      "lon": 1.3637,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-15T21:02:18.634Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "389e1b",
-      "registration": "F-WZNA",
-      "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "callsign": "AIB839R7",
-      "lat": 43.6205,
-      "lon": 1.364,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-15T21:02:18.634Z"
-    }
-  ],
+  "latestActiveSnapshots": [],
   "totalTrackedAircraft": 30
 }
