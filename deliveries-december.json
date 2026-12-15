@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:14:47.485Z",
+  "updatedAt": "2026-12-15T01:23:43.686Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -9,10 +9,10 @@
     "remainingToTarget": 129,
     "annualProgressPct": 85.2,
     "decProgressPct": 19.9,
-    "dayOfMonth": 14,
-    "remainingDaysInDec": 18,
-    "actualDailyPace": 2.29,
-    "requiredDailyPace": 7.17
+    "dayOfMonth": 15,
+    "remainingDaysInDec": 17,
+    "actualDailyPace": 2.13,
+    "requiredDailyPace": 7.59
   },
   "decemberDeliveriesByMsn": {
     "REG-N74756": {
@@ -369,8 +369,8 @@
     }
   },
   "quota": {
-    "day": "2026-12-14",
-    "usedToday": 15,
+    "day": "2026-12-15",
+    "usedToday": 5,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -647,6 +647,69 @@
       "registration": "F-WZLR",
       "type": "A21N",
       "msn": ""
+    },
+    "c02552": {
+      "checkedAt": "2026-12-15T01:23:45.901Z",
+      "owner": "Air Creebec",
+      "registration": "C-FODL",
+      "type": "DHC-8 106",
+      "msn": ""
+    },
+    "781b87": {
+      "checkedAt": "2026-12-15T01:23:46.635Z",
+      "owner": "Air China",
+      "registration": "B-323Q",
+      "type": "A321 272NXSL",
+      "msn": ""
+    },
+    "780d31": {
+      "checkedAt": "2026-12-15T01:23:46.878Z",
+      "owner": "Tianjin Airlines",
+      "registration": "B-1618",
+      "type": "A320 232SL",
+      "msn": ""
+    },
+    "781eda": {
+      "checkedAt": "2026-12-15T01:23:47.118Z",
+      "owner": "Tianjin Airlines",
+      "registration": "B-32DA",
+      "type": "A320 271NSL",
+      "msn": ""
+    },
+    "42474f": {
+      "checkedAt": "2026-12-15T01:23:47.323Z",
+      "owner": "TAG Aviation Asia",
+      "registration": "VP-CAF",
+      "type": "GLOBAL 6000",
+      "msn": ""
+    },
+    "780eae": {
+      "checkedAt": "2026-12-15T01:23:47.348Z",
+      "owner": "XiamenAir",
+      "registration": "B-6819",
+      "type": "737NG 85C/W",
+      "msn": ""
+    },
+    "ae2eeb": {
+      "checkedAt": "2026-12-15T01:23:47.884Z",
+      "owner": "United States Navy",
+      "registration": "166110",
+      "type": "T-6B TEXAN II",
+      "msn": ""
+    },
+    "ad5fef": {
+      "checkedAt": "2026-12-15T01:23:48.114Z",
+      "owner": "Delta Air Lines",
+      "registration": "N961AT",
+      "type": "717 2BD",
+      "msn": ""
+    },
+    "a4efa4": {
+      "checkedAt": "2026-12-15T01:23:48.310Z",
+      "owner": "JAB II LLC",
+      "registration": "N417RM",
+      "type": "CITATION CJ4",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -783,7 +846,7 @@
       "type": "A21N",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T23:14:47.485Z",
-      "lastSeen": "2026-12-14T23:14:47.485Z",
+      "lastSeen": "2026-12-15T01:23:43.686Z",
       "firstZone": "MOB",
       "lastZone": "MOB",
       "lastCallsign": "13436RAB",
@@ -807,7 +870,7 @@
       "lon": -88.072,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-14T23:14:47.485Z"
+      "seenAt": "2026-12-15T01:23:43.686Z"
     }
   ],
   "totalTrackedAircraft": 9
