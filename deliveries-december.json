@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T01:23:43.686Z",
+  "updatedAt": "2026-12-15T03:33:35.640Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-15",
-    "usedToday": 5,
+    "usedToday": 10,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -389,11 +389,46 @@
       "type": "A320 214",
       "msn": ""
     },
+    "780255": {
+      "checkedAt": "2026-12-15T03:33:39.239Z",
+      "owner": "Air China",
+      "registration": "B-5229",
+      "type": "737NG 79L/W",
+      "msn": ""
+    },
+    "780617": {
+      "checkedAt": "2026-12-15T03:33:39.412Z",
+      "owner": "Shenzhen Airlines",
+      "registration": "B-6649",
+      "type": "A320 214",
+      "msn": ""
+    },
     "780631": {
       "checkedAt": "2026-12-14T23:14:51.045Z",
       "owner": "Air China",
       "registration": "B-5507",
       "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "781298": {
+      "checkedAt": "2026-12-15T03:33:39.975Z",
+      "owner": "Capital Airlines",
+      "registration": "B-1013",
+      "type": "A321 231SL",
+      "msn": ""
+    },
+    "781526": {
+      "checkedAt": "2026-12-15T03:33:38.812Z",
+      "owner": "Tianjin Airlines",
+      "registration": "B-302X",
+      "type": "A321 231SL",
+      "msn": ""
+    },
+    "781535": {
+      "checkedAt": "2026-12-15T03:33:39.027Z",
+      "owner": "Shenzhen Airlines",
+      "registration": "B-206M",
+      "type": "737MAX 8",
       "msn": ""
     },
     "39de50": {
@@ -710,6 +745,62 @@
       "registration": "N417RM",
       "type": "CITATION CJ4",
       "msn": ""
+    },
+    "c07e2c": {
+      "checkedAt": "2026-12-15T03:33:37.631Z",
+      "owner": "Air Canada",
+      "registration": "C-GVUH",
+      "type": "A220 300",
+      "msn": ""
+    },
+    "c0682b": {
+      "checkedAt": "2026-12-15T03:33:37.807Z",
+      "owner": "Nolinor Aviation",
+      "registration": "C-GNLQ",
+      "type": "737 33AQC",
+      "msn": ""
+    },
+    "a903b9": {
+      "checkedAt": "2026-12-15T03:33:37.990Z",
+      "owner": "FedEx Express",
+      "registration": "N680FE",
+      "type": "A300 F4-605R",
+      "msn": ""
+    },
+    "780b2e": {
+      "checkedAt": "2026-12-15T03:33:38.637Z",
+      "owner": "Shanghai Airlines",
+      "registration": "B-5832",
+      "type": "737NG 86D/W",
+      "msn": ""
+    },
+    "78113c": {
+      "checkedAt": "2026-12-15T03:33:39.591Z",
+      "owner": "Qingdao Airlines",
+      "registration": "B-8986",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "78252b": {
+      "checkedAt": "2026-12-15T03:33:40.185Z",
+      "owner": "",
+      "registration": "B-32UC",
+      "type": "A-320NEO",
+      "msn": ""
+    },
+    "a4e345": {
+      "checkedAt": "2026-12-15T03:33:40.850Z",
+      "owner": "Life South Community Blood Centers Inc",
+      "registration": "N414CY",
+      "type": "208 B EX",
+      "msn": ""
+    },
+    "a1314e": {
+      "checkedAt": "2026-12-15T03:33:40.876Z",
+      "owner": "American Airlines",
+      "registration": "N176UW",
+      "type": "A321 211",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -857,21 +948,6 @@
     }
   },
   "transitions": [],
-  "latestActiveSnapshots": [
-    {
-      "zone": "MOB",
-      "icao24": "3995db",
-      "registration": "F-WZLR",
-      "msn": "",
-      "type": "A21N",
-      "owner": "Airbus",
-      "callsign": "13436RAB",
-      "lat": 30.6303,
-      "lon": -88.072,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-15T01:23:43.686Z"
-    }
-  ],
+  "latestActiveSnapshots": [],
   "totalTrackedAircraft": 9
 }
