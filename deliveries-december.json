@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:35:38.290Z",
+  "updatedAt": "2026-12-15T07:44:29.052Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-15",
-    "usedToday": 15,
+    "usedToday": 20,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -387,6 +387,13 @@
       "owner": "Twin Jet",
       "registration": "F-GUME",
       "type": "1900 D",
+      "msn": ""
+    },
+    "440484": {
+      "checkedAt": "2026-12-15T07:44:32.004Z",
+      "owner": "easyJet Europe Airline",
+      "registration": "OE-LKC",
+      "type": "A319 111",
       "msn": ""
     },
     "440667": {
@@ -431,6 +438,13 @@
       "type": "737NG 89L/W",
       "msn": ""
     },
+    "780647": {
+      "checkedAt": "2026-12-15T07:44:34.075Z",
+      "owner": "Air China",
+      "registration": "B-5518",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
     "781298": {
       "checkedAt": "2026-12-15T03:33:39.975Z",
       "owner": "Capital Airlines",
@@ -457,6 +471,13 @@
       "owner": "Shenzhen Airlines",
       "registration": "B-206M",
       "type": "737MAX 8",
+      "msn": ""
+    },
+    "782367": {
+      "checkedAt": "2026-12-15T07:44:34.427Z",
+      "owner": "",
+      "registration": "B-32PP",
+      "type": "A-320NEO",
       "msn": ""
     },
     "39de50": {
@@ -885,6 +906,118 @@
       "registration": "B-2700",
       "type": "737NG 79L",
       "msn": ""
+    },
+    "3451d8": {
+      "checkedAt": "2026-12-15T07:44:30.310Z",
+      "owner": "Iberia Regional",
+      "registration": "EC-MJO",
+      "type": "CRJ 1000 NG",
+      "msn": ""
+    },
+    "384e1a": {
+      "checkedAt": "2026-12-15T07:44:30.481Z",
+      "owner": "",
+      "registration": "F-WWIW",
+      "type": "A-350-900",
+      "msn": ""
+    },
+    "406ca3": {
+      "checkedAt": "2026-12-15T07:44:30.649Z",
+      "owner": "Titan Airways",
+      "registration": "G-POWK",
+      "type": "A320 233",
+      "msn": ""
+    },
+    "3a61ff": {
+      "checkedAt": "2026-12-15T07:44:30.835Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
+      "msn": ""
+    },
+    "38a11b": {
+      "checkedAt": "2026-12-15T07:44:31.021Z",
+      "owner": "",
+      "registration": "F-WZNZ",
+      "type": "A-350-900",
+      "msn": ""
+    },
+    "3c5ee9": {
+      "checkedAt": "2026-12-15T07:44:31.667Z",
+      "owner": "Eurowings",
+      "registration": "D-AGWI",
+      "type": "A319 132",
+      "msn": ""
+    },
+    "471f9a": {
+      "checkedAt": "2026-12-15T07:44:31.823Z",
+      "owner": "Wizz Air",
+      "registration": "HA-LZE",
+      "type": "A321 271NXSL",
+      "msn": ""
+    },
+    "4b1817": {
+      "checkedAt": "2026-12-15T07:44:32.163Z",
+      "owner": "Swiss International Air Lines",
+      "registration": "HB-JDF",
+      "type": "A320 271NSL",
+      "msn": ""
+    },
+    "3c64a9": {
+      "checkedAt": "2026-12-15T07:44:32.329Z",
+      "owner": "Lufthansa",
+      "registration": "D-AIEI",
+      "type": "A321 271NXSL",
+      "msn": ""
+    },
+    "c08193": {
+      "checkedAt": "2026-12-15T07:44:32.492Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
+      "msn": ""
+    },
+    "3c1cc7": {
+      "checkedAt": "2026-12-15T07:44:32.662Z",
+      "owner": "",
+      "registration": "D-AZXI",
+      "type": "A-321",
+      "msn": ""
+    },
+    "3c1cce": {
+      "checkedAt": "2026-12-15T07:44:32.824Z",
+      "owner": "",
+      "registration": "D-AZXP",
+      "type": "A-321NEO",
+      "msn": ""
+    },
+    "3c1cb9": {
+      "checkedAt": "2026-12-15T07:44:32.975Z",
+      "owner": "",
+      "registration": "D-AZWU",
+      "type": "A-321NEO",
+      "msn": ""
+    },
+    "71c584": {
+      "checkedAt": "2026-12-15T07:44:34.252Z",
+      "owner": "Asiana Airlines",
+      "registration": "HL8584",
+      "type": "A321 251NXSL",
+      "msn": ""
+    },
+    "780cbc": {
+      "checkedAt": "2026-12-15T07:44:34.573Z",
+      "owner": "Air China",
+      "registration": "B-1873",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "780f20": {
+      "checkedAt": "2026-12-15T07:44:34.716Z",
+      "owner": "XiamenAir",
+      "registration": "B-7197",
+      "type": "737NG 85C/W",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -895,7 +1028,7 @@
       "type": "",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T19:24:51.319Z",
-      "lastSeen": "2026-12-14T21:10:56.166Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "AIB08AE3",
@@ -911,7 +1044,7 @@
       "type": "A-350-900",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T19:24:51.319Z",
-      "lastSeen": "2026-12-14T21:10:56.166Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWZFB",
@@ -927,7 +1060,7 @@
       "type": "A-320",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T19:24:51.319Z",
-      "lastSeen": "2026-12-14T19:24:51.319Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWCGO",
@@ -959,12 +1092,13 @@
       "type": "A-321NEO",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T19:24:51.319Z",
-      "lastSeen": "2026-12-14T19:24:51.319Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
-      "lastCallsign": "13386R7B",
+      "lastCallsign": "AIB386B",
       "callsignHistory": [
-        "13386R7B"
+        "13386R7B",
+        "AIB386B"
       ],
       "airborneSeen": false
     },
@@ -975,11 +1109,13 @@
       "type": "A-321NEO",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T19:24:51.319Z",
-      "lastSeen": "2026-12-14T19:24:51.319Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
-      "lastCallsign": "",
-      "callsignHistory": [],
+      "lastCallsign": "13500R8B",
+      "callsignHistory": [
+        "13500R8B"
+      ],
       "airborneSeen": false
     },
     "3c1a6b": {
@@ -1029,9 +1165,269 @@
         "13436RAB"
       ],
       "airborneSeen": false
+    },
+    "384e1a": {
+      "icao24": "384e1a",
+      "registration": "F-WWIW",
+      "msn": "",
+      "type": "A-350-900",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "AIB840",
+      "callsignHistory": [
+        "AIB840"
+      ],
+      "airborneSeen": false
+    },
+    "38409a": {
+      "icao24": "38409a",
+      "registration": "F-WWSU",
+      "msn": "",
+      "type": "A21N",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "AIB01SU",
+      "callsignHistory": [
+        "AIB01SU"
+      ],
+      "airborneSeen": false
+    },
+    "38a11b": {
+      "icao24": "38a11b",
+      "registration": "F-WZNZ",
+      "msn": "",
+      "type": "A-350-900",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "TLS",
+      "lastZone": "TLS",
+      "lastCallsign": "AIB",
+      "callsignHistory": [
+        "AIB"
+      ],
+      "airborneSeen": false
+    },
+    "3c1cc7": {
+      "icao24": "3c1cc7",
+      "registration": "D-AZXI",
+      "msn": "",
+      "type": "A-321",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "",
+      "callsignHistory": [],
+      "airborneSeen": false
+    },
+    "3c1cce": {
+      "icao24": "3c1cce",
+      "registration": "D-AZXP",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "AIB519B",
+      "callsignHistory": [
+        "AIB519B"
+      ],
+      "airborneSeen": false
+    },
+    "3c1cb9": {
+      "icao24": "3c1cb9",
+      "registration": "D-AZWU",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "firstSeen": "2026-12-15T07:44:29.052Z",
+      "lastSeen": "2026-12-15T07:44:29.052Z",
+      "firstZone": "HAM",
+      "lastZone": "HAM",
+      "lastCallsign": "13524R9",
+      "callsignHistory": [
+        "13524R9"
+      ],
+      "airborneSeen": false
     }
   },
-  "transitions": [],
-  "latestActiveSnapshots": [],
-  "totalTrackedAircraft": 9
+  "transitions": [
+    {
+      "detectedAt": "2026-12-15T07:44:29.052Z",
+      "icao24": "3c17ca",
+      "registration": "D-AYAF",
+      "msn": "",
+      "type": "A-321NEO",
+      "zone": "HAM",
+      "fromCallsign": "13386R7B",
+      "toCallsign": "AIB386B"
+    }
+  ],
+  "latestActiveSnapshots": [
+    {
+      "zone": "TLS",
+      "icao24": "384e1a",
+      "registration": "F-WWIW",
+      "msn": "",
+      "type": "A-350-900",
+      "owner": "Airbus",
+      "callsign": "AIB840",
+      "lat": 43.6209,
+      "lon": 1.3613,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "88822f",
+      "registration": "",
+      "msn": "",
+      "type": "",
+      "owner": "Airbus",
+      "callsign": "",
+      "lat": 43.6493,
+      "lon": 1.3556,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "388c7b",
+      "registration": "F-WZFB",
+      "msn": "",
+      "type": "A-350-900",
+      "owner": "Airbus",
+      "callsign": "FWZFB",
+      "lat": 43.6318,
+      "lon": 1.3519,
+      "onGround": true,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "3977db",
+      "registration": "F-WHUS",
+      "msn": "",
+      "type": "A-320",
+      "owner": "Airbus",
+      "callsign": "FWCGO",
+      "lat": 43.6137,
+      "lon": 1.3634,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "38409a",
+      "registration": "F-WWSU",
+      "msn": "",
+      "type": "A21N",
+      "owner": "Airbus",
+      "callsign": "AIB01SU",
+      "lat": 43.651,
+      "lon": 1.3554,
+      "onGround": true,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "TLS",
+      "icao24": "38a11b",
+      "registration": "F-WZNZ",
+      "msn": "",
+      "type": "A-350-900",
+      "owner": "Airbus",
+      "callsign": "AIB",
+      "lat": 43.6206,
+      "lon": 1.3642,
+      "onGround": true,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c17ca",
+      "registration": "D-AYAF",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "callsign": "AIB386B",
+      "lat": 53.5887,
+      "lon": 9.6829,
+      "onGround": true,
+      "geoAltitude": 3162.3,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c17db",
+      "registration": "D-AYAW",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "callsign": "13500R8B",
+      "lat": 53.544,
+      "lon": 9.8222,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1cc7",
+      "registration": "D-AZXI",
+      "msn": "",
+      "type": "A-321",
+      "owner": "Airbus",
+      "callsign": "",
+      "lat": 53.5437,
+      "lon": 9.8236,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1cce",
+      "registration": "D-AZXP",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "callsign": "AIB519B",
+      "lat": 53.5306,
+      "lon": 9.8364,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1cb9",
+      "registration": "D-AZWU",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "callsign": "13524R9",
+      "lat": 53.5401,
+      "lon": 9.8245,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-15T07:44:29.052Z"
+    }
+  ],
+  "totalTrackedAircraft": 15
 }
