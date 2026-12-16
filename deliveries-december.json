@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T23:09:59.404Z",
+  "updatedAt": "2026-12-16T00:59:59.719Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -9,10 +9,10 @@
     "remainingToTarget": 129,
     "annualProgressPct": 85.2,
     "decProgressPct": 19.9,
-    "dayOfMonth": 15,
-    "remainingDaysInDec": 17,
-    "actualDailyPace": 2.13,
-    "requiredDailyPace": 7.59
+    "dayOfMonth": 16,
+    "remainingDaysInDec": 16,
+    "actualDailyPace": 2,
+    "requiredDailyPace": 8.06
   },
   "decemberDeliveriesByMsn": {
     "REG-N74756": {
@@ -369,8 +369,8 @@
     }
   },
   "quota": {
-    "day": "2026-12-15",
-    "usedToday": 60,
+    "day": "2026-12-16",
+    "usedToday": 5,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -487,6 +487,13 @@
       "type": "EMB-190 LR",
       "msn": ""
     },
+    "780099": {
+      "checkedAt": "2026-12-16T01:00:04.100Z",
+      "owner": "Air China",
+      "registration": "B-5793",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
     "780255": {
       "checkedAt": "2026-12-15T03:33:39.239Z",
       "owner": "Air China",
@@ -527,6 +534,13 @@
       "owner": "Air China",
       "registration": "B-5518",
       "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "780688": {
+      "checkedAt": "2026-12-16T01:00:03.404Z",
+      "owner": "Hainan Airlines",
+      "registration": "B-5540",
+      "type": "737NG 84P/W",
       "msn": ""
     },
     "781298": {
@@ -1886,6 +1900,62 @@
       "registration": "166218",
       "type": "RAYTHEON T-6B TEXAN II",
       "msn": ""
+    },
+    "780d81": {
+      "checkedAt": "2026-12-16T01:00:02.749Z",
+      "owner": "Air China",
+      "registration": "B-1762",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "7821ff": {
+      "checkedAt": "2026-12-16T01:00:03.683Z",
+      "owner": "",
+      "registration": "B-32KW",
+      "type": "A-320NEO",
+      "msn": ""
+    },
+    "ae26a3": {
+      "checkedAt": "2026-12-16T01:00:05.244Z",
+      "owner": "United States Coast Guard",
+      "registration": "6577",
+      "type": "MH-65D DOLPHIN",
+      "msn": ""
+    },
+    "ae4a19": {
+      "checkedAt": "2026-12-16T01:00:05.501Z",
+      "owner": "United States Navy",
+      "registration": "166144",
+      "type": "T-6B TEXAN II",
+      "msn": ""
+    },
+    "a5dd92": {
+      "checkedAt": "2026-12-16T01:00:05.705Z",
+      "owner": "Coast 2 Coast LLC",
+      "registration": "N47706",
+      "type": "PA-28 181 ARCHER II",
+      "msn": ""
+    },
+    "ae4bf2": {
+      "checkedAt": "2026-12-16T01:00:05.924Z",
+      "owner": "United States Coast Guard",
+      "registration": "2318",
+      "type": "HC-144B MINOTAUR",
+      "msn": ""
+    },
+    "ae4a4b": {
+      "checkedAt": "2026-12-16T01:00:06.197Z",
+      "owner": "United States Coast Guard",
+      "registration": "6044",
+      "type": "MH-60T JAYHAWK",
+      "msn": ""
+    },
+    "ae58e8": {
+      "checkedAt": "2026-12-16T01:00:33.069Z",
+      "owner": "United States Navy",
+      "registration": "166243",
+      "type": "T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2013,7 +2083,7 @@
       "type": "A220-300",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T21:10:56.166Z",
-      "lastSeen": "2026-12-14T21:10:56.166Z",
+      "lastSeen": "2026-12-16T00:59:59.719Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK315",
@@ -2480,6 +2550,21 @@
       "toCallsign": "CFG7NY"
     }
   ],
-  "latestActiveSnapshots": [],
+  "latestActiveSnapshots": [
+    {
+      "zone": "MIR",
+      "icao24": "c02745",
+      "registration": "C-FOWQ",
+      "msn": "",
+      "type": "A220-300",
+      "owner": "Airbus",
+      "callsign": "ABK315",
+      "lat": 45.6677,
+      "lon": -74.0414,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-16T00:59:59.719Z"
+    }
+  ],
   "totalTrackedAircraft": 30
 }
