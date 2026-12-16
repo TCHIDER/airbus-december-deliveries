@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:37:35.536Z",
+  "updatedAt": "2026-12-16T04:40:04.658Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 20,
+    "usedToday": 25,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -2116,6 +2116,20 @@
       "owner": "United Express",
       "registration": "N21129",
       "type": "ERJ-145 XR",
+      "msn": ""
+    },
+    "78030b": {
+      "checkedAt": "2026-12-16T04:40:07.763Z",
+      "owner": "Shanghai Airlines",
+      "registration": "B-5315",
+      "type": "737NG 86D/W",
+      "msn": ""
+    },
+    "78056e": {
+      "checkedAt": "2026-12-16T04:40:07.985Z",
+      "owner": "Shenzhen Airlines",
+      "registration": "B-6565",
+      "type": "A320 214",
       "msn": ""
     }
   },
