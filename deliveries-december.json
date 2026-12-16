@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:40:04.658Z",
+  "updatedAt": "2026-12-16T05:37:19.659Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 25,
+    "usedToday": 30,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -564,6 +564,13 @@
       "type": "A-320NEO",
       "msn": ""
     },
+    "781488": {
+      "checkedAt": "2026-12-16T05:37:23.213Z",
+      "owner": "",
+      "registration": "B-007N",
+      "type": "A-320NEO",
+      "msn": ""
+    },
     "781526": {
       "checkedAt": "2026-12-15T03:33:38.812Z",
       "owner": "Tianjin Airlines",
@@ -597,6 +604,13 @@
       "owner": "China Express Airlines",
       "registration": "B-32G0",
       "type": "A320 271NSL",
+      "msn": ""
+    },
+    "782301": {
+      "checkedAt": "2026-12-16T05:37:23.050Z",
+      "owner": "",
+      "registration": "B-659R",
+      "type": "ARJ-21-700 XIANGFENG",
       "msn": ""
     },
     "782329": {
@@ -2131,6 +2145,62 @@
       "registration": "B-6565",
       "type": "A320 214",
       "msn": ""
+    },
+    "3801fa": {
+      "checkedAt": "2026-12-16T05:37:20.859Z",
+      "owner": "",
+      "registration": "F-WWID",
+      "type": "A-320NEO",
+      "msn": ""
+    },
+    "3480da": {
+      "checkedAt": "2026-12-16T05:37:21.090Z",
+      "owner": "FedEx Feeder",
+      "registration": "EC-OID",
+      "type": "ATR 72 600F",
+      "msn": ""
+    },
+    "3c6750": {
+      "checkedAt": "2026-12-16T05:37:21.564Z",
+      "owner": "Lufthansa",
+      "registration": "D-AIZP",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "3c41d3": {
+      "checkedAt": "2026-12-16T05:37:21.739Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
+      "msn": ""
+    },
+    "7809fd": {
+      "checkedAt": "2026-12-16T05:37:22.673Z",
+      "owner": "China Southern Airlines",
+      "registration": "B-6979",
+      "type": "A321 231",
+      "msn": ""
+    },
+    "71c226": {
+      "checkedAt": "2026-12-16T05:37:22.810Z",
+      "owner": "Korean Air",
+      "registration": "HL8226",
+      "type": "777 FB5",
+      "msn": ""
+    },
+    "78108b": {
+      "checkedAt": "2026-12-16T05:37:22.848Z",
+      "owner": "China Eastern Airlines",
+      "registration": "B-8651",
+      "type": "A321 211SL",
+      "msn": ""
+    },
+    "780dd9": {
+      "checkedAt": "2026-12-16T05:37:23.330Z",
+      "owner": "China Eastern Airlines",
+      "registration": "B-1513",
+      "type": "737NG 89P/W",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2405,12 +2475,13 @@
       "type": "A-320NEO",
       "owner": "Airbus",
       "firstSeen": "2026-12-15T09:54:39.399Z",
-      "lastSeen": "2026-12-15T09:54:39.399Z",
+      "lastSeen": "2026-12-16T05:37:19.659Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
-      "lastCallsign": "AIBBG07A",
+      "lastCallsign": "AIBBG07B",
       "callsignHistory": [
-        "AIBBG07A"
+        "AIBBG07A",
+        "AIBBG07B"
       ],
       "airborneSeen": false
     },
@@ -2551,7 +2622,7 @@
       "type": "A-321",
       "owner": "Airbus",
       "firstSeen": "2026-12-15T13:28:18.382Z",
-      "lastSeen": "2026-12-15T15:33:09.128Z",
+      "lastSeen": "2026-12-16T05:37:19.659Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "",
@@ -2723,8 +2794,47 @@
       "zone": "HAM",
       "fromCallsign": "CFG2DA",
       "toCallsign": "CFG7NY"
+    },
+    {
+      "detectedAt": "2026-12-16T05:37:19.659Z",
+      "icao24": "380dda",
+      "registration": "F-WWBG",
+      "msn": "",
+      "type": "A-320NEO",
+      "zone": "TLS",
+      "fromCallsign": "AIBBG07A",
+      "toCallsign": "AIBBG07B"
     }
   ],
-  "latestActiveSnapshots": [],
+  "latestActiveSnapshots": [
+    {
+      "zone": "TLS",
+      "icao24": "380dda",
+      "registration": "F-WWBG",
+      "msn": "",
+      "type": "A-320NEO",
+      "owner": "Airbus",
+      "callsign": "AIBBG07B",
+      "lat": 43.6348,
+      "lon": 1.349,
+      "onGround": true,
+      "geoAltitude": null,
+      "seenAt": "2026-12-16T05:37:19.659Z"
+    },
+    {
+      "zone": "HAM",
+      "icao24": "3c1a7a",
+      "registration": "D-AZAR",
+      "msn": "",
+      "type": "A-321",
+      "owner": "Airbus",
+      "callsign": "",
+      "lat": 53.5384,
+      "lon": 9.8222,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-16T05:37:19.659Z"
+    }
+  ],
   "totalTrackedAircraft": 30
 }
