@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T00:59:59.719Z",
+  "updatedAt": "2026-12-16T01:59:48.712Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 5,
+    "usedToday": 10,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -380,6 +380,13 @@
       "owner": "Vueling Airlines",
       "registration": "EC-MLM",
       "type": "A321 231SL",
+      "msn": ""
+    },
+    "347308": {
+      "checkedAt": "2026-12-16T01:59:50.253Z",
+      "owner": "Swiftair",
+      "registration": "EC-NXX",
+      "type": "737NG 8FEBCF/W",
       "msn": ""
     },
     "383712": {
@@ -568,6 +575,13 @@
       "checkedAt": "2026-12-15T03:33:39.027Z",
       "owner": "Shenzhen Airlines",
       "registration": "B-206M",
+      "type": "737MAX 8",
+      "msn": ""
+    },
+    "781750": {
+      "checkedAt": "2026-12-16T01:59:52.251Z",
+      "owner": "XiamenAir",
+      "registration": "B-20CR",
       "type": "737MAX 8",
       "msn": ""
     },
@@ -1956,6 +1970,48 @@
       "registration": "166243",
       "type": "T-6B TEXAN II",
       "msn": ""
+    },
+    "3812da": {
+      "checkedAt": "2026-12-16T01:59:49.888Z",
+      "owner": "",
+      "registration": "F-WWDY",
+      "type": "A-320NEO",
+      "msn": ""
+    },
+    "3969fb": {
+      "checkedAt": "2026-12-16T01:59:50.068Z",
+      "owner": "",
+      "registration": "F-WXXQ",
+      "type": "A21N",
+      "msn": ""
+    },
+    "7800c0": {
+      "checkedAt": "2026-12-16T01:59:51.856Z",
+      "owner": "Shandong Airlines",
+      "registration": "B-5542",
+      "type": "737NG 8FH/W",
+      "msn": ""
+    },
+    "7814ba": {
+      "checkedAt": "2026-12-16T01:59:52.043Z",
+      "owner": "Air China",
+      "registration": "B-1178",
+      "type": "737MAX 8",
+      "msn": ""
+    },
+    "78174f": {
+      "checkedAt": "2026-12-16T01:59:52.445Z",
+      "owner": "XiamenAir",
+      "registration": "B-20CQ",
+      "type": "737MAX 8",
+      "msn": ""
+    },
+    "ae4ea3": {
+      "checkedAt": "2026-12-16T01:59:53.117Z",
+      "owner": "United States Navy",
+      "registration": "166185",
+      "type": "T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2083,7 +2139,7 @@
       "type": "A220-300",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T21:10:56.166Z",
-      "lastSeen": "2026-12-16T00:59:59.719Z",
+      "lastSeen": "2026-12-16T01:59:48.712Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK315",
@@ -2559,11 +2615,11 @@
       "type": "A220-300",
       "owner": "Airbus",
       "callsign": "ABK315",
-      "lat": 45.6677,
-      "lon": -74.0414,
+      "lat": 45.6714,
+      "lon": -74.037,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-16T00:59:59.719Z"
+      "seenAt": "2026-12-16T01:59:48.712Z"
     }
   ],
   "totalTrackedAircraft": 30
