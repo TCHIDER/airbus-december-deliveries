@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:33:22.715Z",
+  "updatedAt": "2026-12-16T22:29:17.648Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 110,
+    "usedToday": 115,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -3923,6 +3923,62 @@
       "registration": "6586",
       "type": "MH-65E DOLPHIN",
       "msn": ""
+    },
+    "3c3e97": {
+      "checkedAt": "2026-12-16T22:29:19.884Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
+      "msn": ""
+    },
+    "c056d2": {
+      "checkedAt": "2026-12-16T22:29:20.609Z",
+      "owner": "Nolinor Aviation",
+      "registration": "C-GGWV",
+      "type": "737 4Y0",
+      "msn": ""
+    },
+    "c03cc6": {
+      "checkedAt": "2026-12-16T22:29:20.820Z",
+      "owner": "Chartright Air",
+      "registration": "C-FXAJ",
+      "type": "CITATION X",
+      "msn": ""
+    },
+    "acfc31": {
+      "checkedAt": "2026-12-16T22:29:22.052Z",
+      "owner": "Continental Aerospace Technologies Inc",
+      "registration": "N936CM",
+      "type": "SR22",
+      "msn": ""
+    },
+    "ae4eae": {
+      "checkedAt": "2026-12-16T22:29:22.072Z",
+      "owner": "United States Navy",
+      "registration": "166196",
+      "type": "T-6B TEXAN II",
+      "msn": ""
+    },
+    "a17d6c": {
+      "checkedAt": "2026-12-16T22:29:22.289Z",
+      "owner": "Presidential Aviation",
+      "registration": "N1952R",
+      "type": "PHENOM 300 E",
+      "msn": ""
+    },
+    "ac833d": {
+      "checkedAt": "2026-12-16T22:29:22.509Z",
+      "owner": "Rockhill Group Inc",
+      "registration": "N905RG",
+      "type": "DIAMOND STAR DA40 NG",
+      "msn": ""
+    },
+    "ae58e5": {
+      "checkedAt": "2026-12-16T22:29:22.524Z",
+      "owner": "United States Navy",
+      "registration": "166240",
+      "type": "T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -4237,7 +4293,7 @@
       "type": "A-350-900",
       "owner": "Airbus",
       "firstSeen": "2026-12-15T11:33:55.727Z",
-      "lastSeen": "2026-12-16T21:33:22.715Z",
+      "lastSeen": "2026-12-16T22:29:17.648Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "FWZFT",
@@ -4319,7 +4375,7 @@
       "type": "A332",
       "owner": "Airbus",
       "firstSeen": "2026-12-15T13:28:18.382Z",
-      "lastSeen": "2026-12-16T21:33:22.715Z",
+      "lastSeen": "2026-12-16T22:29:17.648Z",
       "firstZone": "TLS",
       "lastZone": "TLS",
       "lastCallsign": "AIB2149",
@@ -5276,7 +5332,7 @@
       "lon": 1.3526,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-16T21:33:22.715Z"
+      "seenAt": "2026-12-16T22:29:17.648Z"
     },
     {
       "zone": "TLS",
@@ -5290,21 +5346,7 @@
       "lon": 1.3637,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-16T21:33:22.715Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "38157a",
-      "registration": "F-WWIY",
-      "msn": "",
-      "type": "A-320NEO",
-      "owner": "Airbus",
-      "callsign": "13766R2A",
-      "lat": 43.6341,
-      "lon": 1.3497,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-16T21:33:22.715Z"
+      "seenAt": "2026-12-16T22:29:17.648Z"
     }
   ],
   "totalTrackedAircraft": 56
