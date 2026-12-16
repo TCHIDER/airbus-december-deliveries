@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:29:17.648Z",
+  "updatedAt": "2026-12-16T23:27:41.630Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 115,
+    "usedToday": 120,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -849,6 +849,13 @@
       "owner": "",
       "registration": "B-32PP",
       "type": "A-320NEO",
+      "msn": ""
+    },
+    "782537": {
+      "checkedAt": "2026-12-16T23:27:44.367Z",
+      "owner": "",
+      "registration": "",
+      "type": "",
       "msn": ""
     },
     "896622": {
@@ -3979,6 +3986,27 @@
       "registration": "166240",
       "type": "T-6B TEXAN II",
       "msn": ""
+    },
+    "ae4ea0": {
+      "checkedAt": "2026-12-16T23:27:45.120Z",
+      "owner": "United States Navy",
+      "registration": "166182",
+      "type": "T-6B TEXAN II",
+      "msn": ""
+    },
+    "ae4a29": {
+      "checkedAt": "2026-12-16T23:27:45.314Z",
+      "owner": "United States Navy",
+      "registration": "166160",
+      "type": "T-6B TEXAN II",
+      "msn": ""
+    },
+    "ae54e7": {
+      "checkedAt": "2026-12-16T23:27:45.528Z",
+      "owner": "United States Navy",
+      "registration": "166213",
+      "type": "T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -4343,7 +4371,7 @@
       "type": "A220 300",
       "owner": "Société en commandite Airbus Canada / Airbus Canada Limited Partnership",
       "firstSeen": "2026-12-15T11:33:55.727Z",
-      "lastSeen": "2026-12-16T20:34:01.385Z",
+      "lastSeen": "2026-12-16T23:27:41.630Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK305",
@@ -4611,7 +4639,7 @@
       "type": "A-321NEO",
       "owner": "Airbus",
       "firstSeen": "2026-12-16T07:52:31.665Z",
-      "lastSeen": "2026-12-16T17:28:33.367Z",
+      "lastSeen": "2026-12-16T23:27:41.630Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "12962R4A",
@@ -5321,32 +5349,32 @@
   ],
   "latestActiveSnapshots": [
     {
-      "zone": "TLS",
-      "icao24": "388f7b",
-      "registration": "F-WZFT",
+      "zone": "HAM",
+      "icao24": "3c1ce1",
+      "registration": "D-AZYI",
       "msn": "",
-      "type": "A-350-900",
-      "owner": "Airbus",
-      "callsign": "FWZFT",
-      "lat": 43.6304,
-      "lon": 1.3526,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-16T22:29:17.648Z"
-    },
-    {
-      "zone": "TLS",
-      "icao24": "38293a",
-      "registration": "F-WWYK",
-      "msn": "",
-      "type": "A332",
+      "type": "A-321NEO",
       "owner": "Airbus",
       "callsign": "",
-      "lat": 43.6182,
-      "lon": 1.3637,
+      "lat": 53.5439,
+      "lon": 9.8231,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-16T22:29:17.648Z"
+      "seenAt": "2026-12-16T23:27:41.630Z"
+    },
+    {
+      "zone": "MIR",
+      "icao24": "c0135b",
+      "registration": "C-FHIO",
+      "msn": "",
+      "type": "A220 300",
+      "owner": "Société en commandite Airbus Canada / Airbus Canada Limited Partnership",
+      "callsign": "ABK305",
+      "lat": 45.6829,
+      "lon": -74.0131,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-16T23:27:41.630Z"
     }
   ],
   "totalTrackedAircraft": 56
