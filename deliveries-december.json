@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:44:43.428Z",
+  "updatedAt": "2026-12-16T03:37:35.536Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 15,
+    "usedToday": 20,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -578,11 +578,25 @@
       "type": "737MAX 8",
       "msn": ""
     },
+    "781563": {
+      "checkedAt": "2026-12-16T03:37:38.414Z",
+      "owner": "Shenzhen Airlines",
+      "registration": "B-207D",
+      "type": "737MAX 8",
+      "msn": ""
+    },
     "781750": {
       "checkedAt": "2026-12-16T01:59:52.251Z",
       "owner": "XiamenAir",
       "registration": "B-20CR",
       "type": "737MAX 8",
+      "msn": ""
+    },
+    "782010": {
+      "checkedAt": "2026-12-16T03:37:39.043Z",
+      "owner": "China Express Airlines",
+      "registration": "B-32G0",
+      "type": "A320 271NSL",
       "msn": ""
     },
     "782329": {
@@ -2075,6 +2089,34 @@
       "registration": "166010",
       "type": "RAYTHEON T-6B TEXAN II",
       "msn": ""
+    },
+    "71c038": {
+      "checkedAt": "2026-12-16T03:37:38.637Z",
+      "owner": "Asiana Airlines",
+      "registration": "HL8038",
+      "type": "A321 231SL",
+      "msn": ""
+    },
+    "71c284": {
+      "checkedAt": "2026-12-16T03:37:38.839Z",
+      "owner": "Asiana Airlines",
+      "registration": "HL8284",
+      "type": "777 28EER",
+      "msn": ""
+    },
+    "7823c9": {
+      "checkedAt": "2026-12-16T03:37:39.238Z",
+      "owner": "",
+      "registration": "B-32R3",
+      "type": "A-321NEO",
+      "msn": ""
+    },
+    "a1bff9": {
+      "checkedAt": "2026-12-16T03:37:39.955Z",
+      "owner": "United Express",
+      "registration": "N21129",
+      "type": "ERJ-145 XR",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2669,21 +2711,6 @@
       "toCallsign": "CFG7NY"
     }
   ],
-  "latestActiveSnapshots": [
-    {
-      "zone": "MIR",
-      "icao24": "c02745",
-      "registration": "C-FOWQ",
-      "msn": "",
-      "type": "A220-300",
-      "owner": "Airbus",
-      "callsign": "ABK315",
-      "lat": 45.6848,
-      "lon": -74.0196,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-16T02:44:43.428Z"
-    }
-  ],
+  "latestActiveSnapshots": [],
   "totalTrackedAircraft": 30
 }
