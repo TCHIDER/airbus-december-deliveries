@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T01:59:48.712Z",
+  "updatedAt": "2026-12-16T02:44:43.428Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-16",
-    "usedToday": 10,
+    "usedToday": 15,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -2012,6 +2012,69 @@
       "registration": "166185",
       "type": "T-6B TEXAN II",
       "msn": ""
+    },
+    "a4570a": {
+      "checkedAt": "2026-12-16T02:44:45.402Z",
+      "owner": "United Parcel Service",
+      "registration": "N379UP",
+      "type": "767 300F",
+      "msn": ""
+    },
+    "781ce3": {
+      "checkedAt": "2026-12-16T02:44:46.021Z",
+      "owner": "Air China",
+      "registration": "B-327S",
+      "type": "A321 272NXSL",
+      "msn": ""
+    },
+    "780ad3": {
+      "checkedAt": "2026-12-16T02:44:46.252Z",
+      "owner": "Shandong Airlines",
+      "registration": "B-5755",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "780c0b": {
+      "checkedAt": "2026-12-16T02:44:46.393Z",
+      "owner": "Capital Airlines",
+      "registration": "B-1810",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "780c3a": {
+      "checkedAt": "2026-12-16T02:44:46.540Z",
+      "owner": "Chongqing Airlines",
+      "registration": "B-1826",
+      "type": "A320 232",
+      "msn": ""
+    },
+    "780d58": {
+      "checkedAt": "2026-12-16T02:44:46.690Z",
+      "owner": "Okay Air",
+      "registration": "B-1739",
+      "type": "737NG 9KFER/W",
+      "msn": ""
+    },
+    "a12255": {
+      "checkedAt": "2026-12-16T02:44:47.264Z",
+      "owner": "Vero Technical Support Inc",
+      "registration": "N172TS",
+      "type": "172M SKYHAWK",
+      "msn": ""
+    },
+    "a8e32b": {
+      "checkedAt": "2026-12-16T02:44:47.399Z",
+      "owner": "American Eagle",
+      "registration": "N672AE",
+      "type": "ERJ-145 LR",
+      "msn": ""
+    },
+    "ae171d": {
+      "checkedAt": "2026-12-16T02:44:47.571Z",
+      "owner": "",
+      "registration": "166010",
+      "type": "RAYTHEON T-6B TEXAN II",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -2139,7 +2202,7 @@
       "type": "A220-300",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T21:10:56.166Z",
-      "lastSeen": "2026-12-16T01:59:48.712Z",
+      "lastSeen": "2026-12-16T02:44:43.428Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK315",
@@ -2615,11 +2678,11 @@
       "type": "A220-300",
       "owner": "Airbus",
       "callsign": "ABK315",
-      "lat": 45.6714,
-      "lon": -74.037,
+      "lat": 45.6848,
+      "lon": -74.0196,
       "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-16T01:59:48.712Z"
+      "seenAt": "2026-12-16T02:44:43.428Z"
     }
   ],
   "totalTrackedAircraft": 30
