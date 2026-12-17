@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T03:34:25.566Z",
+  "updatedAt": "2026-12-17T04:39:44.639Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-17",
-    "usedToday": 20,
+    "usedToday": 25,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -4133,6 +4133,34 @@
       "registration": "HL7726",
       "type": "737NG 9B5",
       "msn": ""
+    },
+    "c01a72": {
+      "checkedAt": "2026-12-17T04:39:46.663Z",
+      "owner": "Cargojet Airways",
+      "registration": "C-FKAJ",
+      "type": "757 23APCF",
+      "msn": ""
+    },
+    "780c9b": {
+      "checkedAt": "2026-12-17T04:39:47.283Z",
+      "owner": "Air China",
+      "registration": "B-1852",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "71c252": {
+      "checkedAt": "2026-12-17T04:39:47.457Z",
+      "owner": "Korean Air",
+      "registration": "HL8252",
+      "type": "777 FB5",
+      "msn": ""
+    },
+    "78124a": {
+      "checkedAt": "2026-12-17T04:39:47.632Z",
+      "owner": "Shanghai Airlines",
+      "registration": "B-1332",
+      "type": "737NG 800/W",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -4262,7 +4290,7 @@
       "type": "A220-300",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T21:10:56.166Z",
-      "lastSeen": "2026-12-16T02:44:43.428Z",
+      "lastSeen": "2026-12-17T04:39:44.639Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK315",
@@ -5486,18 +5514,18 @@
   ],
   "latestActiveSnapshots": [
     {
-      "zone": "HAM",
-      "icao24": "3c1ce1",
-      "registration": "D-AZYI",
+      "zone": "MIR",
+      "icao24": "c02745",
+      "registration": "C-FOWQ",
       "msn": "",
-      "type": "A-321NEO",
+      "type": "A220-300",
       "owner": "Airbus",
-      "callsign": "",
-      "lat": 53.5438,
-      "lon": 9.8229,
-      "onGround": false,
+      "callsign": "ABK315",
+      "lat": 45.6854,
+      "lon": -74.0169,
+      "onGround": true,
       "geoAltitude": null,
-      "seenAt": "2026-12-17T03:34:25.566Z"
+      "seenAt": "2026-12-17T04:39:44.639Z"
     }
   ],
   "totalTrackedAircraft": 56
