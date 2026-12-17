@@ -20,9 +20,8 @@
     .card .label { font-size: 0.8rem; color: #94a3b8; }
     .card .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
     .card .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
-    .note { background: #1e293b; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     input[type="search"] { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 0.85rem; min-width: 240px; }
     input[type="search"]::placeholder { color: #64748b; }
     button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 0.82rem; }
@@ -77,9 +76,9 @@
       <div class="sub" id="c-decpct">— % de l'objectif de déc.</div>
     </div>
     <div class="card">
-      <div class="label">1ers départs hors Airbus</div>
-      <div class="val" style="color:#60a5fa" id="c-ff">—</div>
-      <div class="sub" id="c-ff-sub">backfill + scan horaire</div>
+      <div class="label">1ers vols détectés</div>
+      <div class="val" style="color:#60a5fa" id="c-ff">0</div>
+      <div class="sub" id="c-ff-sub">scan horaire OpenSky</div>
     </div>
     <div class="card">
       <div class="label">Cadence Décembre</div>
@@ -88,26 +87,16 @@
     </div>
   </div>
 
-  <h2>1ers départs détectés hors Airbus — Backfill &amp; Radar (<span id="bf-count">0</span>)</h2>
-  <div class="meta" id="bf-meta">Chargement de <code>backfill-first-flights-dec.json</code>...</div>
-  <div class="note">
-    Issu de <strong><code>backfill-first-flights-dec.json</code></strong> (départs uniques du 1er déc. à J-1 UTC, hors Airbus/essais) fusionné avec d'éventuels candidats live. Le badge <strong>Non indexé</strong> met en avant les appareils neufs pas encore présents dans <code>hexdb.io</code>.
-  </div>
+  <h2>1ers vols détectés au scan horaire (<span id="ff-count">0</span>)</h2>
   <div class="toolbar">
-    <input type="search" id="bf-search" placeholder="Rechercher : CS-TUT, TAP, N74756, ICAO24..." />
-    <div class="filters" id="bf-site-filters">
+    <input type="search" id="ff-search" placeholder="Rechercher : CS-TUT, TAP, N74756, ICAO24..." />
+    <div class="filters" id="ff-site-filters" style="margin-bottom:0;">
       <button class="active" data-zone="ALL">Tous sites</button>
       <button data-zone="TLS">TLS</button>
       <button data-zone="XFW">XFW</button>
       <button data-zone="YMX">YMX</button>
       <button data-zone="TSN">TSN</button>
       <button data-zone="BFM">BFM</button>
-    </div>
-    <div class="filters" id="bf-status-filters">
-      <button class="active" data-status="ALL">Tous statuts</button>
-      <button data-status="UNINDEXED">Non indexés</button>
-      <button data-status="CONFIRMED">Confirmés</button>
-      <button data-status="PRIOR0">0 vol -48h</button>
     </div>
   </div>
   <div class="table-wrap">
@@ -122,11 +111,10 @@
           <th>Modèle</th>
           <th>Callsign</th>
           <th>Propriétaire</th>
-          <th>-48 h</th>
           <th>Statut</th>
         </tr>
       </thead>
-      <tbody id="bf-body"></tbody>
+      <tbody id="ff-body"></tbody>
     </table>
   </div>
 
@@ -160,16 +148,16 @@
 
   <script>
     const RAW_BASE = "https://raw.githubusercontent.com/TCHIDER/airbus-december-deliveries/main";
-    const DELIV_SOURCES = [`${RAW_BASE}/deliveries-december.json?t=${Date.now()}`, `./deliveries-december.json?t=${Date.now()}`];
-    const BACKFILL_SOURCES = [`${RAW_BASE}/backfill-first-flights-dec.json?t=${Date.now()}`, `./backfill-first-flights-dec.json?t=${Date.now()}`];
+    const DELIV_SOURCES = [
+      `${RAW_BASE}/deliveries-december.json?t=${Date.now()}`,
+      `./deliveries-december.json?t=${Date.now()}`
+    ];
 
     const ZONE_ALIAS = { HAM: "XFW", MIR: "YMX", TIA: "TSN", MOB: "BFM" };
 
     let store = null;
-    let backfillStore = null;
-    let bfSite = "ALL";
-    let bfStatus = "ALL";
-    let bfQuery = "";
+    let ffSite = "ALL";
+    let ffQuery = "";
     let snapZone = "ALL";
 
     function esc(val) {
@@ -202,74 +190,63 @@
     }
 
     async function loadAll() {
-      const [delivRes, bfRes] = await Promise.all([
-        fetchFirstJson(DELIV_SOURCES),
-        fetchFirstJson(BACKFILL_SOURCES)
-      ]);
-
+      const delivRes = await fetchFirstJson(DELIV_SOURCES);
       store = delivRes.data;
-      backfillStore = bfRes.data;
 
       if (!store) {
         const metaEl = document.getElementById("meta");
         metaEl.style.color = "#f87171";
         metaEl.textContent = `Erreur de chargement deliveries-december.json (${delivRes.error}).`;
       }
-      if (!backfillStore) {
-        const bfMeta = document.getElementById("bf-meta");
-        bfMeta.style.color = "#f87171";
-        bfMeta.textContent = `Impossible de charger backfill-first-flights-dec.json (${bfRes.error}).`;
-      }
       render();
     }
 
-    function getMergedCandidates() {
-      const byIcao = new Map();
+    function getCandidates() {
       const confirmedRegs = new Set();
+      const confirmedHex = new Set();
 
       if (store?.decemberDeliveriesByMsn) {
         for (const d of Object.values(store.decemberDeliveriesByMsn)) {
-          String(d.registrations || "").split("→").map(normAlnum).filter(Boolean).forEach(r => confirmedRegs.add(r));
+          String(d.registrations || "")
+            .split("→")
+            .map(normAlnum)
+            .filter(Boolean)
+            .forEach((r) => confirmedRegs.add(r));
+          if (d.icao24) confirmedHex.add(String(d.icao24).trim().toLowerCase());
         }
       }
 
-      if (Array.isArray(backfillStore?.candidates)) {
-        for (const c of backfillStore.candidates) {
-          if (!c?.icao24) continue;
-          const key = String(c.icao24).toLowerCase();
-          byIcao.set(key, {
-            ...c,
-            icao24: key,
-            site: ZONE_ALIAS[c.site] || c.site || "",
-            confirmedInFeed: Boolean(c.confirmedInFeed || (c.registration && confirmedRegs.has(normAlnum(c.registration))))
-          });
-        }
-      }
+      const rawCandidates = store?.firstFlightCandidates
+        ? Object.values(store.firstFlightCandidates)
+        : [];
 
-      if (store?.firstFlightCandidates) {
-        for (const c of Object.values(store.firstFlightCandidates)) {
-          if (!c?.icao24) continue;
-          const key = String(c.icao24).toLowerCase();
-          const existing = byIcao.get(key) || {};
-          const reg = c.registration || existing.registration || "";
-          byIcao.set(key, {
-            ...existing,
+      return rawCandidates
+        .filter((c) => c && c.icao24)
+        .map((c) => {
+          const hex = String(c.icao24).trim().toLowerCase();
+          const reg = c.registration || "";
+          const confirmed = Boolean(
+            c.confirmedInFeed ||
+            confirmedHex.has(hex) ||
+            (reg && confirmedRegs.has(normAlnum(reg)))
+          );
+          return {
             ...c,
-            icao24: key,
-            site: ZONE_ALIAS[c.zone || existing.site] || c.zone || existing.site || "",
+            icao24: hex,
+            site: ZONE_ALIAS[c.zone || c.site] || c.zone || c.site || "",
             registration: reg,
-            prior48hFlights: c.prior48hFlights ?? existing.prior48hFlights ?? null,
-            confirmedInFeed: Boolean(c.confirmedInFeed || existing.confirmedInFeed || (reg && confirmedRegs.has(normAlnum(reg))))
-          });
-        }
-      }
-
-      return [...byIcao.values()].sort((a, b) => String(b.departedAt || "").localeCompare(String(a.departedAt || "")));
+            confirmedInFeed: confirmed,
+          };
+        })
+        .sort((a, b) => String(b.departedAt || "").localeCompare(String(a.departedAt || "")));
     }
 
     function render() {
-      const merged = getMergedCandidates();
-      const unindexedTotal = merged.filter(c => c.indexedInHexdb === false).length;
+      const candidates = getCandidates();
+      const unindexedTotal = candidates.filter((c) => c.indexedInHexdb === false).length;
+
+      document.getElementById("c-ff").textContent = candidates.length;
+      document.getElementById("c-ff-sub").textContent = `${unindexedTotal} non indexé(s) hexdb`;
 
       if (store) {
         const c = store.counter || {};
@@ -292,10 +269,13 @@
         const decPct = ((decDeliv / decTarget) * 100).toFixed(1);
 
         document.getElementById("meta").style.color = "#94a3b8";
-        document.getElementById("meta").innerHTML = `Dernière mise à jour scan : <strong>${esc(store.updatedAt || "—")}</strong>`;
-        document.getElementById("hero-title").textContent = `Progression annuelle : ${ytd} / ${target} appareils (${annualPct} %)`;
+        document.getElementById("meta").innerHTML =
+          `Dernière mise à jour scan : <strong>${esc(store.updatedAt || "—")}</strong>`;
+        document.getElementById("hero-title").textContent =
+          `Progression annuelle : ${ytd} / ${target} appareils (${annualPct} %)`;
         document.getElementById("bar-base").style.width = `${Math.min(100, (base / target) * 100)}%`;
-        document.getElementById("bar-dec").style.width = `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
+        document.getElementById("bar-dec").style.width =
+          `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
         document.getElementById("leg-dec").textContent = decDeliv;
         document.getElementById("leg-rem").textContent = rem;
 
@@ -312,27 +292,34 @@
           .sort((a, b) => String(b.deliveredAt).localeCompare(String(a.deliveredAt)));
         document.getElementById("deliv-count").textContent = deliveries.length;
         document.getElementById("deliv-body").innerHTML = deliveries.length
-          ? deliveries.map(d => `
-              <tr>
-                <td>${esc(String(d.deliveredAt || "").replace("T", " ").slice(0, 16))}</td>
-                <td><strong>${esc(d.msn || "—")}</strong></td>
-                <td>${esc(d.type || "—")}</td>
-                <td><code>${esc(d.registrations || "—")}</code></td>
-                <td>${esc(d.route || "—")}</td>
-                <td class="wrap">${esc(d.summary || "—")}</td>
-                <td>${d.postUrl ? `<a href="${esc(d.postUrl)}" target="_blank" rel="noopener">Voir</a>` : "—"}</td>
-              </tr>
-            `).join("")
+          ? deliveries.map((d) => {
+              const safeUrl = d.postUrl && !/https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(d.postUrl)
+                ? `<a href="${esc(d.postUrl)}" target="_blank" rel="noopener">Voir</a>`
+                : "—";
+              return `
+                <tr>
+                  <td>${esc(String(d.deliveredAt || "").replace("T", " ").slice(0, 16))}</td>
+                  <td><strong>${esc(d.msn || "—")}</strong></td>
+                  <td>${esc(d.type || "—")}</td>
+                  <td><code>${esc(d.registrations || "—")}</code></td>
+                  <td>${esc(d.route || "—")}</td>
+                  <td class="wrap">${esc(d.summary || "—")}</td>
+                  <td>${safeUrl}</td>
+                </tr>
+              `;
+            }).join("")
           : `<tr><td colspan="7">Aucune livraison confirmée récupérée pour le moment.</td></tr>`;
 
         const snaps = store.latestActiveSnapshots || [];
         const snapFiltered = snapZone === "ALL"
           ? snaps
-          : snaps.filter(s => (ZONE_ALIAS[s.zone] || s.zone) === snapZone);
+          : snaps.filter((s) => (ZONE_ALIAS[s.zone] || s.zone) === snapZone);
         document.getElementById("snap-count").textContent = snapFiltered.length;
         document.getElementById("snap-body").innerHTML = snapFiltered.length
-          ? snapFiltered.map(s => {
-              const alt = typeof s.altitude === "number" ? s.altitude : (typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : null);
+          ? snapFiltered.map((s) => {
+              const alt = typeof s.altitude === "number"
+                ? s.altitude
+                : (typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : null);
               return `
                 <tr>
                   <td><span class="badge">${esc(s.zone)}</span></td>
@@ -348,28 +335,9 @@
           : `<tr><td colspan="7">Aucun appareil détecté sur ce filtre au dernier scan.</td></tr>`;
       }
 
-      document.getElementById("c-ff").textContent = merged.length;
-      document.getElementById("c-ff-sub").textContent = `${unindexedTotal} non indexé(s) hexdb`;
-
-      if (backfillStore) {
-        const s = backfillStore.stats || {};
-        const p = backfillStore.periodUtc || {};
-        document.getElementById("bf-meta").style.color = "#94a3b8";
-        document.getElementById("bf-meta").innerHTML =
-          `Période backfill : <strong>${esc(p.from || "—")} → ${esc(p.to || "—")}</strong> • ` +
-          `Départs lus : ${s.totalDeparturesSeen ?? "—"} • ` +
-          `ICAO24 uniques : ${s.uniqueIcao24Seen ?? "—"} • ` +
-          `Candidats : ${s.singleDepartureAirbusCandidates ?? merged.length} • ` +
-          `Checks -48 h : ${s.prior48hChecksUsed ?? "—"} • ` +
-          `Crédits restants OpenSky : ${s.remainingCreditsReported ?? "n/d"}`;
-      }
-
-      const q = bfQuery.trim().toLowerCase();
-      const filteredBf = merged.filter(c => {
-        if (bfSite !== "ALL" && c.site !== bfSite) return false;
-        if (bfStatus === "UNINDEXED" && c.indexedInHexdb !== false) return false;
-        if (bfStatus === "CONFIRMED" && !c.confirmedInFeed) return false;
-        if (bfStatus === "PRIOR0" && c.prior48hFlights !== 0) return false;
+      const q = ffQuery.trim().toLowerCase();
+      const filteredFf = candidates.filter((c) => {
+        if (ffSite !== "ALL" && c.site !== ffSite) return false;
         if (q) {
           const hay = `${c.registration || ""} ${c.icao24 || ""} ${c.callsign || ""} ${c.owner || ""} ${c.type || ""} ${c.site || ""} ${c.departureAirport || ""} ${c.arrivalAirport || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -377,16 +345,15 @@
         return true;
       });
 
-      document.getElementById("bf-count").textContent = filteredBf.length;
-      document.getElementById("bf-body").innerHTML = filteredBf.length
-        ? filteredBf.map(c => {
+      document.getElementById("ff-count").textContent = filteredFf.length;
+      document.getElementById("ff-body").innerHTML = filteredFf.length
+        ? filteredFf.map((c) => {
             const route = `${c.departureAirport || c.site || "—"} → ${c.arrivalAirport || "n/d"}`;
             const badge = c.confirmedInFeed
               ? `<span class="badge ok">Confirmée</span>`
               : (c.indexedInHexdb === false
                   ? `<span class="badge new">Non indexé</span>`
                   : `<span class="badge warn">À vérifier</span>`);
-            const prior = c.prior48hFlights === 0 ? "0 vol" : (typeof c.prior48hFlights === "number" ? `${c.prior48hFlights} vol(s)` : "n/t");
             return `
               <tr>
                 <td>${esc(String(c.departedAt || "").replace("T", " ").slice(0, 16))}</td>
@@ -397,38 +364,29 @@
                 <td>${esc(c.type || "Inconnu")}</td>
                 <td><code>${esc(c.callsign || "—")}</code></td>
                 <td>${esc(c.owner || "Inconnu / neuf")}</td>
-                <td>${prior}</td>
                 <td>${badge}</td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="10">Aucun vol ne correspond aux filtres actuels.</td></tr>`;
+        : `<tr><td colspan="9">Aucun 1er vol détecté pour le moment.</td></tr>`;
     }
 
-    document.getElementById("bf-search").addEventListener("input", (e) => {
-      bfQuery = e.target.value;
+    document.getElementById("ff-search").addEventListener("input", (e) => {
+      ffQuery = e.target.value;
       render();
     });
 
-    document.getElementById("bf-site-filters").addEventListener("click", (e) => {
+    document.getElementById("ff-site-filters").addEventListener("click", (e) => {
       if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#bf-site-filters button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#ff-site-filters button").forEach((b) => b.classList.remove("active"));
       e.target.classList.add("active");
-      bfSite = e.target.dataset.zone;
-      render();
-    });
-
-    document.getElementById("bf-status-filters").addEventListener("click", (e) => {
-      if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#bf-status-filters button").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      bfStatus = e.target.dataset.status;
+      ffSite = e.target.dataset.zone;
       render();
     });
 
     document.getElementById("snap-filters").addEventListener("click", (e) => {
       if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#snap-filters button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#snap-filters button").forEach((b) => b.classList.remove("active"));
       e.target.classList.add("active");
       snapZone = e.target.dataset.zone;
       render();
