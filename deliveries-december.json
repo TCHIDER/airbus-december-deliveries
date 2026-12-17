@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:47:57.207Z",
+  "updatedAt": "2026-12-17T16:51:51.778Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -2597,28 +2597,6 @@
     "safeCap": 3900
   },
   "icaoMetaCache": {
-    "348209": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:39.168Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "",
-      "registration": "EC-OKJ",
-      "type": "A-320",
-      "typeCode": "A320",
-      "msn": ""
-    },
-    "394829": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:36.559Z",
-      "indexed": true,
-      "manufacturer": "Robin",
-      "owner": "Private",
-      "registration": "F-GSBJ",
-      "type": "DR.400 140B DAUPHIN 4",
-      "typeCode": "DR40",
-      "msn": ""
-    },
     "717011": {
       "v": 2,
       "checkedAt": "2026-12-17T14:42:40.033Z",
@@ -2663,28 +2641,6 @@
       "typeCode": "",
       "msn": ""
     },
-    "38105a": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:37.133Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "",
-      "registration": "F-WWDD",
-      "type": "A-380-800",
-      "typeCode": "A388",
-      "msn": ""
-    },
-    "4063de": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:37.312Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "British Airways",
-      "registration": "G-EUYJ",
-      "type": "A320 232",
-      "typeCode": "A320",
-      "msn": ""
-    },
     "38157a": {
       "v": 2,
       "checkedAt": "2026-12-17T14:42:37.463Z",
@@ -2705,28 +2661,6 @@
       "registration": "",
       "type": "",
       "typeCode": "",
-      "msn": ""
-    },
-    "0a0075": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:37.833Z",
-      "indexed": true,
-      "manufacturer": "Boeing",
-      "owner": "Air Algerie",
-      "registration": "7T-VKE",
-      "type": "737NG 8D6/W",
-      "typeCode": "B738",
-      "msn": ""
-    },
-    "392aeb": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:38.024Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "Air France",
-      "registration": "F-GKXL",
-      "type": "A320 214",
-      "typeCode": "A320",
       "msn": ""
     },
     "38e83b": {
@@ -2773,17 +2707,6 @@
       "typeCode": "A359",
       "msn": ""
     },
-    "3c56f2": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:38.999Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "Eurowings",
-      "registration": "D-AEWR",
-      "type": "A320 214SL",
-      "typeCode": "A320",
-      "msn": ""
-    },
     "3c17d0": {
       "v": 2,
       "checkedAt": "2026-12-17T14:42:39.691Z",
@@ -2793,17 +2716,6 @@
       "registration": "D-AYAL",
       "type": "A-321NEO",
       "typeCode": "A21N",
-      "msn": ""
-    },
-    "3c1243": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:39.840Z",
-      "indexed": true,
-      "manufacturer": "Airbus",
-      "owner": "",
-      "registration": "D-AVXU",
-      "type": "A-321",
-      "typeCode": "A321",
       "msn": ""
     },
     "3c1a6b": {
@@ -2872,28 +2784,6 @@
       "typeCode": "BCS3",
       "msn": ""
     },
-    "c06612": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:47.696Z",
-      "indexed": true,
-      "manufacturer": "Pilatus",
-      "owner": "Chrono Aviation Inc",
-      "registration": "C-GMQZ",
-      "type": "PC-12 45",
-      "typeCode": "PC12",
-      "msn": ""
-    },
-    "c052bb": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:47.869Z",
-      "indexed": true,
-      "manufacturer": "Bombardier",
-      "owner": "Nav Canada",
-      "registration": "C-GFIO",
-      "type": "CRJ 200ER",
-      "typeCode": "CRJ2",
-      "msn": ""
-    },
     "39bb2a": {
       "v": 2,
       "checkedAt": "2026-12-17T14:42:48.033Z",
@@ -2905,39 +2795,6 @@
       "typeCode": "",
       "msn": ""
     },
-    "a82a6c": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:48.230Z",
-      "indexed": true,
-      "manufacturer": "Cirrus Design",
-      "owner": "Astute Wing Inc Trustee",
-      "registration": "N625SM",
-      "type": "SR22T",
-      "typeCode": "S22T",
-      "msn": ""
-    },
-    "c00794": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:48.372Z",
-      "indexed": true,
-      "manufacturer": "de Havilland Canada",
-      "owner": "Air Creebec",
-      "registration": "C-FCWP",
-      "type": "DHC-8 102",
-      "typeCode": "DH8A",
-      "msn": ""
-    },
-    "780b50": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:49.143Z",
-      "indexed": true,
-      "manufacturer": "Boeing",
-      "owner": "Okay Air",
-      "registration": "B-5843",
-      "type": "737NG 86N/W",
-      "typeCode": "B738",
-      "msn": ""
-    },
     "781fa7": {
       "v": 2,
       "checkedAt": "2026-12-17T14:42:49.332Z",
@@ -2947,39 +2804,6 @@
       "registration": "B-32EU",
       "type": "A320 251NSL",
       "typeCode": "A20N",
-      "msn": ""
-    },
-    "780d84": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:49.472Z",
-      "indexed": true,
-      "manufacturer": "Boeing",
-      "owner": "Air China",
-      "registration": "B-1765",
-      "type": "737NG 89L/W",
-      "typeCode": "B738",
-      "msn": ""
-    },
-    "7806ed": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:42:49.647Z",
-      "indexed": true,
-      "manufacturer": "Boeing",
-      "owner": "XiamenAir",
-      "registration": "B-5565",
-      "type": "737NG 86N/W",
-      "typeCode": "B738",
-      "msn": ""
-    },
-    "a295ff": {
-      "v": 2,
-      "checkedAt": "2026-12-17T14:43:02.414Z",
-      "indexed": true,
-      "manufacturer": "Honda Aircraft Company",
-      "owner": "Honda Aviation Service Co",
-      "registration": "N266HJ",
-      "type": "HONDA JET HA-420 ELITE II",
-      "typeCode": "HDJT",
       "msn": ""
     }
   },
