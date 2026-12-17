@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:12:59.138Z",
+  "updatedAt": "2026-12-17T15:31:12.919Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -3009,5 +3009,6 @@
       "liveErrorsSample": []
     }
   },
-  "incomingFerryFlights": {}
+  "incomingFerryFlights": {},
+  "plannedFlights": []
 }
