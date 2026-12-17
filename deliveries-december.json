@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T23:27:41.630Z",
+  "updatedAt": "2026-12-17T00:47:59.564Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -9,10 +9,10 @@
     "remainingToTarget": 129,
     "annualProgressPct": 85.2,
     "decProgressPct": 19.9,
-    "dayOfMonth": 16,
-    "remainingDaysInDec": 16,
-    "actualDailyPace": 2,
-    "requiredDailyPace": 8.06
+    "dayOfMonth": 17,
+    "remainingDaysInDec": 15,
+    "actualDailyPace": 1.88,
+    "requiredDailyPace": 8.6
   },
   "decemberDeliveriesByMsn": {
     "REG-N74756": {
@@ -369,8 +369,8 @@
     }
   },
   "quota": {
-    "day": "2026-12-16",
-    "usedToday": 120,
+    "day": "2026-12-17",
+    "usedToday": 5,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -4007,6 +4007,20 @@
       "registration": "166213",
       "type": "T-6B TEXAN II",
       "msn": ""
+    },
+    "c0220d": {
+      "checkedAt": "2026-12-17T00:48:01.309Z",
+      "owner": "Sunwing Airlines",
+      "registration": "C-FMXG",
+      "type": "737MAX 8",
+      "msn": ""
+    },
+    "c05c24": {
+      "checkedAt": "2026-12-17T00:48:01.516Z",
+      "owner": "Air Inuit",
+      "registration": "C-GIXF",
+      "type": "DHC-8 315Q",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -5347,35 +5361,6 @@
       "toCallsign": "13766R2A"
     }
   ],
-  "latestActiveSnapshots": [
-    {
-      "zone": "HAM",
-      "icao24": "3c1ce1",
-      "registration": "D-AZYI",
-      "msn": "",
-      "type": "A-321NEO",
-      "owner": "Airbus",
-      "callsign": "",
-      "lat": 53.5439,
-      "lon": 9.8231,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-16T23:27:41.630Z"
-    },
-    {
-      "zone": "MIR",
-      "icao24": "c0135b",
-      "registration": "C-FHIO",
-      "msn": "",
-      "type": "A220 300",
-      "owner": "Société en commandite Airbus Canada / Airbus Canada Limited Partnership",
-      "callsign": "ABK305",
-      "lat": 45.6829,
-      "lon": -74.0131,
-      "onGround": false,
-      "geoAltitude": null,
-      "seenAt": "2026-12-16T23:27:41.630Z"
-    }
-  ],
+  "latestActiveSnapshots": [],
   "totalTrackedAircraft": 56
 }
