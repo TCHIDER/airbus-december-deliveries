@@ -7,6 +7,9 @@ const AIRCRAFT_FLIGHTS_URL = "https://opensky-network.org/api/flights/aircraft";
 const HEXDB_URL = "https://hexdb.io/api/v1/aircraft";
 const BSKY_FEED_URL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed";
 const OUTPUT_FILE = "deliveries-december.json";
+const PLANNED_FILE = "planned-flights.json"; // watchlist : 1ers vols planifiés
+// ICAO24 à ignorer (faux positifs : véhicules, jets privés...), séparés par des virgules
+const IGNORED_ICAO24 = new Set(String(process.env.IGNORED_ICAO24 || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean));
 
 const STATUS_FERRY_INCOMING = "Fery Flight Incoming";
 
@@ -477,9 +480,18 @@ function normalizeTargetDeliveryType(rawType) {
   return null;
 }
 
+// ICAO24 neuf : inconnu de hexdb (404) et donc sans type ni immatriculation
+function isUnindexedNewAircraft(o) {
+  const rawType = [o?.type, o?.typeCode, o?.model].filter(Boolean).join(" ").trim();
+  if (rawType) return false;
+  return (o?.v === 2 && o?.indexed === false) || o?.indexedInHexdb === false;
+}
+
 function isEligibleDeliveryAircraft(metaOrObj, callsign = "") {
   const reg = metaOrObj?.registration || metaOrObj?.registrations || "";
   if (isAirbusTestAircraft(reg, callsign)) return false;
+  if (IGNORED_ICAO24.has(String(metaOrObj?.icao24 || "").toLowerCase())) return false;
+  if (isUnindexedNewAircraft(metaOrObj)) return true;
 
   const rawType = [
     metaOrObj?.type,
@@ -861,8 +873,10 @@ function recordQuotaHeaders(res, store) {
 }
 
 async function getAircraftMeta(icao24, cache) {
-  if (cache[icao24] && cache[icao24].v === 2) {
-    return cache[icao24];
+  const cur = cache[icao24];
+  const stale = cur && !cur.indexed && cur.checkedAt && Date.now() - Date.parse(cur.checkedAt) > 6 * 3600 * 1000;
+  if (cur && cur.v === 2 && !stale) {
+    return cur;
   }
   try {
     const res = await fetch(`${HEXDB_URL}/${icao24}`, {
@@ -1159,7 +1173,7 @@ async function main() {
       if (cached?.s === "r") continue;
 
       if (cached?.s === "f") {
-        const meta = store.icaoMetaCache[icao24] || {};
+        const meta = { ...(await getAircraftMeta(icao24, store.icaoMetaCache)), icao24 };
         if (!isEligibleDeliveryAircraft(meta, callsign)) {
           delete store.pendingFirstFlightChecks[icao24];
           continue;
@@ -1293,7 +1307,7 @@ async function main() {
       store.aircraftHistoryCache[cand.icao24] = { s: "f", n: 0, t: nowIso };
       delete store.pendingFirstFlightChecks[cand.icao24];
 
-      if (isEligibleDeliveryAircraft(meta, cand.callsign)) {
+      if (isEligibleDeliveryAircraft({ ...meta, icao24: cand.icao24 }, cand.callsign)) {
         const normType = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || "";
         const added = upsertCandidate(store, {
           ...cand,
@@ -1322,7 +1336,7 @@ async function main() {
         break;
       }
 
-      const url = `${STATES_URL}?lamin=${site.lamin}&lomin=${site.lomin}&lamax=${site.lamax}&lomax=${site.lomax}`;
+      const url = `${STATES_URL}?lamin=${site.lamin}&lomin=${site.lomin}&lamax=${site.lamax}&lomax=${site.lomax}&extended=1`;
       let res;
       try {
         res = await openskyGet(url, tokenMgr);
@@ -1360,6 +1374,8 @@ async function main() {
         const icao24 = String(s[0] || "").trim().toLowerCase();
         if (!icao24) continue;
 
+        const category = Number(s[17]);
+        if (Number.isFinite(category) && category >= 14) continue; // drone, véhicule, obstacle
         const callsign = String(s[1] || "").trim().toUpperCase();
         const lon = s[5];
         const lat = s[6];
@@ -1370,7 +1386,7 @@ async function main() {
         const altMeters = typeof geoAltitude === "number" ? geoAltitude : baroAltitude;
         const meta = await getAircraftMeta(icao24, store.icaoMetaCache);
 
-        const eligibleDelivery = isEligibleDeliveryAircraft(meta, callsign);
+        const eligibleDelivery = isEligibleDeliveryAircraft({ ...meta, icao24 }, callsign);
         const normType = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || "";
 
         let cachedHistory = store.aircraftHistoryCache[icao24];
@@ -1419,6 +1435,27 @@ async function main() {
           };
         }
 
+        // ICAO24 neuf jamais vu en vol, détecté sur un site Airbus : visible avant le décollage
+        if (isFerryIncoming && !meta.indexed && meta.v === 2) {
+          const added = upsertCandidate(store, {
+            icao24,
+            zone: site.code,
+            departureAirport: site.icao,
+            arrivalAirport: "",
+            callsign,
+            registration: "",
+            type: "",
+            owner: "",
+            msn: "",
+            indexedInHexdb: false,
+            onGroundPreFlight: true,
+            source: "radar_ground",
+            priorLookbackDays: HISTORY_LOOKBACK_DAYS,
+            detectedAt: nowIso,
+          });
+          if (added) candidatesAdded += 1;
+        }
+
         const statusLabel = isFerryIncoming
           ? STATUS_FERRY_INCOMING
           : (eligibleDelivery && cachedHistory?.s === "f"
@@ -1449,6 +1486,54 @@ async function main() {
       await new Promise((r) => setTimeout(r, 200));
     }
   }
+
+  // Un candidat non indexé peut le devenir : on récupère immat./type/propriétaire
+  for (const cand of Object.values(store.firstFlightCandidates || {})) {
+    if (cand.indexedInHexdb !== false) continue;
+    const meta = await getAircraftMeta(cand.icao24, store.icaoMetaCache);
+    if (meta.indexed) {
+      cand.registration = meta.registration || cand.registration;
+      cand.type = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || cand.type;
+      cand.owner = meta.owner || cand.owner;
+      cand.msn = meta.msn || cand.msn;
+      cand.indexedInHexdb = true;
+    }
+  }
+
+  // Watchlist des 1ers vols planifiés (planned-flights.json)
+  const plannedOut = [];
+  if (fs.existsSync(PLANNED_FILE)) {
+    try {
+      const planned = JSON.parse(fs.readFileSync(PLANNED_FILE, "utf8"));
+      for (const p of Array.isArray(planned) ? planned : []) {
+        const reg = normAlnum(p.registration);
+        const hex = String(p.icao24 || "").trim().toLowerCase();
+        if (!reg && !hex) continue;
+        if (isAlreadyConfirmed(store, p.registration, hex)) continue;
+        const cand = Object.values(store.firstFlightCandidates).find(
+          (c) => (hex && c.icao24 === hex) || (reg && normAlnum(c.registration) === reg)
+        );
+        if (cand) {
+          if (!cand.registration && p.registration) cand.registration = String(p.registration).toUpperCase();
+          if (!cand.type && p.type) cand.type = normalizeTargetDeliveryType(p.type) || cand.type;
+          if (!cand.owner && p.owner) cand.owner = p.owner;
+        }
+        plannedOut.push({
+          registration: String(p.registration || "").toUpperCase(),
+          icao24: hex || cand?.icao24 || "",
+          site: p.site || "",
+          type: p.type || "",
+          owner: p.owner || "",
+          plannedAt: p.plannedAt || "",
+          note: p.note || "",
+          status: cand ? (cand.departedAt ? "first_flight" : "on_ground") : "planned",
+        });
+      }
+    } catch (err) {
+      console.warn(`${PLANNED_FILE} illisible :`, err.message);
+    }
+  }
+  store.plannedFlights = plannedOut;
 
   // Nettoie tout candidat ou "Fery Flight Incoming" qui ne correspond pas aux types/immatriculations cibles
   for (const [icao24, cand] of Object.entries(store.firstFlightCandidates || {})) {
