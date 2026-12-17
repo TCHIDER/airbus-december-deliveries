@@ -2591,10 +2591,10 @@
   "aircraftHistoryCache": {},
   "quota": {
     "day": "2026-12-17",
-    "usedToday": 5480,
+    "usedToday": 0,
     "remainingReported": 1120,
-    "dailyLimit": 4000,
-    "safeCap": 3900
+    "dailyLimit": 10000,
+    "safeCap": 8000
   },
   "icaoMetaCache": {
     "717011": {
@@ -2824,7 +2824,7 @@
       "hasClientSecret": true,
       "hasOAuthToken": true,
       "tokenError": null,
-      "stoppedReason": "DAILY_SAFE_CAP atteint (5480/3900)",
+      "stoppedReason": null,
       "departureHttpStatusCounts": {},
       "departureErrorsSample": [],
       "historyHttpStatusCounts": {},
