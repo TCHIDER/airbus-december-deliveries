@@ -1,18 +1,81 @@
 {
-  "generatedAt": "2026-12-17T13:48:53.626Z",
+  "generatedAt": "2026-12-17T13:57:54.263Z",
   "periodUtc": {
     "from": "2026-12-01",
     "to": "2026-12-16"
   },
   "stats": {
-    "departureCalls": 80,
+    "departureCalls": 1,
     "totalDeparturesSeen": 0,
     "uniqueIcao24Seen": 0,
     "singleDepartureAirbusCandidates": 0,
     "nonIndexedCount": 0,
     "confirmedMatches": 0,
     "prior48hChecksUsed": 0,
-    "remainingCreditsReported": null
+    "remainingCreditsReported": null,
+    "diagnostic": {
+      "hasClientId": false,
+      "hasClientSecret": false,
+      "hasOAuthToken": false,
+      "tokenError": "OPENSKY_CLIENT_ID ou OPENSKY_CLIENT_SECRET absent/vide dans env.",
+      "stoppedReason": "HTTP 403 (accès refusé sur /api/flights/departure)",
+      "httpStatusCounts": {
+        "403": 1
+      },
+      "empty200Count": 0,
+      "perSiteStats": {
+        "TLS": {
+          "calls": 1,
+          "departures": 0,
+          "empty200": 0,
+          "errors": 1
+        },
+        "XFW": {
+          "calls": 0,
+          "departures": 0,
+          "empty200": 0,
+          "errors": 0
+        },
+        "YMX": {
+          "calls": 0,
+          "departures": 0,
+          "empty200": 0,
+          "errors": 0
+        },
+        "TSN": {
+          "calls": 0,
+          "departures": 0,
+          "empty200": 0,
+          "errors": 0
+        },
+        "BFM": {
+          "calls": 0,
+          "departures": 0,
+          "empty200": 0,
+          "errors": 0
+        }
+      },
+      "firstRequestSample": {
+        "site": "TLS",
+        "day": "2026-12-01",
+        "url": "https://opensky-network.org/api/flights/departure?airport=LFBO&begin=1796083200&end=1796169599",
+        "status": 403,
+        "headers": {
+          "content-type": "application/json"
+        }
+      },
+      "sampleError": {
+        "status": 403,
+        "site": "TLS",
+        "day": "2026-12-01",
+        "url": "https://opensky-network.org/api/flights/departure?airport=LFBO&begin=1796083200&end=1796169599",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "You cannot access historical flights"
+      },
+      "nonArraySample": null
+    }
   },
   "candidates": []
 }
