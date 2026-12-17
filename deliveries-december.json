@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T04:39:44.639Z",
+  "updatedAt": "2026-12-17T05:38:18.276Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-17",
-    "usedToday": 25,
+    "usedToday": 30,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -648,11 +648,25 @@
       "type": "737NG 89L/W",
       "msn": ""
     },
+    "780556": {
+      "checkedAt": "2026-12-17T05:38:22.008Z",
+      "owner": "China Eastern Airlines",
+      "registration": "B-6558",
+      "type": "A320 232",
+      "msn": ""
+    },
     "780617": {
       "checkedAt": "2026-12-15T03:33:39.412Z",
       "owner": "Shenzhen Airlines",
       "registration": "B-6649",
       "type": "A320 214",
+      "msn": ""
+    },
+    "780629": {
+      "checkedAt": "2026-12-17T05:38:22.209Z",
+      "owner": "China Southern Airlines",
+      "registration": "B-6658",
+      "type": "A321 231",
       "msn": ""
     },
     "780631": {
@@ -4161,6 +4175,55 @@
       "registration": "B-1332",
       "type": "737NG 800/W",
       "msn": ""
+    },
+    "4bab48": {
+      "checkedAt": "2026-12-17T05:38:20.096Z",
+      "owner": "Turkish Airlines",
+      "registration": "TC-JZH",
+      "type": "737NG 800/W",
+      "msn": ""
+    },
+    "c04af3": {
+      "checkedAt": "2026-12-17T05:38:20.836Z",
+      "owner": "Cargojet Airways",
+      "registration": "C-GCJY",
+      "type": "757 223PCF/W",
+      "msn": ""
+    },
+    "7800b9": {
+      "checkedAt": "2026-12-17T05:38:21.571Z",
+      "owner": "Air China",
+      "registration": "B-5211",
+      "type": "737NG 79L",
+      "msn": ""
+    },
+    "7800f6": {
+      "checkedAt": "2026-12-17T05:38:21.782Z",
+      "owner": "Shanghai Airlines",
+      "registration": "B-5833",
+      "type": "737NG 86D/W",
+      "msn": ""
+    },
+    "71c708": {
+      "checkedAt": "2026-12-17T05:38:22.435Z",
+      "owner": "",
+      "registration": "HL8708",
+      "type": "A-330-200",
+      "msn": ""
+    },
+    "780e76": {
+      "checkedAt": "2026-12-17T05:38:22.659Z",
+      "owner": "Air China",
+      "registration": "B-6497",
+      "type": "737NG 89L/W",
+      "msn": ""
+    },
+    "0d085d": {
+      "checkedAt": "2026-12-17T05:38:23.440Z",
+      "owner": "AeroMexico",
+      "registration": "XA-AMR",
+      "type": "787 8",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -4290,7 +4353,7 @@
       "type": "A220-300",
       "owner": "Airbus",
       "firstSeen": "2026-12-14T21:10:56.166Z",
-      "lastSeen": "2026-12-17T04:39:44.639Z",
+      "lastSeen": "2026-12-17T05:38:18.276Z",
       "firstZone": "MIR",
       "lastZone": "MIR",
       "lastCallsign": "ABK315",
@@ -5042,7 +5105,7 @@
       "type": "A-319",
       "owner": "Airbus",
       "firstSeen": "2026-12-16T16:31:17.130Z",
-      "lastSeen": "2026-12-16T17:28:33.367Z",
+      "lastSeen": "2026-12-17T05:38:18.276Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
       "lastCallsign": "13607R4A",
@@ -5514,6 +5577,20 @@
   ],
   "latestActiveSnapshots": [
     {
+      "zone": "HAM",
+      "icao24": "3c1253",
+      "registration": "D-AVYK",
+      "msn": "",
+      "type": "A-319",
+      "owner": "Airbus",
+      "callsign": "",
+      "lat": 53.5403,
+      "lon": 9.8237,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-17T05:38:18.276Z"
+    },
+    {
       "zone": "MIR",
       "icao24": "c02745",
       "registration": "C-FOWQ",
@@ -5523,9 +5600,9 @@
       "callsign": "ABK315",
       "lat": 45.6854,
       "lon": -74.0169,
-      "onGround": true,
+      "onGround": false,
       "geoAltitude": null,
-      "seenAt": "2026-12-17T04:39:44.639Z"
+      "seenAt": "2026-12-17T05:38:18.276Z"
     }
   ],
   "totalTrackedAircraft": 56
