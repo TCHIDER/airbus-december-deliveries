@@ -7,27 +7,35 @@
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
     h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    h2 { font-size: 1.15rem; margin-top: 28px; }
-    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    h2 { font-size: 1.12rem; margin-top: 28px; margin-bottom: 10px; }
+    .meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px; line-height: 1.45; }
     .hero { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
     .progress-wrap { background: #0f172a; border-radius: 999px; height: 18px; overflow: hidden; border: 1px solid #334155; margin: 12px 0 8px; }
     .progress-base { background: #3b82f6; height: 100%; float: left; transition: width 0.3s ease; }
     .progress-dec { background: #22c55e; height: 100%; float: left; transition: width 0.3s ease; }
     .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; color: #94a3b8; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
     .card .label { font-size: 0.8rem; color: #94a3b8; }
     .card .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
     .card .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    .note { background: #1e293b; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    input[type="search"] { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 0.85rem; min-width: 240px; }
+    input[type="search"]::placeholder { color: #64748b; }
+    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 0.82rem; }
     button.active { background: #2563eb; border-color: #3b82f6; }
-    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.88rem; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #334155; white-space: nowrap; }
+    td.wrap { white-space: normal; min-width: 220px; }
     th { background: #0f172a; color: #94a3b8; font-weight: 600; }
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #334155; }
-    .air { background: #14532d; color: #86efac; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; background: #334155; display: inline-block; }
+    .ok { background: #14532d; color: #86efac; }
+    .warn { background: #78350f; color: #fde68a; }
+    .new { background: #1e3a8a; color: #93c5fd; }
     a { color: #60a5fa; text-decoration: none; }
     a:hover { text-decoration: underline; }
   </style>
@@ -39,7 +47,7 @@
   <div class="hero">
     <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
       <strong style="font-size:1.1rem;" id="hero-title">Progression annuelle : — / 870</strong>
-      <span style="color:#94a3b8; font-size:0.9rem;" id="hero-sub">Base fin nov. : 709 • Objectif déc. : 161</span>
+      <span style="color:#94a3b8; font-size:0.9rem;">Base fin nov. : 709 • Objectif déc. : 161</span>
     </div>
     <div class="progress-wrap">
       <div class="progress-base" id="bar-base" style="width:81.5%"></div>
@@ -47,14 +55,14 @@
     </div>
     <div class="legend">
       <span><i class="dot" style="background:#3b82f6"></i>Janv.–Nov. 2026 (709)</span>
-      <span><i class="dot" style="background:#22c55e"></i>Livraisons Décembre (<span id="leg-dec">0</span>)</span>
+      <span><i class="dot" style="background:#22c55e"></i>Livraisons confirmées Décembre (<span id="leg-dec">0</span>)</span>
       <span><i class="dot" style="background:#0f172a; border:1px solid #475569"></i>Restant (<span id="leg-rem">161</span>)</span>
     </div>
   </div>
 
   <div class="cards">
     <div class="card">
-      <div class="label">Total livré 2026</div>
+      <div class="label">Total confirmé 2026</div>
       <div class="val" id="c-ytd">— / 870</div>
       <div class="sub" id="c-pct">— % de l'objectif annuel</div>
     </div>
@@ -64,9 +72,14 @@
       <div class="sub" id="c-days">— jours restants en déc.</div>
     </div>
     <div class="card">
-      <div class="label">Livrés en Décembre</div>
+      <div class="label">Confirmés Décembre</div>
       <div class="val" style="color:#22c55e" id="c-dec">— / 161</div>
       <div class="sub" id="c-decpct">— % de l'objectif de déc.</div>
+    </div>
+    <div class="card">
+      <div class="label">1ers départs hors Airbus</div>
+      <div class="val" style="color:#60a5fa" id="c-ff">—</div>
+      <div class="sub" id="c-ff-sub">backfill + scan horaire</div>
     </div>
     <div class="card">
       <div class="label">Cadence Décembre</div>
@@ -75,147 +88,353 @@
     </div>
   </div>
 
-  <h2>Livraisons confirmées depuis le 1er décembre 2026 (<span id="deliv-count">0</span>)</h2>
-  <table>
-    <thead>
-      <tr><th>Date (UTC)</th><th>MSN</th><th>Modèle</th><th>Immat.</th><th>Route</th><th>Détails / Compagnie</th><th>Source</th></tr>
-    </thead>
-    <tbody id="deliv-body"></tbody>
-  </table>
-
-  <h2>Radar Live Airbus (Essais &amp; Convoyages actifs)</h2>
-  <div class="filters" id="filters">
-    <button class="active" data-zone="ALL">Toutes zones</button>
-    <button data-zone="TLS">TLS</button>
-    <button data-zone="HAM">HAM (D-Axxx)</button>
-    <button data-zone="MIR">MIR (C-Fxxx/ABK/BCS3)</button>
-    <button data-zone="TIA">TIA</button>
-    <button data-zone="MOB">MOB</button>
+  <h2>1ers départs détectés hors Airbus — Backfill &amp; Radar (<span id="bf-count">0</span>)</h2>
+  <div class="meta" id="bf-meta">Chargement de <code>backfill-first-flights-dec.json</code>...</div>
+  <div class="note">
+    Issu de <strong><code>backfill-first-flights-dec.json</code></strong> (départs uniques du 1er déc. à J-1 UTC, hors Airbus/essais) fusionné avec d'éventuels candidats live. Le badge <strong>Non indexé</strong> met en avant les appareils neufs pas encore présents dans <code>hexdb.io</code>.
+  </div>
+  <div class="toolbar">
+    <input type="search" id="bf-search" placeholder="Rechercher : CS-TUT, TAP, N74756, ICAO24..." />
+    <div class="filters" id="bf-site-filters">
+      <button class="active" data-zone="ALL">Tous sites</button>
+      <button data-zone="TLS">TLS</button>
+      <button data-zone="XFW">XFW</button>
+      <button data-zone="YMX">YMX</button>
+      <button data-zone="TSN">TSN</button>
+      <button data-zone="BFM">BFM</button>
+    </div>
+    <div class="filters" id="bf-status-filters">
+      <button class="active" data-status="ALL">Tous statuts</button>
+      <button data-status="UNINDEXED">Non indexés</button>
+      <button data-status="CONFIRMED">Confirmés</button>
+      <button data-status="PRIOR0">0 vol -48h</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Départ (UTC)</th>
+          <th>Site</th>
+          <th>Route</th>
+          <th>Immat.</th>
+          <th>ICAO24</th>
+          <th>Modèle</th>
+          <th>Callsign</th>
+          <th>Propriétaire</th>
+          <th>-48 h</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="bf-body"></tbody>
+    </table>
   </div>
 
-  <table>
-    <thead>
-      <tr><th>Zone</th><th>MSN</th><th>Immat.</th><th>Modèle</th><th>Callsign</th><th>Compagnie</th><th>État</th><th>Altitude (m)</th></tr>
-    </thead>
-    <tbody id="snap-body"></tbody>
-  </table>
+  <h2>Livraisons confirmées depuis le 1er décembre 2026 (<span id="deliv-count">0</span>)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Date (UTC)</th><th>MSN</th><th>Modèle</th><th>Immat.</th><th>Route</th><th>Détails / Compagnie</th><th>Source</th></tr>
+      </thead>
+      <tbody id="deliv-body"></tbody>
+    </table>
+  </div>
+
+  <h2>Radar Live (<span id="snap-count">0</span>)</h2>
+  <div class="filters" id="snap-filters">
+    <button class="active" data-zone="ALL">Toutes zones</button>
+    <button data-zone="TLS">TLS</button>
+    <button data-zone="XFW">XFW / HAM</button>
+    <button data-zone="YMX">YMX / MIR</button>
+    <button data-zone="TSN">TSN / TIA</button>
+    <button data-zone="BFM">BFM / MOB</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Zone</th><th>Immat.</th><th>Modèle</th><th>Callsign</th><th>Propriétaire</th><th>État</th><th>Alt. (m)</th></tr>
+      </thead>
+      <tbody id="snap-body"></tbody>
+    </table>
+  </div>
 
   <script>
-    const SOURCES = [
-      `./deliveries-december.json?t=${Date.now()}`,
-      `https://raw.githubusercontent.com/TCHIDER/airbus-december-deliveries/main/deliveries-december.json?t=${Date.now()}`
-    ];
-    let currentZone = "ALL";
-    let store = null;
+    const RAW_BASE = "https://raw.githubusercontent.com/TCHIDER/airbus-december-deliveries/main";
+    const DELIV_SOURCES = [`${RAW_BASE}/deliveries-december.json?t=${Date.now()}`, `./deliveries-december.json?t=${Date.now()}`];
+    const BACKFILL_SOURCES = [`${RAW_BASE}/backfill-first-flights-dec.json?t=${Date.now()}`, `./backfill-first-flights-dec.json?t=${Date.now()}`];
 
-    async function loadData() {
+    const ZONE_ALIAS = { HAM: "XFW", MIR: "YMX", TIA: "TSN", MOB: "BFM" };
+
+    let store = null;
+    let backfillStore = null;
+    let bfSite = "ALL";
+    let bfStatus = "ALL";
+    let bfQuery = "";
+    let snapZone = "ALL";
+
+    function esc(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normAlnum(val) {
+      return String(val ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    async function fetchFirstJson(urls) {
       let lastError = "Fichier introuvable";
-      for (const url of SOURCES) {
+      for (const url of urls) {
         try {
           const res = await fetch(url);
           if (!res.ok) {
-            lastError = `HTTP ${res.status} sur ${url.split("?")[0]}`;
+            lastError = `HTTP ${res.status}`;
             continue;
           }
-          const text = await res.text();
-          store = JSON.parse(text);
-          render();
-          return;
+          return { data: JSON.parse(await res.text()), error: null };
         } catch (err) {
-          lastError = `Erreur de lecture JSON : ${err.message}`;
+          lastError = err.message;
         }
       }
-      const metaEl = document.getElementById("meta");
-      metaEl.style.color = "#f87171";
-      metaEl.textContent = `Impossible de charger les données (${lastError}). Vérifie deliveries-december.json sur GitHub.`;
+      return { data: null, error: lastError };
+    }
+
+    async function loadAll() {
+      const [delivRes, bfRes] = await Promise.all([
+        fetchFirstJson(DELIV_SOURCES),
+        fetchFirstJson(BACKFILL_SOURCES)
+      ]);
+
+      store = delivRes.data;
+      backfillStore = bfRes.data;
+
+      if (!store) {
+        const metaEl = document.getElementById("meta");
+        metaEl.style.color = "#f87171";
+        metaEl.textContent = `Erreur de chargement deliveries-december.json (${delivRes.error}).`;
+      }
+      if (!backfillStore) {
+        const bfMeta = document.getElementById("bf-meta");
+        bfMeta.style.color = "#f87171";
+        bfMeta.textContent = `Impossible de charger backfill-first-flights-dec.json (${bfRes.error}).`;
+      }
+      render();
+    }
+
+    function getMergedCandidates() {
+      const byIcao = new Map();
+      const confirmedRegs = new Set();
+
+      if (store?.decemberDeliveriesByMsn) {
+        for (const d of Object.values(store.decemberDeliveriesByMsn)) {
+          String(d.registrations || "").split("→").map(normAlnum).filter(Boolean).forEach(r => confirmedRegs.add(r));
+        }
+      }
+
+      if (Array.isArray(backfillStore?.candidates)) {
+        for (const c of backfillStore.candidates) {
+          if (!c?.icao24) continue;
+          const key = String(c.icao24).toLowerCase();
+          byIcao.set(key, {
+            ...c,
+            icao24: key,
+            site: ZONE_ALIAS[c.site] || c.site || "",
+            confirmedInFeed: Boolean(c.confirmedInFeed || (c.registration && confirmedRegs.has(normAlnum(c.registration))))
+          });
+        }
+      }
+
+      if (store?.firstFlightCandidates) {
+        for (const c of Object.values(store.firstFlightCandidates)) {
+          if (!c?.icao24) continue;
+          const key = String(c.icao24).toLowerCase();
+          const existing = byIcao.get(key) || {};
+          const reg = c.registration || existing.registration || "";
+          byIcao.set(key, {
+            ...existing,
+            ...c,
+            icao24: key,
+            site: ZONE_ALIAS[c.zone || existing.site] || c.zone || existing.site || "",
+            registration: reg,
+            prior48hFlights: c.prior48hFlights ?? existing.prior48hFlights ?? null,
+            confirmedInFeed: Boolean(c.confirmedInFeed || existing.confirmedInFeed || (reg && confirmedRegs.has(normAlnum(reg))))
+          });
+        }
+      }
+
+      return [...byIcao.values()].sort((a, b) => String(b.departedAt || "").localeCompare(String(a.departedAt || "")));
     }
 
     function render() {
-      if (!store) return;
-      const c = store.counter || {};
-      const base = c.baselineBeforeDec ?? 709;
-      const target = c.annualTarget ?? 870;
-      const decTarget = c.decemberTarget ?? (target - base);
-      const deliveriesObj = store.decemberDeliveriesByMsn || {};
-      const listCount = Object.keys(deliveriesObj).length;
-      const decDeliv = listCount > 0 ? listCount : (c.decemberDelivered ?? 0);
-      const ytd = base + decDeliv;
-      const rem = Math.max(0, target - ytd);
+      const merged = getMergedCandidates();
+      const unindexedTotal = merged.filter(c => c.indexedInHexdb === false).length;
 
-      const now = new Date();
-      const isDec2026 = now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11;
-      const dayOfMonth = c.dayOfMonth ?? (isDec2026 ? now.getUTCDate() : 31);
-      const remainingDays = c.remainingDaysInDec ?? (isDec2026 ? Math.max(1, 31 - dayOfMonth + 1) : 1);
-      const actualPace = c.actualDailyPace ?? Number((decDeliv / Math.max(1, dayOfMonth)).toFixed(2));
-      const reqPace = c.requiredDailyPace ?? Number((rem / remainingDays).toFixed(2));
-      const annualPct = ((ytd / target) * 100).toFixed(1);
-      const decPct = ((decDeliv / decTarget) * 100).toFixed(1);
+      if (store) {
+        const c = store.counter || {};
+        const base = c.baselineBeforeDec ?? 709;
+        const target = c.annualTarget ?? 870;
+        const decTarget = c.decemberTarget ?? (target - base);
+        const deliveriesObj = store.decemberDeliveriesByMsn || {};
+        const listCount = Object.keys(deliveriesObj).length;
+        const decDeliv = listCount > 0 ? listCount : (c.decemberDelivered ?? 0);
+        const ytd = base + decDeliv;
+        const rem = Math.max(0, target - ytd);
 
-      document.getElementById("meta").style.color = "#94a3b8";
-      document.getElementById("meta").textContent = `Dernière mise à jour : ${store.updatedAt || "—"}`;
-      document.getElementById("hero-title").textContent = `Progression annuelle : ${ytd} / ${target} appareils (${annualPct} %)`;
-      document.getElementById("bar-base").style.width = `${Math.min(100, (base / target) * 100)}%`;
-      document.getElementById("bar-dec").style.width = `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
-      document.getElementById("leg-dec").textContent = decDeliv;
-      document.getElementById("leg-rem").textContent = rem;
+        const now = new Date();
+        const isDec2026 = now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11;
+        const dayOfMonth = c.dayOfMonth ?? (isDec2026 ? now.getUTCDate() : 31);
+        const remainingDays = c.remainingDaysInDec ?? (isDec2026 ? Math.max(1, 31 - dayOfMonth + 1) : 1);
+        const actualPace = c.actualDailyPace ?? Number((decDeliv / Math.max(1, dayOfMonth)).toFixed(2));
+        const reqPace = c.requiredDailyPace ?? Number((rem / remainingDays).toFixed(2));
+        const annualPct = ((ytd / target) * 100).toFixed(1);
+        const decPct = ((decDeliv / decTarget) * 100).toFixed(1);
 
-      document.getElementById("c-ytd").textContent = `${ytd} / ${target}`;
-      document.getElementById("c-pct").textContent = `${annualPct} % de l'objectif annuel`;
-      document.getElementById("c-rem").textContent = `${rem} avions`;
-      document.getElementById("c-days").textContent = `${remainingDays} jours restants en déc.`;
-      document.getElementById("c-dec").textContent = `${decDeliv} / ${decTarget}`;
-      document.getElementById("c-decpct").textContent = `${decPct} % de l'objectif de déc.`;
-      document.getElementById("c-pace").textContent = `${actualPace} / j`;
-      document.getElementById("c-reqpace").textContent = `Requis : ${reqPace} avions/jour`;
+        document.getElementById("meta").style.color = "#94a3b8";
+        document.getElementById("meta").innerHTML = `Dernière mise à jour scan : <strong>${esc(store.updatedAt || "—")}</strong>`;
+        document.getElementById("hero-title").textContent = `Progression annuelle : ${ytd} / ${target} appareils (${annualPct} %)`;
+        document.getElementById("bar-base").style.width = `${Math.min(100, (base / target) * 100)}%`;
+        document.getElementById("bar-dec").style.width = `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
+        document.getElementById("leg-dec").textContent = decDeliv;
+        document.getElementById("leg-rem").textContent = rem;
 
-      const deliveries = Object.values(deliveriesObj)
-        .sort((a, b) => String(b.deliveredAt).localeCompare(String(a.deliveredAt)));
+        document.getElementById("c-ytd").textContent = `${ytd} / ${target}`;
+        document.getElementById("c-pct").textContent = `${annualPct} % de l'objectif annuel`;
+        document.getElementById("c-rem").textContent = `${rem} avions`;
+        document.getElementById("c-days").textContent = `${remainingDays} jours restants en déc.`;
+        document.getElementById("c-dec").textContent = `${decDeliv} / ${decTarget}`;
+        document.getElementById("c-decpct").textContent = `${decPct} % de l'objectif de déc.`;
+        document.getElementById("c-pace").textContent = `${actualPace} / j`;
+        document.getElementById("c-reqpace").textContent = `Requis : ${reqPace} avions/jour`;
 
-      document.getElementById("deliv-count").textContent = deliveries.length;
-      document.getElementById("deliv-body").innerHTML = deliveries.length
-        ? deliveries.map(d => `
-            <tr>
-              <td>${String(d.deliveredAt || "").replace("T", " ").slice(0, 16)}</td>
-              <td><strong>${d.msn || "—"}</strong></td>
-              <td>${d.type || "—"}</td>
-              <td><code>${d.registrations || "—"}</code></td>
-              <td>${d.route || "—"}</td>
-              <td>${d.summary || "—"}</td>
-              <td>${d.postUrl ? `<a href="${d.postUrl}" target="_blank" rel="noopener">Voir</a>` : "—"}</td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="7">Aucune livraison confirmée récupérée pour le moment.</td></tr>`;
+        const deliveries = Object.values(deliveriesObj)
+          .sort((a, b) => String(b.deliveredAt).localeCompare(String(a.deliveredAt)));
+        document.getElementById("deliv-count").textContent = deliveries.length;
+        document.getElementById("deliv-body").innerHTML = deliveries.length
+          ? deliveries.map(d => `
+              <tr>
+                <td>${esc(String(d.deliveredAt || "").replace("T", " ").slice(0, 16))}</td>
+                <td><strong>${esc(d.msn || "—")}</strong></td>
+                <td>${esc(d.type || "—")}</td>
+                <td><code>${esc(d.registrations || "—")}</code></td>
+                <td>${esc(d.route || "—")}</td>
+                <td class="wrap">${esc(d.summary || "—")}</td>
+                <td>${d.postUrl ? `<a href="${esc(d.postUrl)}" target="_blank" rel="noopener">Voir</a>` : "—"}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="7">Aucune livraison confirmée récupérée pour le moment.</td></tr>`;
 
-      const snaps = store.latestActiveSnapshots || [];
-      const filteredSnaps = currentZone === "ALL" ? snaps : snaps.filter(s => s.zone === currentZone);
-      document.getElementById("snap-body").innerHTML = filteredSnaps.length
-        ? filteredSnaps.map(s => {
-            const inAir = !s.onGround && typeof s.geoAltitude === "number" && s.geoAltitude > 100;
+        const snaps = store.latestActiveSnapshots || [];
+        const snapFiltered = snapZone === "ALL"
+          ? snaps
+          : snaps.filter(s => (ZONE_ALIAS[s.zone] || s.zone) === snapZone);
+        document.getElementById("snap-count").textContent = snapFiltered.length;
+        document.getElementById("snap-body").innerHTML = snapFiltered.length
+          ? snapFiltered.map(s => {
+              const alt = typeof s.altitude === "number" ? s.altitude : (typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : null);
+              return `
+                <tr>
+                  <td><span class="badge">${esc(s.zone)}</span></td>
+                  <td><strong>${esc(s.registration || "—")}</strong></td>
+                  <td>${esc(s.type || "—")}</td>
+                  <td><code>${esc(s.callsign || "—")}</code></td>
+                  <td>${esc(s.owner || "Inconnu / neuf")}</td>
+                  <td>${s.onGround ? "Au sol" : "En vol"}</td>
+                  <td>${alt !== null ? alt : "—"}</td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="7">Aucun appareil détecté sur ce filtre au dernier scan.</td></tr>`;
+      }
+
+      document.getElementById("c-ff").textContent = merged.length;
+      document.getElementById("c-ff-sub").textContent = `${unindexedTotal} non indexé(s) hexdb`;
+
+      if (backfillStore) {
+        const s = backfillStore.stats || {};
+        const p = backfillStore.periodUtc || {};
+        document.getElementById("bf-meta").style.color = "#94a3b8";
+        document.getElementById("bf-meta").innerHTML =
+          `Période backfill : <strong>${esc(p.from || "—")} → ${esc(p.to || "—")}</strong> • ` +
+          `Départs lus : ${s.totalDeparturesSeen ?? "—"} • ` +
+          `ICAO24 uniques : ${s.uniqueIcao24Seen ?? "—"} • ` +
+          `Candidats : ${s.singleDepartureAirbusCandidates ?? merged.length} • ` +
+          `Checks -48 h : ${s.prior48hChecksUsed ?? "—"} • ` +
+          `Crédits restants OpenSky : ${s.remainingCreditsReported ?? "n/d"}`;
+      }
+
+      const q = bfQuery.trim().toLowerCase();
+      const filteredBf = merged.filter(c => {
+        if (bfSite !== "ALL" && c.site !== bfSite) return false;
+        if (bfStatus === "UNINDEXED" && c.indexedInHexdb !== false) return false;
+        if (bfStatus === "CONFIRMED" && !c.confirmedInFeed) return false;
+        if (bfStatus === "PRIOR0" && c.prior48hFlights !== 0) return false;
+        if (q) {
+          const hay = `${c.registration || ""} ${c.icao24 || ""} ${c.callsign || ""} ${c.owner || ""} ${c.type || ""} ${c.site || ""} ${c.departureAirport || ""} ${c.arrivalAirport || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("bf-count").textContent = filteredBf.length;
+      document.getElementById("bf-body").innerHTML = filteredBf.length
+        ? filteredBf.map(c => {
+            const route = `${c.departureAirport || c.site || "—"} → ${c.arrivalAirport || "n/d"}`;
+            const badge = c.confirmedInFeed
+              ? `<span class="badge ok">Confirmée</span>`
+              : (c.indexedInHexdb === false
+                  ? `<span class="badge new">Non indexé</span>`
+                  : `<span class="badge warn">À vérifier</span>`);
+            const prior = c.prior48hFlights === 0 ? "0 vol" : (typeof c.prior48hFlights === "number" ? `${c.prior48hFlights} vol(s)` : "n/t");
             return `
               <tr>
-                <td><span class="badge">${s.zone}</span></td>
-                <td><strong>${s.msn || "—"}</strong></td>
-                <td>${s.registration || "—"}</td>
-                <td>${s.type || "—"}</td>
-                <td><code>${s.callsign || "—"}</code></td>
-                <td>${s.owner || "Airbus"}</td>
-                <td><span class="badge ${inAir ? "air" : ""}">${inAir ? "En vol" : "Au sol / bas"}</span></td>
-                <td>${typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : "—"}</td>
+                <td>${esc(String(c.departedAt || "").replace("T", " ").slice(0, 16))}</td>
+                <td><span class="badge">${esc(c.site || "—")}</span></td>
+                <td>${esc(route)}</td>
+                <td><strong>${esc(c.registration || "—")}</strong></td>
+                <td><code>${esc(c.icao24)}</code></td>
+                <td>${esc(c.type || "Inconnu")}</td>
+                <td><code>${esc(c.callsign || "—")}</code></td>
+                <td>${esc(c.owner || "Inconnu / neuf")}</td>
+                <td>${prior}</td>
+                <td>${badge}</td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="8">Aucun appareil Airbus détecté sur cette zone au dernier scan.</td></tr>`;
+        : `<tr><td colspan="10">Aucun vol ne correspond aux filtres actuels.</td></tr>`;
     }
 
-    document.getElementById("filters").addEventListener("click", (e) => {
-      if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentZone = e.target.dataset.zone;
+    document.getElementById("bf-search").addEventListener("input", (e) => {
+      bfQuery = e.target.value;
       render();
     });
 
-    loadData();
+    document.getElementById("bf-site-filters").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#bf-site-filters button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      bfSite = e.target.dataset.zone;
+      render();
+    });
+
+    document.getElementById("bf-status-filters").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#bf-status-filters button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      bfStatus = e.target.dataset.status;
+      render();
+    });
+
+    document.getElementById("snap-filters").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#snap-filters button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      snapZone = e.target.dataset.zone;
+      render();
+    });
+
+    loadAll();
   </script>
 </body>
 </html>
