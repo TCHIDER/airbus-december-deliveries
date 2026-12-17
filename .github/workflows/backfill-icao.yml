@@ -1,0 +1,29 @@
+name: Backfill ICAO First Flights (Dec 2026)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run OpenSky Dec 1 - yesterday backfill
+        env:
+          OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+          OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+          MAX_PRIOR_CHECKS: "25"
+        run: node backfill-december-icao.mjs
+      - name: Commit backfill JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backfill-first-flights-dec.json
+          git diff --cached --quiet || git commit -m "Add December 2026 ICAO backfill"
+          git push
