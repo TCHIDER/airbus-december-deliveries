@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-17T13:48:53.626Z",
+  "periodUtc": {
+    "from": "2026-12-01",
+    "to": "2026-12-16"
+  },
+  "stats": {
+    "departureCalls": 80,
+    "totalDeparturesSeen": 0,
+    "uniqueIcao24Seen": 0,
+    "singleDepartureAirbusCandidates": 0,
+    "nonIndexedCount": 0,
+    "confirmedMatches": 0,
+    "prior48hChecksUsed": 0,
+    "remainingCreditsReported": null
+  },
+  "candidates": []
+}
