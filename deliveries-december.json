@@ -1,11 +1,12 @@
 {
-  "updatedAt": "2026-12-17T14:50:31.087Z",
+  "updatedAt": "2026-12-17T15:12:59.138Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
     "decemberTarget": 161,
     "decemberDelivered": 40,
     "unconfirmedFirstFlights": 0,
+    "incomingFerryFlights": 0,
     "ytdDelivered": 749,
     "remainingToTarget": 121,
     "annualProgressPct": 86.1,
@@ -2984,9 +2985,10 @@
   },
   "latestActiveSnapshots": [],
   "stats": {
-    "lastDeparturesSeen": 70,
-    "newPendingQueued": 2,
+    "lastDeparturesSeen": 0,
+    "newPendingQueued": 0,
     "pendingChecksRemaining": 197,
+    "incomingFerryCount": 0,
     "lastHistoryChecks": 0,
     "lastHistoryFilteredOut": 0,
     "lastHistoryCheckFailed": 0,
@@ -2999,14 +3001,13 @@
       "hasOAuthToken": true,
       "tokenError": null,
       "stoppedReason": "DAILY_SAFE_CAP atteint (5480/3900)",
-      "departureHttpStatusCounts": {
-        "200": 1
-      },
+      "departureHttpStatusCounts": {},
       "departureErrorsSample": [],
       "historyHttpStatusCounts": {},
       "historyErrorsSample": [],
       "liveHttpStatusCounts": {},
       "liveErrorsSample": []
     }
-  }
+  },
+  "incomingFerryFlights": {}
 }
