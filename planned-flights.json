@@ -1,0 +1,20 @@
+[
+  {
+    "registration": "JA19XJ",
+    "icao24": "",
+    "site": "TLS",
+    "type": "",
+    "owner": "",
+    "plannedAt": "2026-12-17",
+    "note": "1er vol prévu au départ de LFBO"
+  },
+  {
+    "registration": "A6-XXX",
+    "icao24": "",
+    "site": "XFW",
+    "type": "A320neo",
+    "owner": "Etihad",
+    "plannedAt": "2026-12-18",
+    "note": ""
+  }
+]
