@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:47:48.216Z",
+  "updatedAt": "2026-12-17T02:40:22.007Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-17",
-    "usedToday": 10,
+    "usedToday": 15,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -625,6 +625,13 @@
       "owner": "China Eastern Airlines",
       "registration": "B-8562",
       "type": "A321 211SL",
+      "msn": ""
+    },
+    "780482": {
+      "checkedAt": "2026-12-17T02:40:24.863Z",
+      "owner": "Shanghai Airlines",
+      "registration": "B-5395",
+      "type": "737NG 86D/W",
       "msn": ""
     },
     "780487": {
@@ -4063,6 +4070,41 @@
       "registration": "B-7085",
       "type": "737NG 85N/W",
       "msn": ""
+    },
+    "a25f6e": {
+      "checkedAt": "2026-12-17T02:40:24.185Z",
+      "owner": "Federal Express Corp",
+      "registration": "N252FE",
+      "type": "767 300F",
+      "msn": ""
+    },
+    "78199c": {
+      "checkedAt": "2026-12-17T02:40:25.053Z",
+      "owner": "Air China",
+      "registration": "B-30FY",
+      "type": "A321 272NXSL",
+      "msn": ""
+    },
+    "7824e0": {
+      "checkedAt": "2026-12-17T02:40:25.227Z",
+      "owner": "",
+      "registration": "B-32TQ",
+      "type": "A-320NEO",
+      "msn": ""
+    },
+    "7813a3": {
+      "checkedAt": "2026-12-17T02:40:25.432Z",
+      "owner": "Hainan Airlines",
+      "registration": "B-1101",
+      "type": "737NG 800/W",
+      "msn": ""
+    },
+    "a6a414": {
+      "checkedAt": "2026-12-17T02:40:26.094Z",
+      "owner": "Med-Trans",
+      "registration": "N527MT",
+      "type": "407 GXI",
+      "msn": ""
     }
   },
   "aircraftByIcao": {
@@ -4695,13 +4737,14 @@
       "type": "A-321NEO",
       "owner": "Airbus",
       "firstSeen": "2026-12-16T07:52:31.665Z",
-      "lastSeen": "2026-12-16T23:27:41.630Z",
+      "lastSeen": "2026-12-17T02:40:22.007Z",
       "firstZone": "HAM",
       "lastZone": "HAM",
-      "lastCallsign": "12962R4A",
+      "lastCallsign": "12962R5",
       "callsignHistory": [
         "12962R4",
-        "12962R4A"
+        "12962R4A",
+        "12962R5"
       ],
       "airborneSeen": false
     },
@@ -5401,8 +5444,33 @@
       "zone": "TLS",
       "fromCallsign": "13766P25",
       "toCallsign": "13766R2A"
+    },
+    {
+      "detectedAt": "2026-12-17T02:40:22.007Z",
+      "icao24": "3c1ce1",
+      "registration": "D-AZYI",
+      "msn": "",
+      "type": "A-321NEO",
+      "zone": "HAM",
+      "fromCallsign": "12962R4A",
+      "toCallsign": "12962R5"
     }
   ],
-  "latestActiveSnapshots": [],
+  "latestActiveSnapshots": [
+    {
+      "zone": "HAM",
+      "icao24": "3c1ce1",
+      "registration": "D-AZYI",
+      "msn": "",
+      "type": "A-321NEO",
+      "owner": "Airbus",
+      "callsign": "12962R5",
+      "lat": 53.5438,
+      "lon": 9.823,
+      "onGround": false,
+      "geoAltitude": null,
+      "seenAt": "2026-12-17T02:40:22.007Z"
+    }
+  ],
   "totalTrackedAircraft": 56
 }
