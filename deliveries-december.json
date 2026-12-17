@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:47:59.564Z",
+  "updatedAt": "2026-12-17T01:47:48.216Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -370,7 +370,7 @@
   },
   "quota": {
     "day": "2026-12-17",
-    "usedToday": 5,
+    "usedToday": 10,
     "dailyLimit": 4000,
     "safeCap": 3950
   },
@@ -814,6 +814,13 @@
       "owner": "XiamenAir",
       "registration": "B-20CR",
       "type": "737MAX 8",
+      "msn": ""
+    },
+    "781936": {
+      "checkedAt": "2026-12-17T01:47:51.654Z",
+      "owner": "China Southern Airlines",
+      "registration": "B-30EW",
+      "type": "A321 253NXSL",
       "msn": ""
     },
     "782010": {
@@ -4020,6 +4027,41 @@
       "owner": "Air Inuit",
       "registration": "C-GIXF",
       "type": "DHC-8 315Q",
+      "msn": ""
+    },
+    "c0675c": {
+      "checkedAt": "2026-12-17T01:47:50.623Z",
+      "owner": "MG Aviation Inc",
+      "registration": "C-GNDR",
+      "type": "TBM 960",
+      "msn": ""
+    },
+    "c06356": {
+      "checkedAt": "2026-12-17T01:47:50.800Z",
+      "owner": "Porter Airlines",
+      "registration": "C-GLQB",
+      "type": "DHC-8 402",
+      "msn": ""
+    },
+    "7800a5": {
+      "checkedAt": "2026-12-17T01:47:51.470Z",
+      "owner": "Tianjin Airlines",
+      "registration": "B-9963",
+      "type": "A320 214",
+      "msn": ""
+    },
+    "780f73": {
+      "checkedAt": "2026-12-17T01:47:51.853Z",
+      "owner": "Spring Airlines",
+      "registration": "B-8427",
+      "type": "A320 214SL",
+      "msn": ""
+    },
+    "780ed1": {
+      "checkedAt": "2026-12-17T01:47:52.048Z",
+      "owner": "Shandong Airlines",
+      "registration": "B-7085",
+      "type": "737NG 85N/W",
       "msn": ""
     }
   },
