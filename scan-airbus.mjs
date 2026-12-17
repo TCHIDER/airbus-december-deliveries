@@ -886,4 +886,633 @@ async function getAircraftMeta(icao24, cache) {
     }
     const data = await res.json();
     const meta = {
-      v
+      v: 2,
+      checkedAt: new Date().toISOString(),
+      indexed: true,
+      manufacturer: String(data.Manufacturer || "").trim(),
+      owner: String(data.RegisteredOwners || "").trim(),
+      registration: String(data.Registration || "").trim().toUpperCase(),
+      type: String(data.Type || "").trim().toUpperCase(),
+      typeCode: String(data.ICAOTypeCode || "").trim().toUpperCase(),
+      msn: String(data.SerialNumber || "").trim(),
+    };
+    cache[icao24] = meta;
+    return meta;
+  } catch {
+    return {
+      v: 1,
+      checkedAt: null,
+      indexed: false,
+      manufacturer: "",
+      owner: "",
+      registration: "",
+      type: "",
+      typeCode: "",
+      msn: "",
+    };
+  }
+}
+
+async function hasAnyRecordedFlight(icao24, nowUnix, store, tokenMgr, historyHttpStatusCounts, historyErrorsSample) {
+  const cached = store.aircraftHistoryCache[icao24];
+  if (cached?.s === "r") return { hasFlight: true, checkedNow: false };
+  if (cached?.s === "f") return { hasFlight: false, checkedNow: false };
+
+  const creditGate = canSpendCredits(store);
+  if (!creditGate.ok) {
+    return { hasFlight: null, checkedNow: false, stopReason: creditGate.reason };
+  }
+
+  const end = nowUnix;
+  const begin = Math.max(0, end - HISTORY_LOOKBACK_SEC);
+  const url = `${AIRCRAFT_FLIGHTS_URL}?icao24=${icao24}&begin=${begin}&end=${end}`;
+
+  let res;
+  try {
+    res = await openskyGet(url, tokenMgr);
+  } catch (err) {
+    historyHttpStatusCounts.NETWORK_ERROR = (historyHttpStatusCounts.NETWORK_ERROR || 0) + 1;
+    if (historyErrorsSample.length < 5) {
+      historyErrorsSample.push({ icao24, status: "NETWORK_ERROR", url, body: err.message });
+    }
+    return { hasFlight: null, checkedNow: true };
+  }
+
+  const statusKey = String(res.status);
+  historyHttpStatusCounts[statusKey] = (historyHttpStatusCounts[statusKey] || 0) + 1;
+  recordQuotaHeaders(res, store);
+
+  if (res.status === 429 || res.status === 401 || res.status === 403) {
+    const body = (await res.text()).slice(0, 250);
+    if (historyErrorsSample.length < 5) {
+      historyErrorsSample.push({
+        icao24,
+        status: res.status,
+        url,
+        headers: pickDiagnosticHeaders(res),
+        body,
+      });
+    }
+    return { hasFlight: null, checkedNow: true, stopReason: `HTTP ${res.status} sur /api/flights/aircraft (${icao24})` };
+  }
+
+  if (res.status === 404) {
+    return { hasFlight: false, checkedNow: true };
+  }
+
+  if (!res.ok) {
+    return { hasFlight: null, checkedNow: true };
+  }
+
+  const rawText = await res.text();
+  try {
+    const parsed = JSON.parse(rawText);
+    if (!Array.isArray(parsed)) return { hasFlight: null, checkedNow: true };
+    return { hasFlight: parsed.length > 0, checkedNow: true };
+  } catch {
+    return { hasFlight: null, checkedNow: true };
+  }
+}
+
+function upsertCandidate(store, payload) {
+  const existing = store.firstFlightCandidates[payload.icao24];
+  if (!existing) {
+    store.firstFlightCandidates[payload.icao24] = payload;
+    return true;
+  }
+
+  if (payload.firstSeenUnix && (!existing.firstSeenUnix || payload.firstSeenUnix < existing.firstSeenUnix)) {
+    existing.zone = payload.zone;
+    existing.departureAirport = payload.departureAirport;
+    existing.arrivalAirport = payload.arrivalAirport;
+    existing.isLocalFlight = payload.isLocalFlight;
+    existing.callsign = payload.callsign;
+    existing.firstSeenUnix = payload.firstSeenUnix;
+    existing.departedAt = new Date(payload.firstSeenUnix * 1000).toISOString();
+    existing.source = payload.source;
+  } else {
+    if (!existing.arrivalAirport && payload.arrivalAirport) existing.arrivalAirport = payload.arrivalAirport;
+    if (!existing.callsign && payload.callsign) existing.callsign = payload.callsign;
+    if (payload.source === "departure_api") existing.source = "departure_api";
+  }
+
+  if (!existing.registration && payload.registration) existing.registration = payload.registration;
+  if (!existing.owner && payload.owner) existing.owner = payload.owner;
+  if (!existing.type && payload.type) existing.type = payload.type;
+  if (!existing.msn && payload.msn) existing.msn = payload.msn;
+  if (payload.indexedInHexdb) existing.indexedInHexdb = true;
+  return false;
+}
+
+function upsertPending(store, cand) {
+  const existing = store.pendingFirstFlightChecks[cand.icao24];
+  if (!existing || cand.firstSeenUnix < existing.firstSeenUnix) {
+    store.pendingFirstFlightChecks[cand.icao24] = cand;
+    return !existing;
+  }
+  if (!existing.arrivalAirport && cand.arrivalAirport) {
+    existing.arrivalAirport = cand.arrivalAirport;
+    existing.isLocalFlight = cand.isLocalFlight;
+  }
+  if (!existing.callsign && cand.callsign) existing.callsign = cand.callsign;
+  return false;
+}
+
+async function main() {
+  const store = loadStore();
+  const nowIso = new Date().toISOString();
+  const nowUnix = Math.floor(Date.now() / 1000);
+  const today = nowIso.slice(0, 10);
+  const newDeliveryStartUnix = Math.floor(Date.parse(NEW_DELIVERY_START_ISO) / 1000);
+
+  if (!store.quota || store.quota.day !== today) {
+    store.quota = {
+      day: today,
+      usedToday: 0,
+      remainingReported: null,
+      dailyLimit: DAILY_REQUEST_LIMIT,
+      safeCap: DAILY_SAFE_CAP,
+    };
+  }
+
+  if (ENABLE_BSKY_SYNC) {
+    await syncDecemberDeliveries(store);
+  }
+
+  const tokenMgr = new TokenManager();
+  const initialToken = await tokenMgr.getToken();
+
+  let stoppedReason = initialToken
+    ? null
+    : (tokenMgr.tokenError || "Impossible d'obtenir un token OAuth OpenSky.");
+
+  let departuresSeen = 0;
+  let newPendingQueued = 0;
+  let historyChecksUsed = 0;
+  let historyFilteredOut = 0;
+  let historyCheckFailed = 0;
+  let candidatesAdded = 0;
+  const activeSnapshots = [];
+  const nextIncomingFerry = {};
+
+  const departureHttpStatusCounts = {};
+  const departureErrorsSample = [];
+  const historyHttpStatusCounts = {};
+  const historyErrorsSample = [];
+  const liveHttpStatusCounts = {};
+  const liveErrorsSample = [];
+
+  // 2. Récupère les départs sur les 5 sites Airbus
+  const beginDepUnix = Math.max(newDeliveryStartUnix, nowUnix - DEPARTURE_LOOKBACK_SEC);
+
+  for (const site of AIRBUS_SITES) {
+    if (stoppedReason) break;
+    const creditGate = canSpendCredits(store);
+    if (!creditGate.ok) {
+      stoppedReason = creditGate.reason;
+      break;
+    }
+
+    const url = `${DEPARTURES_URL}?airport=${site.icao}&begin=${beginDepUnix}&end=${nowUnix}`;
+    let res;
+    try {
+      res = await openskyGet(url, tokenMgr);
+    } catch (err) {
+      departureHttpStatusCounts.NETWORK_ERROR = (departureHttpStatusCounts.NETWORK_ERROR || 0) + 1;
+      if (departureErrorsSample.length < 5) {
+        departureErrorsSample.push({ site: site.code, status: "NETWORK_ERROR", body: err.message });
+      }
+      continue;
+    }
+
+    const statusKey = String(res.status);
+    departureHttpStatusCounts[statusKey] = (departureHttpStatusCounts[statusKey] || 0) + 1;
+    recordQuotaHeaders(res, store);
+
+    if (res.status === 429 || res.status === 401 || res.status === 403) {
+      const body = (await res.text()).slice(0, 250);
+      stoppedReason = `HTTP ${res.status} sur /api/flights/departure (${site.code})`;
+      if (departureErrorsSample.length < 5) {
+        departureErrorsSample.push({
+          site: site.code,
+          status: res.status,
+          headers: pickDiagnosticHeaders(res),
+          body,
+        });
+      }
+      break;
+    }
+
+    if (res.status === 404) {
+      await new Promise((r) => setTimeout(r, 200));
+      continue;
+    }
+
+    if (!res.ok) {
+      const body = (await res.text()).slice(0, 250);
+      if (departureErrorsSample.length < 5) {
+        departureErrorsSample.push({
+          site: site.code,
+          status: res.status,
+          headers: pickDiagnosticHeaders(res),
+          body,
+        });
+      }
+      continue;
+    }
+
+    const rawText = await res.text();
+    let flights;
+    try {
+      flights = JSON.parse(rawText);
+    } catch {
+      if (departureErrorsSample.length < 5) {
+        departureErrorsSample.push({ site: site.code, status: "INVALID_JSON", body: rawText.slice(0, 250) });
+      }
+      continue;
+    }
+
+    if (!Array.isArray(flights)) continue;
+    departuresSeen += flights.length;
+
+    for (const f of flights) {
+      const icao24 = String(f.icao24 || "").trim().toLowerCase();
+      const firstSeenUnix = Number(f.firstSeen);
+      if (!icao24 || !Number.isFinite(firstSeenUnix) || firstSeenUnix <= 0) continue;
+      if (firstSeenUnix < newDeliveryStartUnix) continue;
+
+      const callsign = String(f.callsign || "").trim().toUpperCase();
+      const arrivalAirport = String(f.estArrivalAirport || "").trim().toUpperCase();
+      const cand = {
+        icao24,
+        zone: site.code,
+        departureAirport: site.icao,
+        arrivalAirport,
+        isLocalFlight: Boolean(arrivalAirport && arrivalAirport === site.icao),
+        callsign,
+        firstSeenUnix,
+        departedAt: new Date(firstSeenUnix * 1000).toISOString(),
+        source: "departure_api",
+      };
+
+      const cached = store.aircraftHistoryCache[icao24];
+      if (cached?.s === "r") continue;
+
+      if (cached?.s === "f") {
+        const meta = store.icaoMetaCache[icao24] || {};
+        if (!isEligibleDeliveryAircraft(meta, callsign)) {
+          delete store.pendingFirstFlightChecks[icao24];
+          continue;
+        }
+        const normType = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || "";
+        const added = upsertCandidate(store, {
+          ...cand,
+          registration: meta.registration || "",
+          type: normType,
+          owner: meta.owner || "",
+          msn: meta.msn || "",
+          indexedInHexdb: Boolean(meta.indexed),
+          priorLookbackDays: HISTORY_LOOKBACK_DAYS,
+          detectedAt: nowIso,
+        });
+        if (added) candidatesAdded += 1;
+        delete store.pendingFirstFlightChecks[icao24];
+        continue;
+      }
+
+      if (upsertPending(store, cand)) newPendingQueued += 1;
+    }
+
+    await new Promise((r) => setTimeout(r, 200));
+  }
+
+  // 3. Vérification historique des départs détectés
+  const pendingList = Object.values(store.pendingFirstFlightChecks)
+    .sort((a, b) => a.firstSeenUnix - b.firstSeenUnix);
+
+  for (const cand of pendingList) {
+    if (stoppedReason) break;
+    if (historyChecksUsed >= MAX_HISTORY_CHECKS_PER_RUN) break;
+
+    const creditGate = canSpendCredits(store);
+    if (!creditGate.ok) {
+      stoppedReason = creditGate.reason;
+      break;
+    }
+
+    if (store.aircraftHistoryCache[cand.icao24]) {
+      delete store.pendingFirstFlightChecks[cand.icao24];
+      continue;
+    }
+
+    const end = Math.floor(cand.firstSeenUnix) - 60;
+    const begin = Math.max(0, end - HISTORY_LOOKBACK_SEC);
+    const url = `${AIRCRAFT_FLIGHTS_URL}?icao24=${cand.icao24}&begin=${begin}&end=${end}`;
+    historyChecksUsed += 1;
+
+    let res;
+    try {
+      res = await openskyGet(url, tokenMgr);
+    } catch (err) {
+      historyCheckFailed += 1;
+      historyHttpStatusCounts.NETWORK_ERROR = (historyHttpStatusCounts.NETWORK_ERROR || 0) + 1;
+      if (historyErrorsSample.length < 5) {
+        historyErrorsSample.push({ icao24: cand.icao24, status: "NETWORK_ERROR", url, body: err.message });
+      }
+      continue;
+    }
+
+    const statusKey = String(res.status);
+    historyHttpStatusCounts[statusKey] = (historyHttpStatusCounts[statusKey] || 0) + 1;
+    recordQuotaHeaders(res, store);
+
+    if (res.status === 429 || res.status === 401 || res.status === 403) {
+      const body = (await res.text()).slice(0, 250);
+      stoppedReason = `HTTP ${res.status} sur /api/flights/aircraft (${cand.icao24})`;
+      if (historyErrorsSample.length < 5) {
+        historyErrorsSample.push({
+          icao24: cand.icao24,
+          status: res.status,
+          url,
+          headers: pickDiagnosticHeaders(res),
+          body,
+        });
+      }
+      break;
+    }
+
+    let priorFlights = null;
+    if (res.status === 404) {
+      priorFlights = [];
+    } else if (res.ok) {
+      const rawText = await res.text();
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed)) {
+          historyCheckFailed += 1;
+          if (historyErrorsSample.length < 5) {
+            historyErrorsSample.push({ icao24: cand.icao24, status: "NON_ARRAY", url, body: rawText.slice(0, 250) });
+          }
+          continue;
+        }
+        priorFlights = parsed.filter((pf) => {
+          const pfFirst = Number(pf?.firstSeen);
+          const pfLast = Number(pf?.lastSeen);
+          if (Number.isFinite(pfFirst) && pfFirst > 0) return pfFirst < cand.firstSeenUnix - 120;
+          if (Number.isFinite(pfLast) && pfLast > 0) return pfLast < cand.firstSeenUnix - 60;
+          return true;
+        });
+      } catch {
+        historyCheckFailed += 1;
+        if (historyErrorsSample.length < 5) {
+          historyErrorsSample.push({ icao24: cand.icao24, status: "INVALID_JSON", url, body: rawText.slice(0, 250) });
+        }
+        continue;
+      }
+    } else {
+      historyCheckFailed += 1;
+      const body = (await res.text()).slice(0, 250);
+      if (historyErrorsSample.length < 5) {
+        historyErrorsSample.push({
+          icao24: cand.icao24,
+          status: res.status,
+          url,
+          headers: pickDiagnosticHeaders(res),
+          body,
+        });
+      }
+      continue;
+    }
+
+    if (priorFlights.length > 0) {
+      store.aircraftHistoryCache[cand.icao24] = { s: "r", n: priorFlights.length, t: nowIso };
+      delete store.pendingFirstFlightChecks[cand.icao24];
+      historyFilteredOut += 1;
+    } else {
+      const meta = await getAircraftMeta(cand.icao24, store.icaoMetaCache);
+      store.aircraftHistoryCache[cand.icao24] = { s: "f", n: 0, t: nowIso };
+      delete store.pendingFirstFlightChecks[cand.icao24];
+
+      if (isEligibleDeliveryAircraft(meta, cand.callsign)) {
+        const normType = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || "";
+        const added = upsertCandidate(store, {
+          ...cand,
+          registration: meta.registration || "",
+          type: normType,
+          owner: meta.owner || "",
+          msn: meta.msn || "",
+          indexedInHexdb: Boolean(meta.indexed),
+          priorLookbackDays: HISTORY_LOOKBACK_DAYS,
+          detectedAt: nowIso,
+        });
+        if (added) candidatesAdded += 1;
+      }
+    }
+
+    await new Promise((r) => setTimeout(r, 150));
+  }
+
+  // 4. Radar live sur les 5 sites + détection automatique "Fery Flight Incoming" si 0 vol enregistré
+  if (ENABLE_LIVE_RADAR && !stoppedReason) {
+    for (const site of AIRBUS_SITES) {
+      if (stoppedReason) break;
+      const creditGate = canSpendCredits(store);
+      if (!creditGate.ok) {
+        stoppedReason = creditGate.reason;
+        break;
+      }
+
+      const url = `${STATES_URL}?lamin=${site.lamin}&lomin=${site.lomin}&lamax=${site.lamax}&lomax=${site.lomax}`;
+      let res;
+      try {
+        res = await openskyGet(url, tokenMgr);
+      } catch (err) {
+        liveHttpStatusCounts.NETWORK_ERROR = (liveHttpStatusCounts.NETWORK_ERROR || 0) + 1;
+        if (liveErrorsSample.length < 5) {
+          liveErrorsSample.push({ site: site.code, status: "NETWORK_ERROR", body: err.message });
+        }
+        continue;
+      }
+
+      const statusKey = String(res.status);
+      liveHttpStatusCounts[statusKey] = (liveHttpStatusCounts[statusKey] || 0) + 1;
+      recordQuotaHeaders(res, store);
+
+      if (res.status === 429 || res.status === 401 || res.status === 403) {
+        const body = (await res.text()).slice(0, 250);
+        stoppedReason = `HTTP ${res.status} sur /api/states/all (${site.code})`;
+        if (liveErrorsSample.length < 5) {
+          liveErrorsSample.push({
+            site: site.code,
+            status: res.status,
+            headers: pickDiagnosticHeaders(res),
+            body,
+          });
+        }
+        break;
+      }
+
+      if (!res.ok) continue;
+      const data = await res.json();
+      const states = Array.isArray(data.states) ? data.states : [];
+
+      for (const s of states) {
+        const icao24 = String(s[0] || "").trim().toLowerCase();
+        if (!icao24) continue;
+
+        const callsign = String(s[1] || "").trim().toUpperCase();
+        const lon = s[5];
+        const lat = s[6];
+        const baroAltitude = s[7];
+        const onGround = Boolean(s[8]);
+        const verticalRate = s[11];
+        const geoAltitude = s[13];
+        const altMeters = typeof geoAltitude === "number" ? geoAltitude : baroAltitude;
+        const meta = await getAircraftMeta(icao24, store.icaoMetaCache);
+
+        const eligibleDelivery = isEligibleDeliveryAircraft(meta, callsign);
+        const normType = normalizeTargetDeliveryType(`${meta.type || ""} ${meta.typeCode || ""}`) || meta.type || meta.typeCode || "";
+
+        let cachedHistory = store.aircraftHistoryCache[icao24];
+        let neverFlown = cachedHistory?.s === "f";
+
+        if (eligibleDelivery && !cachedHistory && !store.firstFlightCandidates[icao24] && historyChecksUsed < MAX_HISTORY_CHECKS_PER_RUN) {
+          const check = await hasAnyRecordedFlight(
+            icao24,
+            nowUnix,
+            store,
+            tokenMgr,
+            historyHttpStatusCounts,
+            historyErrorsSample
+          );
+          if (check.checkedNow) historyChecksUsed += 1;
+          if (check.stopReason) stoppedReason = check.stopReason;
+          if (check.hasFlight === true) {
+            store.aircraftHistoryCache[icao24] = { s: "r", n: 1, t: nowIso };
+            cachedHistory = store.aircraftHistoryCache[icao24];
+          } else if (check.hasFlight === false) {
+            store.aircraftHistoryCache[icao24] = { s: "f", n: 0, t: nowIso };
+            cachedHistory = store.aircraftHistoryCache[icao24];
+            neverFlown = true;
+          }
+        }
+
+        const isFerryIncoming =
+          eligibleDelivery &&
+          neverFlown &&
+          !store.firstFlightCandidates[icao24] &&
+          !isAlreadyConfirmed(store, meta.registration, icao24);
+
+        if (isFerryIncoming) {
+          nextIncomingFerry[icao24] = {
+            icao24,
+            zone: site.code,
+            site: site.code,
+            registration: meta.registration || "",
+            type: normType,
+            owner: meta.owner || "",
+            callsign,
+            onGround,
+            neverFlown: true,
+            status: STATUS_FERRY_INCOMING,
+            updatedAt: nowIso,
+          };
+        }
+
+        const statusLabel = isFerryIncoming
+          ? STATUS_FERRY_INCOMING
+          : (eligibleDelivery && cachedHistory?.s === "f"
+              ? "first_flight"
+              : (cachedHistory?.s === "r" ? "regular" : "pending"));
+        if (statusLabel === "regular") continue;
+
+        activeSnapshots.push({
+          zone: site.code,
+          icao24,
+          registration: meta.registration || "",
+          type: normType,
+          owner: meta.owner || "",
+          indexedInHexdb: Boolean(meta.indexed),
+          callsign,
+          lat,
+          lon,
+          onGround,
+          altitude: typeof altMeters === "number" ? Math.round(altMeters) : null,
+          verticalRate: typeof verticalRate === "number" ? Number(verticalRate.toFixed(1)) : null,
+          status: statusLabel,
+          seenAt: nowIso,
+        });
+
+        if (stoppedReason) break;
+      }
+
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
+
+  // Nettoie tout candidat ou "Fery Flight Incoming" qui ne correspond pas aux types/immatriculations cibles
+  for (const [icao24, cand] of Object.entries(store.firstFlightCandidates || {})) {
+    if (!isEligibleDeliveryAircraft(cand, cand?.callsign || "")) {
+      delete store.firstFlightCandidates[icao24];
+    }
+  }
+
+  for (const [icao24, prev] of Object.entries(store.incomingFerryFlights || {})) {
+    if (nextIncomingFerry[icao24]) continue;
+    if (store.aircraftHistoryCache[icao24]?.s === "r") continue;
+    if (store.firstFlightCandidates[icao24]) continue;
+    if (isAlreadyConfirmed(store, prev?.registration, icao24)) continue;
+    if (!isEligibleDeliveryAircraft(prev, prev?.callsign || "")) continue;
+    nextIncomingFerry[icao24] = prev;
+  }
+  store.incomingFerryFlights = nextIncomingFerry;
+
+  for (const cand of Object.values(store.firstFlightCandidates)) {
+    cand.confirmedInFeed = isAlreadyConfirmed(store, cand.registration, cand.icao24);
+  }
+
+  computeCounter(store, nowIso);
+  store.updatedAt = nowIso;
+  store.latestActiveSnapshots = activeSnapshots;
+  store.stats = {
+    lastDeparturesSeen: departuresSeen,
+    newPendingQueued,
+    pendingChecksRemaining: Object.keys(store.pendingFirstFlightChecks).length,
+    incomingFerryCount: Object.keys(store.incomingFerryFlights).length,
+    lastHistoryChecks: historyChecksUsed,
+    lastHistoryFilteredOut: historyFilteredOut,
+    lastHistoryCheckFailed: historyCheckFailed,
+    lastCandidatesAdded: candidatesAdded,
+    totalFirstFlightCandidates: Object.keys(store.firstFlightCandidates).length,
+    cachedRegularAirliners: Object.values(store.aircraftHistoryCache).filter((x) => x.s === "r").length,
+    diagnostic: {
+      hasClientId: tokenMgr.hasClientId,
+      hasClientSecret: tokenMgr.hasClientSecret,
+      hasOAuthToken: Boolean(initialToken),
+      tokenError: tokenMgr.tokenError,
+      stoppedReason,
+      departureHttpStatusCounts,
+      departureErrorsSample,
+      historyHttpStatusCounts,
+      historyErrorsSample,
+      liveHttpStatusCounts,
+      liveErrorsSample,
+    },
+  };
+
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(store, null, 2), "utf8");
+  console.log(
+    `Confirmées : ${store.counter.decemberDelivered} (YTD ${store.counter.ytdDelivered}/${ANNUAL_TARGET}) | ` +
+    `Ferry incoming : ${store.counter.incomingFerryFlights} | ` +
+    `Départs lus : ${departuresSeen} | Checks 1er vol : ${historyChecksUsed} ` +
+    `(${historyFilteredOut} écartés, ${historyCheckFailed} erreurs, ${store.stats.pendingChecksRemaining} en attente) | ` +
+    `Nouveaux 1ers vols : ${candidatesAdded} (total : ${store.stats.totalFirstFlightCandidates}) | ` +
+    `Crédits restants : ${store.quota.remainingReported ?? "n/d"}` +
+    (stoppedReason ? ` | arrêt : ${stoppedReason}` : "")
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
