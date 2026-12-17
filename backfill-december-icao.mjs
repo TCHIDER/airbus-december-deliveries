@@ -9,8 +9,8 @@ const DELIVERIES_FILE = "deliveries-december.json";
 const OUTPUT_FILE = "backfill-first-flights-dec.json";
 
 const START_DATE_UTC = "2026-12-01";
-// Optionnel : nb max de checks /api/flights/aircraft sur les 48 h précédant le départ (0 pour économiser le quota)
-const MAX_PRIOR_48H_CHECKS = Number(process.env.MAX_PRIOR_CHECKS ?? 25);
+const rawMaxPrior = Number(process.env.MAX_PRIOR_CHECKS ?? 25);
+const MAX_PRIOR_48H_CHECKS = Number.isFinite(rawMaxPrior) && rawMaxPrior >= 0 ? Math.floor(rawMaxPrior) : 25;
 
 const AIRBUS_SITES = [
   { code: "TLS", icao: "LFBO", label: "Toulouse" },
@@ -22,6 +22,13 @@ const AIRBUS_SITES = [
 
 function normAlnum(val) {
   return String(val || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+
+function parseRemainingCredits(res) {
+  const rem = res.headers.get("x-rate-limit-remaining");
+  if (rem === null || rem.trim() === "") return null;
+  const num = Number(rem);
+  return Number.isFinite(num) ? num : null;
 }
 
 function getDateListUtc(startIsoDate) {
@@ -39,14 +46,26 @@ function getDateListUtc(startIsoDate) {
 
 class TokenManager {
   constructor() {
+    this.clientId = (process.env.OPENSKY_CLIENT_ID || "").trim();
+    this.clientSecret = (process.env.OPENSKY_CLIENT_SECRET || "").trim();
     this.token = null;
     this.fetchedAt = 0;
+    this.tokenError = null;
+  }
+
+  get hasClientId() {
+    return Boolean(this.clientId);
+  }
+
+  get hasClientSecret() {
+    return Boolean(this.clientSecret);
   }
 
   async getToken() {
-    const clientId = process.env.OPENSKY_CLIENT_ID;
-    const clientSecret = process.env.OPENSKY_CLIENT_SECRET;
-    if (!clientId || !clientSecret) return null;
+    if (!this.clientId || !this.clientSecret) {
+      this.tokenError = "OPENSKY_CLIENT_ID ou OPENSKY_CLIENT_SECRET absent/vide dans env.";
+      return null;
+    }
 
     // Renouvelle avant les 30 min d'expiration
     if (this.token && Date.now() - this.fetchedAt < 25 * 60 * 1000) {
@@ -55,21 +74,41 @@ class TokenManager {
 
     const body = new URLSearchParams({
       grant_type: "client_credentials",
-      client_id: clientId,
-      client_secret: clientSecret,
+      client_id: this.clientId,
+      client_secret: this.clientSecret,
     });
-    const res = await fetch(TOKEN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body,
-    });
-    if (!res.ok) {
-      throw new Error(`Erreur OAuth OpenSky HTTP ${res.status}`);
+
+    try {
+      const res = await fetch(TOKEN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+        signal: AbortSignal.timeout(15000),
+      });
+
+      if (!res.ok) {
+        const errText = (await res.text()).slice(0, 250);
+        this.tokenError = `OAuth HTTP ${res.status}: ${errText}`;
+        this.token = null;
+        return null;
+      }
+
+      const data = await res.json();
+      if (!data.access_token) {
+        this.tokenError = "Réponse OAuth sans access_token.";
+        this.token = null;
+        return null;
+      }
+
+      this.token = data.access_token;
+      this.fetchedAt = Date.now();
+      this.tokenError = null;
+      return this.token;
+    } catch (err) {
+      this.tokenError = `Exception OAuth: ${err.message}`;
+      this.token = null;
+      return null;
     }
-    const data = await res.json();
-    this.token = data.access_token || null;
-    this.fetchedAt = Date.now();
-    return this.token;
   }
 
   invalidate() {
@@ -79,19 +118,25 @@ class TokenManager {
 }
 
 async function openskyGet(url, tokenMgr) {
+  let lastRes = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     const token = await tokenMgr.getToken();
     const headers = { Accept: "application/json" };
     if (token) headers.Authorization = `Bearer ${token}`;
 
-    const res = await fetch(url, { headers });
+    const res = await fetch(url, {
+      headers,
+      signal: AbortSignal.timeout(20000),
+    });
+    lastRes = res;
+
     if (res.status === 401 && attempt === 0 && token) {
       tokenMgr.invalidate();
       continue;
     }
     return res;
   }
-  throw new Error(`Échec auth OpenSky sur ${url}`);
+  return lastRes;
 }
 
 function loadConfirmedRegsAndCache() {
@@ -119,7 +164,10 @@ async function getAircraftMeta(icao24, cache) {
   if (cache[icao24]?.v === 2) return cache[icao24];
 
   try {
-    const res = await fetch(`${HEXDB_URL}/${icao24}`, { headers: { Accept: "application/json" } });
+    const res = await fetch(`${HEXDB_URL}/${icao24}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(12000),
+    });
     if (!res.ok) {
       const fb = { v: 2, indexed: false, manufacturer: "", owner: "", registration: "", type: "", typeCode: "", msn: "" };
       cache[icao24] = fb;
@@ -156,7 +204,7 @@ function isAirbusOwnedOrTest(callsign, meta) {
 
 function isPossibleNewAirbusModel(meta) {
   const combined = `${meta?.manufacturer || ""} ${meta?.type || ""} ${meta?.typeCode || ""}`.toUpperCase().trim();
-  if (!combined) return true; // Non indexé = souvent appareil tout juste livré
+  if (!combined) return true;
 
   if (/\b(A3ST|A337|BELUGA|330-7|330-743|A300|A306|A310|A318|A340|A342|A343|A345|A346|A380|A388)\b/.test(combined)) {
     return false;
@@ -168,47 +216,163 @@ function isPossibleNewAirbusModel(meta) {
   return !(meta.type || meta.typeCode);
 }
 
+function pickDiagnosticHeaders(res) {
+  const keys = [
+    "content-type",
+    "x-rate-limit-remaining",
+    "x-rate-limit-retry-after-seconds",
+    "www-authenticate",
+  ];
+  const out = {};
+  for (const k of keys) {
+    const v = res.headers.get(k);
+    if (v !== null) out[k] = v;
+  }
+  return out;
+}
+
 async function main() {
   const tokenMgr = new TokenManager();
+  const initialToken = await tokenMgr.getToken();
   const dates = getDateListUtc(START_DATE_UTC);
   const { confirmedRegs, metaCache } = loadConfirmedRegsAndCache();
 
-  console.log(`Rattrapage OpenSky : ${dates[0]} → ${dates[dates.length - 1]} (${dates.length} jours × ${AIRBUS_SITES.length} sites = ${dates.length * AIRBUS_SITES.length} appels).`);
+  console.log(
+    `OAuth: clientId=${tokenMgr.hasClientId} | clientSecret=${tokenMgr.hasClientSecret} | token=${Boolean(initialToken)}` +
+    (tokenMgr.tokenError ? ` | err=${tokenMgr.tokenError}` : "")
+  );
+  console.log(
+    `Rattrapage OpenSky : ${dates[0]} → ${dates[dates.length - 1]} ` +
+    `(${dates.length} jours × ${AIRBUS_SITES.length} sites = ${dates.length * AIRBUS_SITES.length} appels).`
+  );
 
   const byIcao = new Map();
+  const httpStatusCounts = {};
+  const perSiteStats = {};
+  for (const s of AIRBUS_SITES) {
+    perSiteStats[s.code] = { calls: 0, departures: 0, empty200: 0, errors: 0 };
+  }
+
   let remainingCredits = null;
   let totalCalls = 0;
   let totalDepartures = 0;
-  let stoppedOn429 = false;
+  let empty200Count = 0;
+  let stoppedReason = null;
+  let sampleError = null;
+  let nonArraySample = null;
+  let firstRequestSample = null;
 
   // Étape 1 : Récupération de tous les départs par jour UTC strict (1 partition/appel)
   for (const day of dates) {
-    if (stoppedOn429) break;
+    if (stoppedReason) break;
     const begin = Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 1000);
-    const end = begin + 86399; // 23:59:59Z -> reste dans la même journée UTC (< 24 h)
+    const end = begin + 86399; // 23:59:59Z (< 24 h)
 
     for (const site of AIRBUS_SITES) {
+      if (stoppedReason) break;
       const url = `${DEPARTURES_URL}?airport=${site.icao}&begin=${begin}&end=${end}`;
       totalCalls += 1;
-      const res = await openskyGet(url, tokenMgr);
+      perSiteStats[site.code].calls += 1;
 
-      const rem = res.headers.get("x-rate-limit-remaining");
-      if (rem !== null && !Number.isNaN(Number(rem))) remainingCredits = Number(rem);
-
-      if (res.status === 429) {
-        console.warn(`429 atteint sur ${site.code} (${day}) — Retry-After: ${res.headers.get("x-rate-limit-retry-after-seconds")}s`);
-        stoppedOn429 = true;
-        break;
-      }
-      if (res.status === 404) continue;
-      if (!res.ok) {
-        console.warn(`Erreur HTTP ${res.status} sur ${site.code} (${day})`);
+      let res;
+      try {
+        res = await openskyGet(url, tokenMgr);
+      } catch (err) {
+        httpStatusCounts.NETWORK_ERROR = (httpStatusCounts.NETWORK_ERROR || 0) + 1;
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          sampleError = { status: "NETWORK_ERROR", site: site.code, day, url, body: err.message };
+        }
+        console.warn(`Erreur réseau sur ${site.code} (${day}) : ${err.message}`);
         continue;
       }
 
-      const flights = await res.json();
-      if (!Array.isArray(flights)) continue;
+      const statusKey = String(res.status);
+      httpStatusCounts[statusKey] = (httpStatusCounts[statusKey] || 0) + 1;
+
+      const rem = parseRemainingCredits(res);
+      if (rem !== null) remainingCredits = rem;
+
+      if (!firstRequestSample) {
+        firstRequestSample = {
+          site: site.code,
+          day,
+          url,
+          status: res.status,
+          headers: pickDiagnosticHeaders(res),
+        };
+      }
+
+      if (res.status === 429) {
+        const retryAfter = res.headers.get("x-rate-limit-retry-after-seconds");
+        const body = (await res.text()).slice(0, 300);
+        stoppedReason = `HTTP 429 (Retry-After: ${retryAfter ?? "n/d"}s)`;
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          sampleError = { status: 429, site: site.code, day, url, headers: pickDiagnosticHeaders(res), body };
+        }
+        console.warn(`429 atteint sur ${site.code} (${day}) — Retry-After: ${retryAfter ?? "n/d"}s`);
+        break;
+      }
+
+      if (res.status === 401 || res.status === 403) {
+        const body = (await res.text()).slice(0, 300);
+        stoppedReason = `HTTP ${res.status} (accès refusé sur /api/flights/departure)`;
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          sampleError = { status: res.status, site: site.code, day, url, headers: pickDiagnosticHeaders(res), body };
+        }
+        console.error(`Arrêt immédiat : HTTP ${res.status} sur ${site.code} (${day}) — ${body}`);
+        break;
+      }
+
+      if (res.status === 404) {
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          const body = (await res.text()).slice(0, 300);
+          sampleError = { status: 404, site: site.code, day, url, headers: pickDiagnosticHeaders(res), body };
+        }
+        continue;
+      }
+
+      if (!res.ok) {
+        const body = (await res.text()).slice(0, 300);
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          sampleError = { status: res.status, site: site.code, day, url, headers: pickDiagnosticHeaders(res), body };
+        }
+        console.warn(`Erreur HTTP ${res.status} sur ${site.code} (${day}) : ${body}`);
+        continue;
+      }
+
+      const rawText = await res.text();
+      let flights;
+      try {
+        flights = JSON.parse(rawText);
+      } catch (err) {
+        perSiteStats[site.code].errors += 1;
+        if (!sampleError) {
+          sampleError = { status: "INVALID_JSON", site: site.code, day, url, body: rawText.slice(0, 300) };
+        }
+        console.warn(`JSON invalide sur ${site.code} (${day}) : ${err.message}`);
+        continue;
+      }
+
+      if (!Array.isArray(flights)) {
+        if (!nonArraySample) {
+          nonArraySample = { site: site.code, day, body: rawText.slice(0, 300) };
+        }
+        continue;
+      }
+
+      if (flights.length === 0) {
+        empty200Count += 1;
+        perSiteStats[site.code].empty200 += 1;
+        continue;
+      }
+
       totalDepartures += flights.length;
+      perSiteStats[site.code].departures += flights.length;
 
       for (const f of flights) {
         const icao24 = String(f.icao24 || "").trim().toLowerCase();
@@ -221,6 +385,7 @@ async function main() {
         // Exclut les retours locaux sur le même aéroport
         if (estArrival && estArrival === site.icao) continue;
 
+        const departedIso = new Date(firstSeen * 1000).toISOString();
         let entry = byIcao.get(icao24);
         if (!entry) {
           entry = {
@@ -232,9 +397,9 @@ async function main() {
               arrivalAirport: estArrival,
               callsign,
               firstSeenUnix: firstSeen,
-              departedAt: new Date(firstSeen * 1000).toISOString(),
+              departedAt: departedIso,
             },
-            lastDepartureAt: new Date(firstSeen * 1000).toISOString(),
+            lastDepartureAt: departedIso,
           };
           byIcao.set(icao24, entry);
         }
@@ -247,25 +412,28 @@ async function main() {
             arrivalAirport: estArrival,
             callsign,
             firstSeenUnix: firstSeen,
-            departedAt: new Date(firstSeen * 1000).toISOString(),
+            departedAt: departedIso,
           };
         }
-        const iso = new Date(firstSeen * 1000).toISOString();
-        if (iso > entry.lastDepartureAt) entry.lastDepartureAt = iso;
+        if (departedIso > entry.lastDepartureAt) entry.lastDepartureAt = departedIso;
       }
 
       await new Promise((r) => setTimeout(r, 150));
     }
   }
 
-  console.log(`Étape 1 terminée : ${totalDepartures} départs lus, ${byIcao.size} icao24 uniques, crédits restants : ${remainingCredits ?? "n/d"}.`);
+  console.log(
+    `Étape 1 terminée : ${totalDepartures} départs lus | ${byIcao.size} icao24 uniques | ` +
+    `statuts HTTP: ${JSON.stringify(httpStatusCounts)} | crédits restants: ${remainingCredits ?? "n/d"}` +
+    (stoppedReason ? ` | arrêt: ${stoppedReason}` : "")
+  );
 
-  // Étape 2 : Filtrage gratuit via hexdb + fréquence en décembre (écartant les avions déjà vus >= 2 fois)
+  // Étape 2 : Filtrage gratuit via hexdb + fréquence en décembre (écarte les avions vus >= 2 fois)
   const candidates = [];
   let priorChecks = 0;
+  let stopPriorChecks = Boolean(stoppedReason);
 
   for (const entry of byIcao.values()) {
-    // 1 seul départ depuis un site Airbus entre le 01/12 et J-1
     if (entry.departuresCountInDec > 1) continue;
 
     const meta = await getAircraftMeta(entry.icao24, metaCache);
@@ -291,17 +459,16 @@ async function main() {
     });
   }
 
-  // Priorise les avions confirmés ou non encore indexés dans hexdb pour le test optionnel -48 h
   candidates.sort((a, b) => {
     if (a.indexedInHexdb !== b.indexedInHexdb) return a.indexedInHexdb ? 1 : -1;
     return b.departedAt.localeCompare(a.departedAt);
   });
 
-  // Étape 3 (optionnelle) : vérifie les 47 h précédant le départ (respecte la limite max de 2 jours d'OpenSky)
+  // Étape 3 (optionnelle) : vérifie les 47 h précédant le départ (max 2 jours OpenSky)
   const filtered = [];
   for (const cand of candidates) {
     if (
-      !stoppedOn429 &&
+      !stopPriorChecks &&
       !cand.confirmedInFeed &&
       priorChecks < MAX_PRIOR_48H_CHECKS &&
       (remainingCredits === null || remainingCredits > 150)
@@ -311,22 +478,30 @@ async function main() {
       const url = `${AIRCRAFT_FLIGHTS_URL}?icao24=${cand.icao24}&begin=${begin}&end=${end}`;
       priorChecks += 1;
 
-      const res = await openskyGet(url, tokenMgr);
-      const rem = res.headers.get("x-rate-limit-remaining");
-      if (rem !== null && !Number.isNaN(Number(rem))) remainingCredits = Number(rem);
+      try {
+        const res = await openskyGet(url, tokenMgr);
+        const rem = parseRemainingCredits(res);
+        if (rem !== null) remainingCredits = rem;
 
-      if (res.status === 429) {
-        console.warn("429 atteint pendant les vérifications -48 h — arrêt des checks optionnels.");
-        stoppedOn429 = true;
-      } else if (res.status === 404) {
-        cand.prior48hFlights = 0;
-      } else if (res.ok) {
-        const prev = await res.json();
-        cand.prior48hFlights = Array.isArray(prev) ? prev.length : 0;
-        if (cand.prior48hFlights > 0) continue; // Déjà en vol dans les 48 h précédentes -> écarté
-      } else {
-        console.warn(`Check -48 h HTTP ${res.status} pour ${cand.icao24}`);
+        if (res.status === 429) {
+          console.warn("429 atteint pendant les checks -48 h — arrêt des checks optionnels.");
+          stopPriorChecks = true;
+        } else if (res.status === 401 || res.status === 403) {
+          console.warn(`HTTP ${res.status} sur /api/flights/aircraft — arrêt des checks optionnels.`);
+          stopPriorChecks = true;
+        } else if (res.status === 404) {
+          cand.prior48hFlights = 0;
+        } else if (res.ok) {
+          const prev = await res.json();
+          cand.prior48hFlights = Array.isArray(prev) ? prev.length : 0;
+          if (cand.prior48hFlights > 0) continue; // Déjà en vol dans les 48 h précédentes -> écarté
+        } else {
+          console.warn(`Check -48 h HTTP ${res.status} pour ${cand.icao24}`);
+        }
+      } catch (err) {
+        console.warn(`Erreur réseau check -48 h pour ${cand.icao24} : ${err.message}`);
       }
+
       await new Promise((r) => setTimeout(r, 150));
     }
 
@@ -345,13 +520,26 @@ async function main() {
       confirmedMatches: filtered.filter((c) => c.confirmedInFeed).length,
       prior48hChecksUsed: priorChecks,
       remainingCreditsReported: remainingCredits,
+      diagnostic: {
+        hasClientId: tokenMgr.hasClientId,
+        hasClientSecret: tokenMgr.hasClientSecret,
+        hasOAuthToken: Boolean(initialToken),
+        tokenError: tokenMgr.tokenError,
+        stoppedReason,
+        httpStatusCounts,
+        empty200Count,
+        perSiteStats,
+        firstRequestSample,
+        sampleError,
+        nonArraySample,
+      },
     },
     candidates: filtered,
   };
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), "utf8");
   console.log(
-    `Terminé : ${filtered.length} candidats (1 seul départ en déc., dont ${output.stats.nonIndexedCount} non indexés dans hexdb et ${output.stats.confirmedMatches} déjà confirmés). Crédits restants : ${remainingCredits ?? "n/d"}.`
+    `Terminé : ${filtered.length} candidats (1 seul départ en déc., dont ${output.stats.nonIndexedCount} non indexés hexdb et ${output.stats.confirmedMatches} déjà confirmés). Crédits restants : ${remainingCredits ?? "n/d"}.`
   );
 }
 
