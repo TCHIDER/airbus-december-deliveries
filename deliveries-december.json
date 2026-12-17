@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:31:12.919Z",
+  "updatedAt": "2026-12-17T15:35:43.926Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -3010,5 +3010,26 @@
     }
   },
   "incomingFerryFlights": {},
-  "plannedFlights": []
+  "plannedFlights": [
+    {
+      "registration": "JA19XJ",
+      "icao24": "",
+      "site": "TLS",
+      "type": "",
+      "owner": "",
+      "plannedAt": "2026-12-17",
+      "note": "1er vol prévu au départ de LFBO",
+      "status": "planned"
+    },
+    {
+      "registration": "A6-XXX",
+      "icao24": "",
+      "site": "XFW",
+      "type": "A320neo",
+      "owner": "Etihad",
+      "plannedAt": "2026-12-18",
+      "note": "",
+      "status": "planned"
+    }
+  ]
 }
