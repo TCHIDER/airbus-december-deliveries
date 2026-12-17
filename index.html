@@ -87,6 +87,16 @@
     </div>
   </div>
 
+  <h2>Premiers vols planifiés (<span id="pl-count">0</span>)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Prévu</th><th>Site</th><th>Immat.</th><th>ICAO24</th><th>Modèle</th><th>Compagnie</th><th>Statut</th><th>Note</th></tr>
+      </thead>
+      <tbody id="pl-body"></tbody>
+    </table>
+  </div>
+
   <h2>1ers vols détectés au scan horaire (<span id="ff-count">0</span>)</h2>
   <div class="toolbar">
     <input type="search" id="ff-search" placeholder="Rechercher : CS-TUT, TAP, N74756, ICAO24..." />
@@ -238,7 +248,7 @@
             confirmedInFeed: confirmed,
           };
         })
-        .sort((a, b) => String(b.departedAt || "").localeCompare(String(a.departedAt || "")));
+        .sort((a, b) => String(b.departedAt || b.detectedAt || "").localeCompare(String(a.departedAt || a.detectedAt || "")));
     }
 
     function render() {
@@ -335,6 +345,27 @@
           : `<tr><td colspan="7">Aucun appareil détecté sur ce filtre au dernier scan.</td></tr>`;
       }
 
+      const planned = store?.plannedFlights || [];
+      document.getElementById("pl-count").textContent = planned.length;
+      const plBadge = (st) => st === "first_flight"
+        ? `<span class="badge ok">1er vol détecté</span>`
+        : (st === "on_ground"
+            ? `<span class="badge new">Au sol, détecté</span>`
+            : `<span class="badge warn">Planifié</span>`);
+      document.getElementById("pl-body").innerHTML = planned.length
+        ? planned.map((p) => `
+            <tr>
+              <td>${esc(p.plannedAt || "—")}</td>
+              <td><span class="badge">${esc(ZONE_ALIAS[p.site] || p.site || "—")}</span></td>
+              <td><strong>${esc(p.registration || "—")}</strong></td>
+              <td><code>${esc(p.icao24 || "—")}</code></td>
+              <td>${esc(p.type || "—")}</td>
+              <td>${esc(p.owner || "—")}</td>
+              <td>${plBadge(p.status)}</td>
+              <td class="wrap">${esc(p.note || "—")}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="8">Aucun premier vol planifié pour le moment.</td></tr>`;
+
       const q = ffQuery.trim().toLowerCase();
       const filteredFf = candidates.filter((c) => {
         if (ffSite !== "ALL" && c.site !== ffSite) return false;
@@ -349,14 +380,17 @@
       document.getElementById("ff-body").innerHTML = filteredFf.length
         ? filteredFf.map((c) => {
             const route = `${c.departureAirport || c.site || "—"} → ${c.arrivalAirport || "n/d"}`;
-            const badge = c.confirmedInFeed
+            const preFlight = !c.departedAt;
+            const badge = preFlight
+              ? `<span class="badge new">Au sol · pas encore décollé</span>`
+              : c.confirmedInFeed
               ? `<span class="badge ok">Confirmée</span>`
               : (c.indexedInHexdb === false
                   ? `<span class="badge new">Non indexé</span>`
                   : `<span class="badge warn">À vérifier</span>`);
             return `
               <tr>
-                <td>${esc(String(c.departedAt || "").replace("T", " ").slice(0, 16))}</td>
+                <td>${c.departedAt ? esc(String(c.departedAt).replace("T", " ").slice(0, 16)) : "—"}</td>
                 <td><span class="badge">${esc(c.site || "—")}</span></td>
                 <td>${esc(route)}</td>
                 <td><strong>${esc(c.registration || "—")}</strong></td>
