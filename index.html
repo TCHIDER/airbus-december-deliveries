@@ -657,6 +657,25 @@
     .atlas a {color:#245fb1}
     .atlas footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
     @media(max-width:650px){.atlas{padding:10px}.atlas .scroll{overflow:auto}#world{min-width:685px}}
+  
+    body:has(#flights[open]) {overflow:hidden}
+    #flights {width:min(930px,96vw);max-width:96vw;max-height:90dvh;padding:0;border:0;border-radius:20px;background:#eef3f9;color:var(--text);box-shadow:0 24px 80px #06183855;overscroll-behavior:contain}
+    #flights::backdrop {background:#081b39a8;backdrop-filter:blur(4px)}
+    #flights header {position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;background:#102e58;color:white;padding:18px 22px;gap:8px}
+    #flights h2 {margin:0;font-size:22px}
+    #flights small {color:#b9dafc}
+    #flights button {background:#ffffff18;color:white;border:1px solid #ffffff60;border-radius:50%;font-size:25px;cursor:pointer;width:42px;height:42px;flex-shrink:0}
+    #flightList {padding:0 20px 10px}
+    .itinerary {padding:10px 12px;border-radius:8px;background:#eff6ff;color:#17457d;font-size:14px;line-height:1.55;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+    @media(max-width:650px){
+      #flightList {padding:0 7px 8px}
+      #flights header {padding:12px}
+      #flights h2 {font-size:18px}
+      #flights .boarding-card {padding:12px;grid-template-columns:minmax(0,1fr)}
+      #flights .boarding-card * {min-width:0;overflow-wrap:anywhere;white-space:normal}
+      #flights .bc-top,#flights .bc-meta,#flights .meta-items {flex-wrap:wrap}
+      #flights .route-line {display:none}
+    }
   </style>
 </head>
 <body>
@@ -755,11 +774,17 @@
       <header><div><h2>Destinations de décembre</h2><div id="mapStats"></div></div>
       <select aria-label="Filtrer par pays de destination" id="country"></select></header>
       <div class="scroll"><svg id="world" viewBox="0 0 1080 450" aria-label="Pays de destination des vols de livraison"></svg></div>
-      <footer><small>Sélectionne un pays pour filtrer les avions ci-dessous. Un point par pays, placé au dernier aéroport desservi. La taille indique le nombre de livraisons.</small>
+      <footer><small>Clique sur un pays pour ouvrir les fiches des avions livrés. Un point par pays, placé au dernier aéroport desservi. La taille indique le nombre de livraisons.</small>
       <small id="sync"></small></footer>
       <small>Dernière escale publiée, hors pays de transit · <a href="https://bsky.app/profile/airbustracker.bsky.social">Airbus Tracker</a> · Dates des annonces en UTC ou relevé initial · <a href="https://ourairports.com/data/">OurAirports</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>
     </section>
     <div id="content"></div>
+    <dialog id="flights" aria-labelledby="flightTitle">
+      <header><div><small>LIVRAISONS · DÉCEMBRE 2026</small><h2 id="flightTitle"></h2></div>
+        <form method="dialog"><button autofocus aria-label="Fermer">×</button></form>
+      </header>
+      <div id="flightList"></div>
+    </dialog>
   </div>
 
   <script src="geo.js"></script>
@@ -1188,8 +1213,7 @@
       render();
     }
 
-    function renderCards(list) {
-      const container = document.getElementById("content");
+    function renderCards(list, container = document.getElementById("content")) {
       if (!list.length) {
         container.innerHTML = `<p style="color:var(--muted)">Aucune livraison ne correspond au filtre.</p>`;
         return;
@@ -1264,6 +1288,7 @@
                 </div>
               </div>
 
+              ${container === flightList ? `<div class="itinerary"><strong>${d.route}</strong><span>${d.dateSource==='publication'?'Annonce':'Relevé initial'} · ${new Date(d.deliveredAt).toISOString().slice(0,16).replace('T',' ')} UTC</span></div>` : ''}
               <div class="bc-meta">
                 <div class="meta-items">
                   <div>
@@ -1411,9 +1436,24 @@ const svg = (tag, attrs, parent) => {
 const land = Object.entries(borders).map(([cc,d]) => svg('path',{d,'data-cc':cc},chart));
 const dots = svg('g',{},chart);
 let country = '';
+const popup = document.querySelector('#flights');
+const flightList = document.querySelector('#flightList');
+popup.addEventListener('click', event => {
+  const box = popup.getBoundingClientRect();
+  if (event.target === popup && (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom)) popup.close();
+});
+popup.addEventListener('close', () => flightList.replaceChildren());
 function choose(cc) {
-  country = country === cc ? '' : cc;
+  country = cc;
   render();
+  if (!country) return;
+  const rows = getFiltered().filter(d => d.cc === cc);
+  document.querySelector('#flightTitle').textContent =
+    label(cc)+' · '+rows.length+(rows.length===1?' avion':' avions');
+  renderCards(rows, flightList);
+  popup.showModal();
+  popup.scrollTop = 0;
 }
 selector.onchange = () => choose(selector.value);
 chart.onclick = e => {
@@ -1465,6 +1505,7 @@ function show(data, status) {
   render();
 }
 async function refresh() {
+  if (popup.open) return;
   try {
     const res=await fetch('./deliveries-december.json',{cache:'no-store'});
     if (!res.ok) throw Error(res.status);
