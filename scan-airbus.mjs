@@ -1,3 +1,4 @@
+import { sync } from "./tracker.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -75,7 +76,8 @@ async function loadState(filePath) {
       incomingFerryFlights: parsed.incomingFerryFlights || {},
       plannedFlights: Array.isArray(parsed.plannedFlights) ? parsed.plannedFlights : [],
     };
-  } catch {
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
     const today = new Date().toISOString().slice(0, 10);
     return {
       updatedAt: new Date().toISOString(),
@@ -110,21 +112,9 @@ async function fetchAircraftMeta(icao24, state) {
 
   // Remplace cette URL par ta source de métadonnées (ex. HexDB)
   const url = `https://hexdb.io/api/v1/aircraft/${encodeURIComponent(key)}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) {
-    const fallback = {
-      v: 2,
-      checkedAt: new Date().toISOString(),
-      indexed: false,
-      manufacturer: "",
-      owner: "",
-      registration: "",
-      type: "",
-      typeCode: "",
-      msn: "",
-    };
-    state.icaoMetaCache[key] = fallback;
-    return fallback;
+    return null;
   }
 
   const data = await res.json();
@@ -153,12 +143,13 @@ async function main() {
     state.quota.usedToday = 0;
   }
 
+  await sync(state);
   purgeNonProductionCache(state);
 
   state.stats.diagnostic = {
     hasClientId: Boolean(process.env.OPENSKY_CLIENT_ID),
     hasClientSecret: Boolean(process.env.OPENSKY_CLIENT_SECRET),
-    hasOAuthToken: Boolean(process.env.OPENSKY_CLIENT_ID && process.env.OPENSKY_CLIENT_SECRET),
+    hasOAuthToken: false,
     tokenError: null,
     stoppedReason: null,
     departureHttpStatusCounts: {},
@@ -174,7 +165,8 @@ async function main() {
   } else {
     // Exemple d'application du filtre sur les candidats en attente :
     for (const icao24 of Object.keys(state.pendingFirstFlightChecks)) {
-      const meta = await fetchAircraftMeta(icao24, state);
+      const meta = await fetchAircraftMeta(icao24, state).catch(() => null);
+      if (!meta?.indexed) continue;
       if (!isProductionAirbusMeta(meta)) {
         delete state.pendingFirstFlightChecks[icao24];
       }
