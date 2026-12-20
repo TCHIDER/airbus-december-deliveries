@@ -676,6 +676,8 @@
       #flights .bc-top,#flights .bc-meta,#flights .meta-items {flex-wrap:wrap}
       #flights .route-line {display:none}
     }
+      #countryTip {position:fixed;z-index:100;pointer-events:none;background:#102e58;color:white;border:1px solid #ffffff44;border-radius:9px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:0 4px 14px #102e5833;max-width:90vw}
+    #world path:not([data-active]):hover {fill:#b5c9df}
   </style>
 </head>
 <body>
@@ -779,6 +781,7 @@
       <small>Dernière escale publiée, hors pays de transit · <a href="https://bsky.app/profile/airbustracker.bsky.social">Airbus Tracker</a> · Dates des annonces en UTC ou relevé initial · <a href="https://ourairports.com/data/">OurAirports</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>
     </section>
     <div id="content"></div>
+    <div id="countryTip" hidden role="tooltip"></div>
     <dialog id="flights" aria-labelledby="flightTitle">
       <header><div><small>LIVRAISONS · DÉCEMBRE 2026</small><h2 id="flightTitle"></h2></div>
         <form method="dialog"><button autofocus aria-label="Fermer">×</button></form>
@@ -1434,7 +1437,27 @@ const svg = (tag, attrs, parent) => {
   return node;
 };
 // Natural Earth 1:50m — territoires absents du fond 1:110m.
+// Les deux contours sans code ISO du fond Natural Earth sont le nord de Chypre et le Somaliland.
+for (const part of borders['-99'].split('M').filter(Boolean)) {
+  const cc = Number(part.split(',')[0]) < 660 ? 'CY' : 'SO';
+  borders[cc] += 'M' + part;
+}
+delete borders['-99'];
 const land = Object.entries({...borders, ...{"HK": "M882.05,187.46 882.05,187.46 882.15,187.37 882.29,187.35 882.37,187.31 882.56,187.31 882.68,187.34 882.80,187.38 882.81,187.39 882.87,187.50 882.85,187.63 882.98,187.69 883.01,187.81 882.87,187.88 882.86,188.02 882.80,188.11 882.42,187.95 882.10,187.87 881.81,187.91 881.71,187.81 881.69,187.72 882.02,187.55 882.05,187.46ZM882.70,188.37 882.62,188.41 882.42,188.19 882.40,188.12 882.56,188.11 882.74,188.21 882.73,188.30 882.70,188.37ZM881.99,188.37 881.63,188.37 881.55,188.34 881.52,188.27 881.64,188.16 882.13,188.00 882.01,188.17 881.99,188.37Z", "BH": "M691.82,177.35 691.72,177.58 691.63,177.50 691.40,177.10 691.47,176.82 691.36,176.43 691.41,176.31 691.69,176.26 691.76,176.28 691.67,176.41 691.83,176.63 691.85,176.99 691.82,177.35Z"}}).map(([cc,d]) => svg('path',{d,'data-cc':cc},chart));
+const tip = document.querySelector('#countryTip');
+function hideTip() { tip.hidden = true; }
+chart.addEventListener('pointermove', event => {
+  const area = event.target.closest('path[data-cc]');
+  if (!area || event.pointerType === 'touch') return hideTip();
+  tip.textContent = area.getAttribute('aria-label');
+  tip.hidden = false;
+  const {clientX:x,clientY:y} = event;
+  tip.style.left = Math.max(6, Math.min(x+14, innerWidth-tip.offsetWidth-8))+'px';
+  tip.style.top = (y+tip.offsetHeight+22 < innerHeight ? y+16 : y-tip.offsetHeight-10)+'px';
+});
+for (const type of ['pointerleave','pointerdown','pointercancel']) chart.addEventListener(type,hideTip);
+window.addEventListener('scroll', () => { if (!chart.querySelector('path:hover')) hideTip(); }, true);
+window.addEventListener('blur',hideTip);
 let country = '';
 const popup = document.querySelector('#flights');
 const flightList = document.querySelector('#flightList');
@@ -1481,7 +1504,7 @@ function drawMap(list) {
     shape.toggleAttribute('data-active',!!count);
     shape.setAttribute('fill',cc===country?'#fbbf24':count?'#66b4e8':'#d5e0ec');
     shape.replaceChildren();
-    if(count) svg('title',{},shape).textContent=label(cc)+' · '+count;
+    shape.setAttribute('aria-label', label(cc) + (count ? ' · '+count+' avion'+(count>1?'s':'') : ''));
   }
 }
 function show(data, status) {
