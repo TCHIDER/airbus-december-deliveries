@@ -1,4 +1,4 @@
-const actor = "did:plc:hunvjqxtdm4w2vhitn6uzhpx"; // airbustracker.bsky.social
+const actor = "did:plc:hunvjqxtdm4w2vhitn6uzhpx";
 const sites = new Map(Object.entries({
   TLS: "TLS", XFW: "XFW", TSN: "TSN", MIR: "YMX", YMX: "YMX", MOB: "BFM", BFM: "BFM"
 }));
@@ -27,12 +27,13 @@ export function delivery(item) {
     key: family(type) + "-" + msn, msn, type, registrations, airline, route, site,
     deliveredAt: new Date(time).toISOString(), dateSource: "publication",
     summary: airline + " · " + registrations + " · " + route,
-    postUrl: "https://bsky.app/profile/" + actor + "/post/" + encodeURIComponent(post.uri.split("/").pop())
+    publicationId: post.uri.split("/").pop()
   };
 }
 
 export async function sync(state, request = fetch, now = new Date()) {
   const rows = state.decemberDeliveriesByMsn;
+  for (const row of Object.values(rows)) delete row.postUrl;
   const before = Object.keys(rows).length;
   const url = new URL("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed");
   url.searchParams.set("actor", actor);
@@ -41,7 +42,7 @@ export async function sync(state, request = fetch, now = new Date()) {
   while (true) {
     if (++pages > 40) throw Error("Pagination incomplète du flux Airbus");
     const res = await request(url, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) throw Error("Airbus Tracker HTTP " + res.status);
+    if (!res.ok) throw Error("Flux HTTP " + res.status);
     const { feed, cursor } = await res.json();
     if (!Array.isArray(feed) || !feed.length) throw Error("Flux Airbus vide ou invalide");
     for (const item of feed) {
@@ -51,7 +52,7 @@ export async function sync(state, request = fetch, now = new Date()) {
         registration(d.registrations) === registration(row.registrations) ||
         (family(d.type) === family(row.type) && String(d.msn) === row.msn));
       if (!existing) rows[row.key] = row;
-      else if (!existing[1].postUrl) {
+      else if (!existing[1].publicationId) {
         const [key, old] = existing;
         rows[key] = { ...old, ...row, key, deliveredAt: old.deliveredAt || row.deliveredAt,
           dateSource: old.deliveredAt ? "historique" : "publication" };
