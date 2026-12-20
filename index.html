@@ -653,7 +653,7 @@
     #world {width:100%;display:block;max-height:405px;background:#f2f8ff;border-radius:12px;margin:14px auto;stroke:white;stroke-width:.7}
     #world [data-active]{cursor:pointer}
     #world [data-active]:hover {fill:#f59e0b}
-    #world circle {stroke-width:1.6}
+    #world path[data-cc="HK"], #world path[data-cc="BH"] {stroke-width:.08}
     .atlas a {color:#245fb1}
     .atlas footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
     @media(max-width:650px){.atlas{padding:10px}.atlas .scroll{overflow:auto}#world{min-width:685px}}
@@ -774,7 +774,7 @@
       <header><div><h2>Destinations de décembre</h2><div id="mapStats"></div></div>
       <select aria-label="Filtrer par pays de destination" id="country"></select></header>
       <div class="scroll"><svg id="world" viewBox="0 0 1080 450" aria-label="Pays de destination des vols de livraison"></svg></div>
-      <footer><small>Clique sur un pays pour ouvrir les fiches des avions livrés. Un point par pays, placé au dernier aéroport desservi. La taille indique le nombre de livraisons.</small>
+      <footer><small>Clique sur un pays pour ouvrir les fiches des avions livrés. Les destinations sont en bleu.</small>
       <small id="sync"></small></footer>
       <small>Dernière escale publiée, hors pays de transit · <a href="https://bsky.app/profile/airbustracker.bsky.social">Airbus Tracker</a> · Dates des annonces en UTC ou relevé initial · <a href="https://ourairports.com/data/">OurAirports</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>
     </section>
@@ -1433,8 +1433,8 @@ const svg = (tag, attrs, parent) => {
   parent.append(node);
   return node;
 };
-const land = Object.entries(borders).map(([cc,d]) => svg('path',{d,'data-cc':cc},chart));
-const dots = svg('g',{},chart);
+// Natural Earth 1:50m — territoires absents du fond 1:110m.
+const land = Object.entries({...borders, ...{"HK": "M882.05,187.46 882.05,187.46 882.15,187.37 882.29,187.35 882.37,187.31 882.56,187.31 882.68,187.34 882.80,187.38 882.81,187.39 882.87,187.50 882.85,187.63 882.98,187.69 883.01,187.81 882.87,187.88 882.86,188.02 882.80,188.11 882.42,187.95 882.10,187.87 881.81,187.91 881.71,187.81 881.69,187.72 882.02,187.55 882.05,187.46ZM882.70,188.37 882.62,188.41 882.42,188.19 882.40,188.12 882.56,188.11 882.74,188.21 882.73,188.30 882.70,188.37ZM881.99,188.37 881.63,188.37 881.55,188.34 881.52,188.27 881.64,188.16 882.13,188.00 882.01,188.17 881.99,188.37Z", "BH": "M691.82,177.35 691.72,177.58 691.63,177.50 691.40,177.10 691.47,176.82 691.36,176.43 691.41,176.31 691.69,176.26 691.76,176.28 691.67,176.41 691.83,176.63 691.85,176.99 691.82,177.35Z"}}).map(([cc,d]) => svg('path',{d,'data-cc':cc},chart));
 let country = '';
 const popup = document.querySelector('#flights');
 const flightList = document.querySelector('#flightList');
@@ -1455,9 +1455,9 @@ function choose(cc) {
   popup.showModal();
   popup.scrollTop = 0;
 }
-selector.onchange = () => choose(selector.value);
+selector.onchange = () => { country = selector.value; render(); };
 chart.onclick = e => {
-  const target = e.target.closest('[data-active]');
+  const target = e.target.closest('path[data-active]');
   if (target) choose(target.dataset.cc);
 };
 function drawMap(list) {
@@ -1468,17 +1468,12 @@ function drawMap(list) {
   }
   if (!groups.has(country)) country = '';
   selector.replaceChildren(new Option('Toutes les destinations ('+list.length+')',''));
-  dots.replaceChildren();
   const unknown = groups.get('?')?.length || 0;
   document.querySelector('#mapStats').textContent =
     (list.length-unknown)+' vols localisés · '+(groups.size-Number(unknown>0))+' pays et territoires · '+unknown+' sans destination';
   for (const [cc,flights] of [...groups].sort((a,b)=>b[1].length-a[1].length || label(a[0]).localeCompare(label(b[0])))) {
     const title = label(cc)+' · '+flights.length;
     selector.add(new Option(title,cc));
-    if (cc==='?') continue;
-    const [,cx,cy] = airports[flights[0].iata];
-    const dot = svg('circle',{cx,cy,r:4+Math.sqrt(flights.length)*2,'data-cc':cc,'data-active':'',fill:country===cc?'#f59e0b':'#173e87'},dots);
-    svg('title',{},dot).textContent=title+' — '+flights.map(d=>d.registrations).join(', ');
   }
   selector.value=country;
   for (const shape of land) {
