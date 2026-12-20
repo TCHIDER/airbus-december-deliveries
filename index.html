@@ -3,433 +3,1479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compteur Livraisons Airbus 2026 (Objectif 870)</title>
+  <title>Compteur Livraisons Airbus 2026 — Objectif 870</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    h2 { font-size: 1.12rem; margin-top: 28px; margin-bottom: 10px; }
-    .meta { color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px; line-height: 1.45; }
-    .hero { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
-    .progress-wrap { background: #0f172a; border-radius: 999px; height: 18px; overflow: hidden; border: 1px solid #334155; margin: 12px 0 8px; }
-    .progress-base { background: #3b82f6; height: 100%; float: left; transition: width 0.3s ease; }
-    .progress-dec { background: #22c55e; height: 100%; float: left; transition: width 0.3s ease; }
-    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; color: #94a3b8; }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
-    .card .label { font-size: 0.8rem; color: #94a3b8; }
-    .card .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
-    .card .sub { font-size: 0.78rem; color: #94a3b8; margin-top: 4px; }
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    input[type="search"] { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 7px 12px; font-size: 0.85rem; min-width: 240px; }
-    input[type="search"]::placeholder { color: #64748b; }
-    button { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 8px; padding: 6px 11px; cursor: pointer; font-size: 0.82rem; }
-    button.active { background: #2563eb; border-color: #3b82f6; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
-    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #334155; white-space: nowrap; }
-    td.wrap { white-space: normal; min-width: 220px; }
-    th { background: #0f172a; color: #94a3b8; font-weight: 600; }
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; background: #334155; display: inline-block; }
-    .ok { background: #14532d; color: #86efac; }
-    .warn { background: #78350f; color: #fde68a; }
-    .new { background: #1e3a8a; color: #93c5fd; }
-    a { color: #60a5fa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #eef2f7;
+      --surface: #f8fafc;
+      --surface-2: #f1f5f9;
+      --border: #dbe4ee;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #e0ecff 0%, #eef2f7 42%, #f1f5f9 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 52px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .disclaimer {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .author-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0a66c2;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .linkedin-btn:hover {
+      background: #004182;
+      transform: translateY(-1px);
+    }
+    .linkedin-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Bloc Progression Annuelle */
+    .progress-box {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .progress-head strong { font-size: 15px; color: var(--text); }
+    .progress-meta { color: var(--muted); font-size: 12px; }
+
+    .bar-track {
+      height: 12px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-base { background: var(--blue); height: 100%; }
+    .bar-dec { background: var(--green); height: 100%; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .kpi-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .kpi-value.amber { color: var(--amber); }
+    .kpi-value.green { color: var(--green); }
+    .kpi-sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filters-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    input.search {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      min-width: 230px;
+      outline: none;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    input.search:focus { border-color: var(--blue); }
+
+    .pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+    .pill.aircraft-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Ligne de compteurs sous le filtre Aircraft */
+    .filter-counts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .count-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .count-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+    .count-chip.active {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .count-num {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .count-chip.active .count-num {
+      background: #fde68a;
+      color: #78350f;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    /* Groupes de date */
+    .date-heading {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--text);
+    }
+    .date-heading span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Drapeau & Logo compagnie */
+    .flag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px 2px 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .flag-img {
+      width: 18px;
+      height: 13px;
+      border-radius: 2px;
+      object-fit: cover;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      display: inline-block;
+    }
+    .airline-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      height: 22px;
+    }
+    .airline-logo-img {
+      max-height: 15px;
+      max-width: 78px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Cartes d'embarquement style Aviation Flights */
+    .boarding-card {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .boarding-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--amber);
+    }
+
+    .bc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bc-model {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .bc-airline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bc-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: #15803d;
+    }
+    .badge.site {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: #334155;
+    }
+
+    /* Zone trajet + photo/silhouette avion */
+    .bc-body {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .bc-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .aircraft-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .aircraft-box img {
+      max-width: 100%;
+      max-height: 116px;
+      object-fit: contain;
+      display: block;
+    }
+    .aircraft-box.is-photo {
+      padding: 0;
+      height: 168px;
+    }
+    .aircraft-box.is-photo img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      object-position: center 62%;
+      border-radius: 11px;
+    }
+
+    .bc-route {
+      display: grid;
+      grid-template-columns: minmax(90px, 1fr) 2fr minmax(130px, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 6px 0;
+    }
+    .airport-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .airport-code {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+    .airport-city {
+      font-size: 12px;
+      color: #334155;
+      font-weight: 500;
+    }
+    .airport-right { text-align: right; }
+    .airport-right .airport-code {
+      font-size: 18px;
+      color: var(--text);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .route-line {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .route-status {
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .dashed {
+      border-top: 1.5px dashed #94a3b8;
+      position: relative;
+      height: 1px;
+      margin: 0 4px 6px;
+    }
+    .dashed::after {
+      content: "✈";
+      position: absolute;
+      left: 50%;
+      top: -10px;
+      transform: translateX(-50%);
+      background: #ffffff;
+      padding: 0 6px;
+      color: var(--amber);
+      font-size: 13px;
+    }
+
+    .bc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .meta-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .meta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .reg-link {
+      color: #b45309;
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .reg-link:hover {
+      background: #fef3c7;
+      text-decoration: underline;
+    }
+
+    .track-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .track-btn:hover {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Vue Tableau */
+    .table-wrap {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    .table-thumb {
+      height: 28px;
+      max-width: 84px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+    .table-thumb.is-photo {
+      width: 56px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+  
+    .atlas {background:white;border:1px solid var(--border);border-radius:18px;padding:16px;margin:16px 0}
+    .atlas header {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+    .atlas h2 {font-size:19px;margin:0 0 5px}
+    .atlas small,#mapStats {color:#475569;font-size:13px;line-height:1.55}
+    #country {max-width:100%;padding:11px;background:white;color:#173e87;border:1px solid #aac2df;border-radius:10px;font:inherit}
+    #world {width:100%;display:block;max-height:405px;background:#f2f8ff;border-radius:12px;margin:14px auto;stroke:white;stroke-width:.7}
+    #world [data-active]{cursor:pointer}
+    #world [data-active]:hover {fill:#f59e0b}
+    #world circle {stroke-width:1.6}
+    .atlas a {color:#245fb1}
+    .atlas footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+    @media(max-width:650px){.atlas{padding:10px}.atlas .scroll{overflow:auto}#world{min-width:685px}}
   </style>
 </head>
 <body>
-  <h1>Compteur Livraisons Airbus 2026 — Objectif 870</h1>
-  <div class="meta" id="meta">Chargement des données...</div>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Compteur Livraisons Airbus 2026 — Objectif 870</h1>
+        <p class="disclaimer">Not affiliated with Airbus · Built using public data</p>
+      </div>
 
-  <div class="hero">
-    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-      <strong style="font-size:1.1rem;" id="hero-title">Progression annuelle : — / 870</strong>
-      <span style="color:#94a3b8; font-size:0.9rem;">Base fin nov. : 709 • Objectif déc. : 161</span>
-    </div>
-    <div class="progress-wrap">
-      <div class="progress-base" id="bar-base" style="width:81.5%"></div>
-      <div class="progress-dec" id="bar-dec" style="width:0%"></div>
-    </div>
-    <div class="legend">
-      <span><i class="dot" style="background:#3b82f6"></i>Janv.–Nov. 2026 (709)</span>
-      <span><i class="dot" style="background:#22c55e"></i>Livraisons recensées Décembre (<span id="leg-dec">0</span>)</span>
-      <span><i class="dot" style="background:#0f172a; border:1px solid #475569"></i>Restant (<span id="leg-rem">161</span>)</span>
-    </div>
-  </div>
+      <div class="author-badge">
+        <span class="author-name">Mouadth HADDALA</span>
+        <a
+          class="linkedin-btn"
+          href="https://www.linkedin.com/in/mouadth-haddala/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn de Mouadth HADDALA"
+          title="LinkedIn — Mouadth HADDALA"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+        </a>
+      </div>
+    </header>
 
-  <div class="cards">
-    <div class="card">
-      <div class="label">Total recensé 2026</div>
-      <div class="val" id="c-ytd">— / 870</div>
-      <div class="sub" id="c-pct">— % de l'objectif annuel</div>
-    </div>
-    <div class="card">
-      <div class="label">Manquants pour 870</div>
-      <div class="val" style="color:#f59e0b" id="c-rem">—</div>
-      <div class="sub" id="c-days">— jours restants en déc.</div>
-    </div>
-    <div class="card">
-      <div class="label">Confirmés Décembre</div>
-      <div class="val" style="color:#22c55e" id="c-dec">— / 161</div>
-      <div class="sub" id="c-decpct">— % de l'objectif de déc.</div>
-    </div>
-    <div class="card">
-      <div class="label">1ers vols détectés</div>
-      <div class="val" style="color:#60a5fa" id="c-ff">0</div>
-      <div class="sub" id="c-ff-sub">scan horaire OpenSky</div>
-    </div>
-    <div class="card">
-      <div class="label">Cadence Décembre</div>
-      <div class="val" id="c-pace">— / j</div>
-      <div class="sub" id="c-reqpace">Requis : — avions/jour</div>
-    </div>
-  </div>
+    <section class="progress-box">
+      <div class="progress-head">
+        <strong id="progressTitle">Progression annuelle : — / 870 appareils</strong>
+        <span class="progress-meta" id="progressMeta">Base fin nov. : 709 · Objectif déc. : 161</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-base" id="barBase" style="width: 0%"></div>
+        <div class="bar-dec" id="barDec" style="width: 0%"></div>
+      </div>
+      <div class="legend" id="progressLegend"></div>
+    </section>
 
-  <h2>Premiers vols planifiés (<span id="pl-count">0</span>)</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Prévu</th><th>Site</th><th>Immat.</th><th>ICAO24</th><th>Modèle</th><th>Compagnie</th><th>Statut</th><th>Note</th></tr>
-      </thead>
-      <tbody id="pl-body"></tbody>
-    </table>
-  </div>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total recensé 2026</div>
+        <div class="kpi-value" id="kpiTotal">— / 870</div>
+        <div class="kpi-sub" id="kpiTotalPct">— % de l'objectif annuel</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Manquants pour 870</div>
+        <div class="kpi-value amber" id="kpiRemaining">— avions</div>
+        <div class="kpi-sub" id="kpiDaysLeft">— jours restants en déc.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recensés en décembre</div>
+        <div class="kpi-value green" id="kpiDec">— / 161</div>
+        <div class="kpi-sub" id="kpiDecPct">— % de l'objectif de déc.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cadence Décembre</div>
+        <div class="kpi-value" id="kpiPace">— /j</div>
+        <div class="kpi-sub" id="kpiReqPace">Requis : — avions/jour</div>
+      </div>
+    </section>
 
-  <h2>1ers vols détectés au scan horaire (<span id="ff-count">0</span>)</h2>
-  <div class="toolbar">
-    <input type="search" id="ff-search" placeholder="Rechercher : CS-TUT, TAP, N74756, ICAO24..." />
-    <div class="filters" id="ff-site-filters" style="margin-bottom:0;">
-      <button class="active" data-zone="ALL">Tous sites</button>
-      <button data-zone="TLS">TLS</button>
-      <button data-zone="XFW">XFW</button>
-      <button data-zone="YMX">YMX</button>
-      <button data-zone="TSN">TSN</button>
-      <button data-zone="BFM">BFM</button>
+    <div class="toolbar">
+      <div class="filters-stack">
+        <div class="filters">
+          <input id="searchInput" class="search" type="text" placeholder="Rechercher : HA-LNK, Wizz, A321..." />
+          <span class="filter-group-label">Site :</span>
+          <button class="pill active" data-site="ALL">Tous sites</button>
+          <button class="pill" data-site="TLS">TLS</button>
+          <button class="pill" data-site="XFW">XFW</button>
+          <button class="pill" data-site="YMX">YMX</button>
+          <button class="pill" data-site="TSN">TSN</button>
+          <button class="pill" data-site="BFM">BFM</button>
+        </div>
+
+        <div class="filters" id="aircraftFilters">
+          <span class="filter-group-label">Aircraft :</span>
+          <button class="pill aircraft-pill active" data-aircraft="ALL">Tous aircraft</button>
+          <button class="pill aircraft-pill" data-aircraft="A320NEO">A320neo</button>
+          <button class="pill aircraft-pill" data-aircraft="A321NEO">A321neo</button>
+          <button class="pill aircraft-pill" data-aircraft="A330NEO">A330neo</button>
+          <button class="pill aircraft-pill" data-aircraft="A350">A350</button>
+          <button class="pill aircraft-pill" data-aircraft="A220">A220</button>
+        </div>
+
+        <div class="filter-counts-row" id="filterCountsRow"></div>
+      </div>
+
+      <div class="view-toggle">
+        <button class="view-btn active" id="btnCards">Cards</button>
+        <button class="view-btn" id="btnTable">Table</button>
+      </div>
     </div>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Départ (UTC)</th>
-          <th>Site</th>
-          <th>Route</th>
-          <th>Immat.</th>
-          <th>ICAO24</th>
-          <th>Modèle</th>
-          <th>Callsign</th>
-          <th>Propriétaire</th>
-          <th>Statut</th>
-        </tr>
-      </thead>
-      <tbody id="ff-body"></tbody>
-    </table>
-  </div>
 
-  <h2>Livraisons recensées depuis le 1er décembre 2026 (<span id="deliv-count">0</span>)</h2>
-  <p class="sub">Relevé horaire des annonces « Delivered » d’Airbus Test &amp; Delivery Tracker.
-  Les dates importées correspondent à la publication en UTC. Les lignes sans lien proviennent du relevé initial.
-  Mirabel (MIR) apparaît sous YMX et Mobile (MOB) sous BFM.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Date (UTC)</th><th>MSN</th><th>Modèle</th><th>Immat.</th><th>Route</th><th>Détails / Compagnie</th><th>Source</th></tr>
-      </thead>
-      <tbody id="deliv-body"></tbody>
-    </table>
-  </div>
-
-  <h2>Radar Live (<span id="snap-count">0</span>)</h2>
-  <div class="filters" id="snap-filters">
-    <button class="active" data-zone="ALL">Toutes zones</button>
-    <button data-zone="TLS">TLS</button>
-    <button data-zone="XFW">XFW / HAM</button>
-    <button data-zone="YMX">YMX / MIR</button>
-    <button data-zone="TSN">TSN / TIA</button>
-    <button data-zone="BFM">BFM / MOB</button>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Zone</th><th>Immat.</th><th>Modèle</th><th>Callsign</th><th>Propriétaire</th><th>État</th><th>Alt. (m)</th></tr>
-      </thead>
-      <tbody id="snap-body"></tbody>
-    </table>
+    <section class="atlas">
+      <header><div><h2>Destinations de décembre</h2><div id="mapStats"></div></div>
+      <select aria-label="Filtrer par pays de destination" id="country"></select></header>
+      <div class="scroll"><svg id="world" viewBox="0 0 1080 450" aria-label="Pays de destination des vols de livraison"></svg></div>
+      <footer><small>Sélectionne un pays pour filtrer les avions ci-dessous. Un point par pays, placé au dernier aéroport desservi. La taille indique le nombre de livraisons.</small>
+      <small id="sync"></small></footer>
+      <small>Dernière escale publiée, hors pays de transit · <a href="https://bsky.app/profile/airbustracker.bsky.social">Airbus Tracker</a> · Dates des annonces en UTC ou relevé initial · <a href="https://ourairports.com/data/">OurAirports</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></small>
+    </section>
+    <div id="content"></div>
   </div>
 
+  <script src="geo.js"></script>
   <script>
-    const RAW_BASE = "https://raw.githubusercontent.com/TCHIDER/airbus-december-deliveries/main";
-    const DELIV_SOURCES = [
-      `${RAW_BASE}/deliveries-december.json?t=${Date.now()}`,
-      `./deliveries-december.json?t=${Date.now()}`
-    ];
+    const BASELINE_BEFORE_DEC = 709;
+    const ANNUAL_TARGET = 870;
+    const DEC_TARGET = ANNUAL_TARGET - BASELINE_BEFORE_DEC; // 161
 
-    const ZONE_ALIAS = { HAM: "XFW", MIR: "YMX", TIA: "TSN", MOB: "BFM" };
-
-    let store = null;
-    let ffSite = "ALL";
-    let ffQuery = "";
-    let snapZone = "ALL";
-
-    function esc(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function normAlnum(val) {
-      return String(val ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    }
-
-    async function fetchFirstJson(urls) {
-      let lastError = "Fichier introuvable";
-      for (const url of urls) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) {
-            lastError = `HTTP ${res.status}`;
-            continue;
-          }
-          return { data: JSON.parse(await res.text()), error: null };
-        } catch (err) {
-          lastError = err.message;
-        }
+    function formatDeliveredSummary(airline) {
+      const cleanAirline = (airline || "").trim();
+      if (!cleanAirline || cleanAirline === "—") {
+        return "delivered";
       }
-      return { data: null, error: lastError };
+      return `delivered to ${cleanAirline}`;
     }
 
-    async function loadAll() {
-      const delivRes = await fetchFirstJson(DELIV_SOURCES);
-      store = delivRes.data;
+    function normalizeDeliveriesData(rawData) {
+      const data = Object.assign({}, rawData);
+      const byMsn = Object.assign({}, data.decemberDeliveriesByMsn || {});
 
-      if (!store) {
-        const metaEl = document.getElementById("meta");
-        metaEl.style.color = "#f87171";
-        metaEl.textContent = `Erreur de chargement deliveries-december.json (${delivRes.error}).`;
+      Object.keys(byMsn).forEach(key => {
+        const item = Object.assign({}, byMsn[key]);
+        item.summary = formatDeliveredSummary(item.airline);
+        byMsn[key] = item;
+      });
+
+      data.decemberDeliveriesByMsn = byMsn;
+      return data;
+    }
+
+    function buildPayloadFromRaw(rawData) {
+      const data = normalizeDeliveriesData(rawData);
+      const list = Object.values(data.decemberDeliveriesByMsn || {}).sort(
+        (a, b) => new Date(b.deliveredAt) - new Date(a.deliveredAt)
+      );
+
+      const decemberDelivered = list.length;
+      const ytdDelivered = BASELINE_BEFORE_DEC + decemberDelivered;
+      const remainingToTarget = Math.max(0, ANNUAL_TARGET - ytdDelivered);
+      const annualProgressPct = Number(((ytdDelivered / ANNUAL_TARGET) * 100).toFixed(1));
+      const decProgressPct = Number(((decemberDelivered / DEC_TARGET) * 100).toFixed(1));
+
+      const now = data.scrapedAt ? new Date(data.scrapedAt) : new Date();
+      const dayOfMonth = now.getUTCDate();
+      const remainingDaysInDec = Math.max(1, 31 - dayOfMonth + 1);
+      const actualDailyPace = Number((decemberDelivered / Math.max(1, dayOfMonth)).toFixed(2));
+      const requiredDailyPace = Number((remainingToTarget / remainingDaysInDec).toFixed(2));
+
+      return {
+        scrapedAt: data.scrapedAt || now.toISOString(),
+        counter: {
+          baselineBeforeDec: BASELINE_BEFORE_DEC,
+          annualTarget: ANNUAL_TARGET,
+          decemberTarget: DEC_TARGET,
+          decemberDelivered,
+          ytdDelivered,
+          remainingToTarget,
+          annualProgressPct,
+          decProgressPct,
+          dayOfMonth,
+          remainingDaysInDec,
+          actualDailyPace,
+          requiredDailyPace
+        },
+        deliveries: list
+      };
+    }
+
+    // Extract du 19/12/2026 (56 livraisons confirmées en décembre + VN-A206 conservé)
+    const CITY_MAP = {
+      TLS: "Toulouse",
+      XFW: "Hamburg",
+      YMX: "Montreal",
+      TSN: "Tianjin",
+      BFM: "Mobile"
+    };
+
+    const AIRCRAFT_LABELS = {
+      ALL: "Tous aircraft",
+      A320NEO: "A320neo",
+      A321NEO: "A321neo",
+      A330NEO: "A330neo",
+      A350: "A350",
+      A220: "A220"
+    };
+
+    const AIRCRAFT_SIDE_VIEWS = {
+      BCS3: "https://www.flightradar24.com/static/images/sideviews/thumbnails/BCS3.jpg",
+      A359: "https://www.flightradar24.com/static/images/sideviews/thumbnails/A359.jpg",
+      A35K: "https://www.flightradar24.com/static/images/sideviews/thumbnails/A35K.jpg",
+      A339: "https://www.flightradar24.com/static/images/sideviews/thumbnails/A339.jpg",
+      A20N: "https://www.flightradar24.com/static/images/sideviews/thumbnails/A20N.jpg",
+      A21N: "https://www.flightradar24.com/static/images/sideviews/thumbnails/A21N.jpg"
+    };
+
+    // Photos personnelles ciblées (les autres immatriculations gardent la silhouette FR24)
+    const AIRCRAFT_PHOTOS = {
+      "F-OLUI": "https://tchider.github.io/airbus-deliveries-2026/assets/photos/F-OLUI.jpg"
+    };
+
+    const AIRLINE_LOGOS = {
+      "japan airlines": "https://www.jal.co.jp/sites/copyright/img/other/logo/logo_jal_353-32.svg",
+      "west air": "https://www.westair.cn/dotCms/webfile/content/hearderbar/logo%20-dark_zh_CN.png?language_id=1",
+      "azul": "https://upload.wikimedia.org/wikipedia/commons/5/52/Logo_da_Azul_Linhas_A%C3%A9reas_Brasileiras.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "colorful guizhou airlines": "https://www.gz-gcac.com/upload/image/2023/10/11/13ac14da-7d14-422b-8a61-434fe22a4f21.png"
+    };
+
+    const AIRLINE_DOMAIN = {
+      "philippine airlines": "philippineairlines.com",
+      "starlux": "starlux-airlines.com",
+      "vietjet air": "vietjetair.com",
+      "aircalin": "aircalin.com",
+      "cathay pacific": "cathaypacific.com",
+      "delta air lines": "delta.com",
+      "aer lingus": "aerlingus.com",
+      "wizz air": "wizzair.com",
+      "air canada": "aircanada.com",
+      "etihad airways": "etihad.com",
+      "tap air portugal": "flytap.com",
+      "jetsmart": "jetsmart.com",
+      "qatar airways": "qatarairways.com",
+      "malaysia airlines": "malaysiaairlines.com",
+      "hong kong express": "hkexpress.com",
+      "united airlines": "united.com",
+      "swiss": "swiss.com",
+      "riyadh air": "riyadhair.com",
+      "china express airlines": "chinaexpressair.com",
+      "indigo": "goindigo.in",
+      "jetblue": "jetblue.com",
+      "turkish airlines": "turkishairlines.com",
+      "finnair": "finnair.com",
+      "mea": "mea.com.lb",
+      "jazeera airways": "jazeeraairways.com",
+      "american airlines": "aa.com",
+      "airblue": "airblue.com",
+      "qantaslink": "qantas.com",
+      "jin air": "jinair.com",
+      "air india": "airindia.com",
+      "breeze airways": "flybreeze.com",
+      "icelandair": "icelandair.com",
+      "croatia airlines": "croatiaairlines.com",
+      "gulf air": "gulfair.com",
+      "easyjet": "easyjet.com"
+    };
+
+    const AIRLINE_COUNTRY = {
+      "philippine airlines": { cc: "ph", name: "Philippines" },
+      "starlux": { cc: "tw", name: "Taïwan" },
+      "vietjet air": { cc: "vn", name: "Vietnam" },
+      "aircalin": { cc: "nc", name: "Nouvelle-Calédonie" },
+      "cathay pacific": { cc: "hk", name: "Hong Kong" },
+      "japan airlines": { cc: "jp", name: "Japon" },
+      "delta air lines": { cc: "us", name: "États-Unis" },
+      "aer lingus": { cc: "ie", name: "Irlande" },
+      "wizz air": { cc: "hu", name: "Hongrie" },
+      "air canada": { cc: "ca", name: "Canada" },
+      "etihad airways": { cc: "ae", name: "Émirats arabes unis" },
+      "tap air portugal": { cc: "pt", name: "Portugal" },
+      "jetsmart": { cc: "cl", name: "Chili" },
+      "qatar airways": { cc: "qa", name: "Qatar" },
+      "malaysia airlines": { cc: "my", name: "Malaisie" },
+      "hong kong express": { cc: "hk", name: "Hong Kong" },
+      "united airlines": { cc: "us", name: "États-Unis" },
+      "swiss": { cc: "ch", name: "Suisse" },
+      "riyadh air": { cc: "sa", name: "Arabie saoudite" },
+      "china express airlines": { cc: "cn", name: "Chine" },
+      "indigo": { cc: "in", name: "Inde" },
+      "azul": { cc: "br", name: "Brésil" },
+      "jetblue": { cc: "us", name: "États-Unis" },
+      "turkish airlines": { cc: "tr", name: "Turquie" },
+      "colorful guizhou airlines": { cc: "cn", name: "Chine" },
+      "finnair": { cc: "fi", name: "Finlande" },
+      "mea": { cc: "lb", name: "Liban" },
+      "jazeera airways": { cc: "kw", name: "Koweït" },
+      "american airlines": { cc: "us", name: "États-Unis" },
+      "airblue": { cc: "pk", name: "Pakistan" },
+      "qantaslink": { cc: "au", name: "Australie" },
+      "jin air": { cc: "kr", name: "Corée du Sud" },
+      "air india": { cc: "in", name: "Inde" },
+      "breeze airways": { cc: "us", name: "États-Unis" },
+      "icelandair": { cc: "is", name: "Islande" },
+      "croatia airlines": { cc: "hr", name: "Croatie" },
+      "west air": { cc: "cn", name: "Chine" },
+      "gulf air": { cc: "bh", name: "Bahreïn" },
+      "easyjet": { cc: "gb", name: "Royaume-Uni" }
+    };
+
+    function getCountryFromReg(reg) {
+      const r = (reg || "").toUpperCase().trim();
+      if (r.startsWith("RP-")) return { cc: "ph", name: "Philippines" };
+      if (r.startsWith("VN-")) return { cc: "vn", name: "Vietnam" };
+      if (r.startsWith("B-58")) return { cc: "tw", name: "Taïwan" };
+      if (r.startsWith("F-O")) return { cc: "nc", name: "Nouvelle-Calédonie" };
+      if (r.startsWith("JA")) return { cc: "jp", name: "Japon" };
+      if (r.startsWith("EI-")) return { cc: "ie", name: "Irlande" };
+      if (r.startsWith("HA-")) return { cc: "hu", name: "Hongrie" };
+      if (r.startsWith("C-")) return { cc: "ca", name: "Canada" };
+      if (r.startsWith("A6-")) return { cc: "ae", name: "Émirats arabes unis" };
+      if (r.startsWith("CS-")) return { cc: "pt", name: "Portugal" };
+      if (r.startsWith("CC-")) return { cc: "cl", name: "Chili" };
+      if (r.startsWith("A7-")) return { cc: "qa", name: "Qatar" };
+      if (r.startsWith("9M-")) return { cc: "my", name: "Malaisie" };
+      if (r.startsWith("B-KK") || r.startsWith("B-HL") || r.startsWith("B-HP") || r.startsWith("B-HQ")) return { cc: "hk", name: "Hong Kong" };
+      if (r.startsWith("B-")) return { cc: "cn", name: "Chine" };
+      if (r.startsWith("N")) return { cc: "us", name: "États-Unis" };
+      if (r.startsWith("HB-")) return { cc: "ch", name: "Suisse" };
+      if (r.startsWith("HZ-")) return { cc: "sa", name: "Arabie saoudite" };
+      if (r.startsWith("VT-")) return { cc: "in", name: "Inde" };
+      if (r.startsWith("PR-") || r.startsWith("PP-")) return { cc: "br", name: "Brésil" };
+      if (r.startsWith("TC-")) return { cc: "tr", name: "Turquie" };
+      if (r.startsWith("OH-")) return { cc: "fi", name: "Finlande" };
+      if (r.startsWith("OD-")) return { cc: "lb", name: "Liban" };
+      if (r.startsWith("9K-")) return { cc: "kw", name: "Koweït" };
+      if (r.startsWith("AP-")) return { cc: "pk", name: "Pakistan" };
+      if (r.startsWith("VH-")) return { cc: "au", name: "Australie" };
+      if (r.startsWith("HL")) return { cc: "kr", name: "Corée du Sud" };
+      if (r.startsWith("TF-")) return { cc: "is", name: "Islande" };
+      if (r.startsWith("9A-")) return { cc: "hr", name: "Croatie" };
+      if (r.startsWith("A9C-")) return { cc: "bh", name: "Bahreïn" };
+      if (r.startsWith("OE-")) return { cc: "at", name: "Autriche" };
+      return null;
+    }
+
+    function getAirlineFlag(airline, reg) {
+      const key = (airline || "").toLowerCase().trim();
+      const found = AIRLINE_COUNTRY[key] || getCountryFromReg(reg);
+      if (!found) return { cc: "", name: "" };
+      return {
+        cc: found.cc,
+        name: found.name,
+        url: `https://flagcdn.com/w20/${found.cc}.png`
+      };
+    }
+
+    function getAirlineLogo(airline) {
+      const key = (airline || "").toLowerCase().trim();
+      if (AIRLINE_LOGOS[key]) return AIRLINE_LOGOS[key];
+      const domain = AIRLINE_DOMAIN[key];
+      if (!domain) return "";
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
+    }
+
+    function airlineLogoHtml(airline) {
+      const label = airline && airline !== "—" ? airline : "";
+      const logoUrl = getAirlineLogo(label);
+      if (!logoUrl) return "";
+      return `
+        <span class="airline-logo-badge" title="Logo ${label}">
+          <img
+            class="airline-logo-img"
+            src="${logoUrl}"
+            alt="${label}"
+            loading="lazy"
+            onerror="this.parentElement.style.display='none'"
+          />
+        </span>
+      `;
+    }
+
+    function flagHtml(airline, reg) {
+      const f = getAirlineFlag(airline, reg);
+      if (!f.cc) return "";
+      return `
+        <span class="flag-pill" title="${f.name}">
+          <img class="flag-img" src="${f.url}" alt="${f.name}" loading="lazy" onerror="this.style.display='none'" />
+          <span>${f.name}</span>
+        </span>
+      `;
+    }
+
+    function getAircraftFamily(modelStr) {
+      const m = (modelStr || "").toUpperCase().replace(/\s+/g, "");
+      if (/A220|BCS1|BCS3/.test(m)) return "A220";
+      if (/A350|A359|A35K/.test(m)) return "A350";
+      if (/A330|A339/.test(m)) return "A330NEO";
+      if (/A321|A21N/.test(m)) return "A321NEO";
+      if (/A320|A20N/.test(m)) return "A320NEO";
+      return "OTHER";
+    }
+
+    function getSideViewUrl(modelStr) {
+      const m = (modelStr || "").toUpperCase().replace(/\s+/g, "");
+      if (/A220|BCS1|BCS3/.test(m)) return AIRCRAFT_SIDE_VIEWS.BCS3;
+      if (/A350-?(1000|1041)|A35K/.test(m)) return AIRCRAFT_SIDE_VIEWS.A35K;
+      if (/A350|A359/.test(m)) return AIRCRAFT_SIDE_VIEWS.A359;
+      if (/A330|A339/.test(m)) return AIRCRAFT_SIDE_VIEWS.A339;
+      if (/A321|A21N/.test(m)) return AIRCRAFT_SIDE_VIEWS.A21N;
+      return AIRCRAFT_SIDE_VIEWS.A20N;
+    }
+
+    function getAircraftVisual(modelStr, reg = "") {
+      const cleanReg = (reg || "").toUpperCase().trim();
+      const fallbackUrl = getSideViewUrl(modelStr);
+      if (AIRCRAFT_PHOTOS[cleanReg]) {
+        return { code: "PHOTO", url: AIRCRAFT_PHOTOS[cleanReg], fallbackUrl, isPhoto: true };
       }
+      return { code: "SILHOUETTE", url: fallbackUrl, fallbackUrl, isPhoto: false };
+    }
+
+    let allDeliveries = [];
+    let currentSite = "ALL";
+    let currentAircraft = "ALL";
+    let currentView = "cards";
+
+    function fr24Url(reg) {
+      return `https://www.flightradar24.com/data/aircraft/${encodeURIComponent((reg || "").trim().toLowerCase())}`;
+    }
+
+    function getSite(route) {
+      const m = (route || "").match(/^(TLS|XFW|YMX|TSN|BFM)\b/i);
+      return m ? m[1].toUpperCase() : "—";
+    }
+
+    function formatDateHeading(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function formatTimeUtc(iso) {
+      const d = new Date(iso);
+      return d.toISOString().slice(11, 16) + " UTC";
+    }
+
+    function formatShortDate(iso) {
+      const d = new Date(iso);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function renderCounter(payload) {
+      const c = payload.counter;
+
+      document.getElementById("progressTitle").textContent =
+        `Progression annuelle : ${c.ytdDelivered} / ${c.annualTarget} appareils (${c.annualProgressPct} %)`;
+      document.getElementById("progressMeta").textContent =
+        `Base fin nov. : 709 · Objectif déc. : 161`;
+
+      document.getElementById("barBase").style.width = `${(c.baselineBeforeDec / c.annualTarget) * 100}%`;
+      document.getElementById("barDec").style.width = `${(c.decemberDelivered / c.annualTarget) * 100}%`;
+
+      document.getElementById("progressLegend").innerHTML = `
+        <span><i class="dot" style="background:var(--blue)"></i>Janv.–Nov. 2026 (${c.baselineBeforeDec})</span>
+        <span><i class="dot" style="background:var(--green)"></i>Livraisons recensées en décembre (${c.decemberDelivered})</span>
+        <span><i class="dot" style="background:#cbd5e1"></i>Restant (${c.remainingToTarget})</span>
+      `;
+
+      document.getElementById("kpiTotal").textContent = `${c.ytdDelivered} / ${c.annualTarget}`;
+      document.getElementById("kpiTotalPct").textContent = `${c.annualProgressPct} % de l'objectif annuel`;
+      document.getElementById("kpiRemaining").textContent = `${c.remainingToTarget} avions`;
+      document.getElementById("kpiDaysLeft").textContent = `${c.remainingDaysInDec} jours restants en déc.`;
+      document.getElementById("kpiDec").textContent = `${c.decemberDelivered} / ${c.decemberTarget}`;
+      document.getElementById("kpiDecPct").textContent = `${c.decProgressPct} % de l'objectif de déc.`;
+      document.getElementById("kpiPace").textContent = `${c.actualDailyPace} /j`;
+      document.getElementById("kpiReqPace").textContent = `Requis : ${c.requiredDailyPace} avions/jour`;
+    }
+
+    function matchesSearchAndSite(d, ignoreAircraft = false) {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const site = getSite(d.route);
+      const aircraft = getAircraftFamily(d.type);
+      const f = getAirlineFlag(d.airline, d.registrations);
+
+      if (currentSite !== "ALL" && site !== currentSite) return false;
+      if (!ignoreAircraft && currentAircraft !== "ALL" && aircraft !== currentAircraft) return false;
+      if (!q) return true;
+
+      return [d.registrations, d.airline, d.type, d.route, d.summary, d.msn, f.name]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    }
+
+    function getFiltered() {
+      return allDeliveries.filter(d => matchesSearchAndSite(d, false));
+    }
+
+    function renderFilterCounts() {
+      const row = document.getElementById("filterCountsRow");
+      const baseList = allDeliveries.filter(d => matchesSearchAndSite(d, true));
+
+      const counts = {
+        ALL: baseList.length,
+        A320NEO: 0,
+        A321NEO: 0,
+        A330NEO: 0,
+        A350: 0,
+        A220: 0
+      };
+
+      baseList.forEach(d => {
+        const fam = getAircraftFamily(d.type);
+        if (counts[fam] !== undefined) counts[fam] += 1;
+      });
+
+      const order = ["ALL", "A320NEO", "A321NEO", "A330NEO", "A350", "A220"];
+      row.innerHTML = `
+        <span class="filter-group-label">Compteurs :</span>
+        ${order.map(key => {
+          const activeClass = currentAircraft === key ? "active" : "";
+          return `
+            <button type="button" class="count-chip ${activeClass}" data-count-aircraft="${key}">
+              <span>${AIRCRAFT_LABELS[key]}</span>
+              <span class="count-num">${counts[key]}</span>
+            </button>
+          `;
+        }).join("")}
+      `;
+
+      row.querySelectorAll(".count-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          setAircraftFilter(chip.dataset.countAircraft);
+        });
+      });
+    }
+
+    function setAircraftFilter(aircraftKey) {
+      currentAircraft = aircraftKey;
+      document.querySelectorAll(".aircraft-pill[data-aircraft]").forEach(b => {
+        b.classList.toggle("active", b.dataset.aircraft === aircraftKey);
+      });
       render();
     }
 
-    function getCandidates() {
-      const confirmedRegs = new Set();
-      const confirmedHex = new Set();
-
-      if (store?.decemberDeliveriesByMsn) {
-        for (const d of Object.values(store.decemberDeliveriesByMsn)) {
-          String(d.registrations || "")
-            .split("→")
-            .map(normAlnum)
-            .filter(Boolean)
-            .forEach((r) => confirmedRegs.add(r));
-          if (d.icao24) confirmedHex.add(String(d.icao24).trim().toLowerCase());
-        }
+    function renderCards(list) {
+      const container = document.getElementById("content");
+      if (!list.length) {
+        container.innerHTML = `<p style="color:var(--muted)">Aucune livraison ne correspond au filtre.</p>`;
+        return;
       }
 
-      const rawCandidates = store?.firstFlightCandidates
-        ? Object.values(store.firstFlightCandidates)
-        : [];
+      const groups = {};
+      list.forEach(d => {
+        const day = formatShortDate(d.deliveredAt);
+        if (!groups[day]) groups[day] = [];
+        groups[day].push(d);
+      });
 
-      return rawCandidates
-        .filter((c) => c && c.icao24)
-        .map((c) => {
-          const hex = String(c.icao24).trim().toLowerCase();
-          const reg = c.registration || "";
-          const confirmed = Boolean(
-            c.confirmedInFeed ||
-            confirmedHex.has(hex) ||
-            (reg && confirmedRegs.has(normAlnum(reg)))
-          );
-          return {
-            ...c,
-            icao24: hex,
-            site: ZONE_ALIAS[c.zone || c.site] || c.zone || c.site || "",
-            registration: reg,
-            confirmedInFeed: confirmed,
-          };
-        })
-        .sort((a, b) => String(b.departedAt || b.detectedAt || "").localeCompare(String(a.departedAt || a.detectedAt || "")));
+      const html = Object.entries(groups).map(([day, items]) => {
+        const heading = formatDateHeading(items[0].deliveredAt);
+        const cards = items.map(d => {
+          const site = getSite(d.route);
+          const city = CITY_MAP[site] || site;
+          const link = fr24Url(d.registrations);
+          const visual = getAircraftVisual(d.type, d.registrations);
+          const f = getAirlineFlag(d.airline, d.registrations);
+          const airlineLabel = d.airline && d.airline !== "—" ? d.airline : "Compagnie non précisée";
+
+          return `
+            <article class="boarding-card">
+              <div class="bc-top">
+                <div>
+                  <div class="bc-model">${d.type}</div>
+                  <div class="bc-airline">
+                    <span>● ${airlineLabel}</span>
+                    ${flagHtml(d.airline, d.registrations)}
+                    ${airlineLogoHtml(d.airline)}
+                  </div>
+                </div>
+                <div class="bc-badges">
+                  <span class="badge site">${site}</span>
+                  <span class="badge">✓ Livré</span>
+                </div>
+              </div>
+
+              <div class="bc-body">
+                <div class="aircraft-box ${visual.isPhoto ? "is-photo" : ""}">
+                  <img
+                    src="${visual.url}"
+                    alt="${d.type} (${d.registrations})"
+                    loading="lazy"
+                    data-fallback="${visual.fallbackUrl}"
+                    onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.parentElement.classList.remove('is-photo'); this.src = this.dataset.fallback; } else { this.style.display='none'; }"
+                  />
+                </div>
+
+                <div class="bc-route">
+                  <div>
+                    <div class="airport-label">From</div>
+                    <div class="airport-code">${site}</div>
+                    <div class="airport-city">${city}</div>
+                    <div class="airport-city" style="color:var(--muted)">${formatTimeUtc(d.deliveredAt)}</div>
+                  </div>
+                  <div class="route-line">
+                    <div class="route-status">Delivery Flight</div>
+                    <div class="dashed"></div>
+                    <div>${formatShortDate(d.deliveredAt)}</div>
+                  </div>
+                  <div class="airport-right">
+                    <div class="airport-label">Compagnie · destination</div>
+                    <div class="airport-code">
+                      ${f.cc ? `<img class="flag-img" src="${f.url}" alt="${f.name}" loading="lazy" onerror="this.style.display='none'" />` : ""}
+                      ${airlineLogoHtml(d.airline)}
+                      <span>${airlineLabel}</span>
+                    </div>
+                    <div class="airport-city">${d.summary} ${d.postUrl?.startsWith("https://bsky.app/profile/") ? '<a target="_blank" rel="noopener" href="'+encodeURI(d.postUrl)+'">Annonce ↗</a>' : ''}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bc-meta">
+                <div class="meta-items">
+                  <div>
+                    <div class="meta-label">Registration</div>
+                    <div class="meta-val">
+                      <a class="reg-link" href="${link}" target="_blank" rel="noopener noreferrer">${d.registrations} ↗</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="meta-label">MSN</div>
+                    <div class="meta-val">${d.msn}</div>
+                  </div>
+                  <div>
+                    <div class="meta-label">Date</div>
+                    <div class="meta-val">${formatShortDate(d.deliveredAt)}</div>
+                  </div>
+                </div>
+                <a class="track-btn" href="${link}" target="_blank" rel="noopener noreferrer">
+                  Track Flightradar24
+                </a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <div class="date-heading">${heading} <span>${items.length} livraison${items.length > 1 ? "s" : ""}</span></div>
+          ${cards}
+        `;
+      }).join("");
+
+      container.innerHTML = html;
+    }
+
+    function renderTable(list) {
+      const container = document.getElementById("content");
+      if (!list.length) {
+        container.innerHTML = `<p style="color:var(--muted)">Aucune livraison ne correspond au filtre.</p>`;
+        return;
+      }
+
+      const rows = list.map(d => {
+        const link = fr24Url(d.registrations);
+        const visual = getAircraftVisual(d.type, d.registrations);
+        return `
+          <tr>
+            <td>${formatShortDate(d.deliveredAt)} ${formatTimeUtc(d.deliveredAt)}</td>
+            <td>${getSite(d.route)}</td>
+            <td>
+              <img
+                class="table-thumb ${visual.isPhoto ? "is-photo" : ""}"
+                src="${visual.url}"
+                alt="${d.type}"
+                loading="lazy"
+                data-fallback="${visual.fallbackUrl}"
+                onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.classList.remove('is-photo'); this.src = this.dataset.fallback; } else { this.style.display='none'; }"
+              />
+            </td>
+            <td>${d.type}</td>
+            <td><a class="reg-link" href="${link}" target="_blank" rel="noopener noreferrer">${d.registrations} ↗</a></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span>${d.airline}</span>
+                ${flagHtml(d.airline, d.registrations)}
+                ${airlineLogoHtml(d.airline)}
+              </div>
+            </td>
+            <td>${d.route}<br>${label(d.cc)}</td>
+            <td><a class="track-btn" href="${link}" target="_blank" rel="noopener noreferrer">FR24</a></td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date (UTC)</th>
+                <th>Site</th>
+                <th>Profil</th>
+                <th>Modèle</th>
+                <th>Immat.</th>
+                <th>Compagnie</th>
+                <th>Route</th>
+                <th>Suivi</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
     }
 
     function render() {
-      const candidates = getCandidates();
-      const unindexedTotal = candidates.filter((c) => c.indexedInHexdb === false).length;
-
-      document.getElementById("c-ff").textContent = candidates.length;
-      document.getElementById("c-ff-sub").textContent = `${unindexedTotal} non indexé(s) hexdb`;
-
-      if (store) {
-        const c = store.counter || {};
-        const base = c.baselineBeforeDec ?? 709;
-        const target = c.annualTarget ?? 870;
-        const decTarget = c.decemberTarget ?? (target - base);
-        const deliveriesObj = store.decemberDeliveriesByMsn || {};
-        const listCount = Object.keys(deliveriesObj).length;
-        const decDeliv = listCount > 0 ? listCount : (c.decemberDelivered ?? 0);
-        const ytd = base + decDeliv;
-        const rem = Math.max(0, target - ytd);
-
-        const now = new Date();
-        const isDec2026 = now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11;
-        const dayOfMonth = c.dayOfMonth ?? (isDec2026 ? now.getUTCDate() : 31);
-        const remainingDays = c.remainingDaysInDec ?? (isDec2026 ? Math.max(1, 31 - dayOfMonth + 1) : 1);
-        const actualPace = c.actualDailyPace ?? Number((decDeliv / Math.max(1, dayOfMonth)).toFixed(2));
-        const reqPace = c.requiredDailyPace ?? Number((rem / remainingDays).toFixed(2));
-        const annualPct = ((ytd / target) * 100).toFixed(1);
-        const decPct = ((decDeliv / decTarget) * 100).toFixed(1);
-
-        document.getElementById("meta").style.color = "#94a3b8";
-        document.getElementById("meta").innerHTML =
-          `Dernière mise à jour scan : <strong>${esc(store.updatedAt || "—")}</strong>`;
-        document.getElementById("hero-title").textContent =
-          `Progression annuelle : ${ytd} / ${target} appareils (${annualPct} %)`;
-        document.getElementById("bar-base").style.width = `${Math.min(100, (base / target) * 100)}%`;
-        document.getElementById("bar-dec").style.width =
-          `${Math.min(100 - (base / target) * 100, (decDeliv / target) * 100)}%`;
-        document.getElementById("leg-dec").textContent = decDeliv;
-        document.getElementById("leg-rem").textContent = rem;
-
-        document.getElementById("c-ytd").textContent = `${ytd} / ${target}`;
-        document.getElementById("c-pct").textContent = `${annualPct} % de l'objectif annuel`;
-        document.getElementById("c-rem").textContent = `${rem} avions`;
-        document.getElementById("c-days").textContent = `${remainingDays} jours restants en déc.`;
-        document.getElementById("c-dec").textContent = `${decDeliv} / ${decTarget}`;
-        document.getElementById("c-decpct").textContent = `${decPct} % de l'objectif de déc.`;
-        document.getElementById("c-pace").textContent = `${actualPace} / j`;
-        document.getElementById("c-reqpace").textContent = `Requis : ${reqPace} avions/jour`;
-
-        const deliveries = Object.values(deliveriesObj)
-          .sort((a, b) => String(b.deliveredAt).localeCompare(String(a.deliveredAt)));
-        document.getElementById("deliv-count").textContent = deliveries.length;
-        document.getElementById("deliv-body").innerHTML = deliveries.length
-          ? deliveries.map((d) => {
-              const safeUrl = d.postUrl && !/https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(d.postUrl)
-                ? `<a href="${esc(d.postUrl)}" target="_blank" rel="noopener">Voir</a>`
-                : "—";
-              return `
-                <tr>
-                  <td>${esc(String(d.deliveredAt || "").replace("T", " ").slice(0, 16))}</td>
-                  <td><strong>${esc(d.msn || "—")}</strong></td>
-                  <td>${esc(d.type || "—")}</td>
-                  <td><code>${esc(d.registrations || "—")}</code></td>
-                  <td>${esc(d.route || "—")}</td>
-                  <td class="wrap">${esc(d.summary || "—")}</td>
-                  <td>${safeUrl}</td>
-                </tr>
-              `;
-            }).join("")
-          : `<tr><td colspan="7">Aucune livraison confirmée récupérée pour le moment.</td></tr>`;
-
-        const snaps = store.latestActiveSnapshots || [];
-        const snapFiltered = snapZone === "ALL"
-          ? snaps
-          : snaps.filter((s) => (ZONE_ALIAS[s.zone] || s.zone) === snapZone);
-        document.getElementById("snap-count").textContent = snapFiltered.length;
-        document.getElementById("snap-body").innerHTML = snapFiltered.length
-          ? snapFiltered.map((s) => {
-              const alt = typeof s.altitude === "number"
-                ? s.altitude
-                : (typeof s.geoAltitude === "number" ? Math.round(s.geoAltitude) : null);
-              return `
-                <tr>
-                  <td><span class="badge">${esc(s.zone)}</span></td>
-                  <td><strong>${esc(s.registration || "—")}</strong></td>
-                  <td>${esc(s.type || "—")}</td>
-                  <td><code>${esc(s.callsign || "—")}</code></td>
-                  <td>${esc(s.owner || "Inconnu / neuf")}</td>
-                  <td>${s.onGround ? "Au sol" : "En vol"}</td>
-                  <td>${alt !== null ? alt : "—"}</td>
-                </tr>
-              `;
-            }).join("")
-          : `<tr><td colspan="7">Aucun appareil détecté sur ce filtre au dernier scan.</td></tr>`;
-      }
-
-      const planned = store?.plannedFlights || [];
-      document.getElementById("pl-count").textContent = planned.length;
-      const plBadge = (st) => st === "first_flight"
-        ? `<span class="badge ok">1er vol détecté</span>`
-        : (st === "on_ground"
-            ? `<span class="badge new">Au sol, détecté</span>`
-            : `<span class="badge warn">Planifié</span>`);
-      document.getElementById("pl-body").innerHTML = planned.length
-        ? planned.map((p) => `
-            <tr>
-              <td>${esc(p.plannedAt || "—")}</td>
-              <td><span class="badge">${esc(ZONE_ALIAS[p.site] || p.site || "—")}</span></td>
-              <td><strong>${esc(p.registration || "—")}</strong></td>
-              <td><code>${esc(p.icao24 || "—")}</code></td>
-              <td>${esc(p.type || "—")}</td>
-              <td>${esc(p.owner || "—")}</td>
-              <td>${plBadge(p.status)}</td>
-              <td class="wrap">${esc(p.note || "—")}</td>
-            </tr>`).join("")
-        : `<tr><td colspan="8">Aucun premier vol planifié pour le moment.</td></tr>`;
-
-      const q = ffQuery.trim().toLowerCase();
-      const filteredFf = candidates.filter((c) => {
-        if (ffSite !== "ALL" && c.site !== ffSite) return false;
-        if (q) {
-          const hay = `${c.registration || ""} ${c.icao24 || ""} ${c.callsign || ""} ${c.owner || ""} ${c.type || ""} ${c.site || ""} ${c.departureAirport || ""} ${c.arrivalAirport || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("ff-count").textContent = filteredFf.length;
-      document.getElementById("ff-body").innerHTML = filteredFf.length
-        ? filteredFf.map((c) => {
-            const route = `${c.departureAirport || c.site || "—"} → ${c.arrivalAirport || "n/d"}`;
-            const preFlight = !c.departedAt;
-            const badge = preFlight
-              ? `<span class="badge new">Au sol · pas encore décollé</span>`
-              : c.confirmedInFeed
-              ? `<span class="badge ok">Confirmée</span>`
-              : (c.indexedInHexdb === false
-                  ? `<span class="badge new">Non indexé</span>`
-                  : `<span class="badge warn">À vérifier</span>`);
-            return `
-              <tr>
-                <td>${c.departedAt ? esc(String(c.departedAt).replace("T", " ").slice(0, 16)) : "—"}</td>
-                <td><span class="badge">${esc(c.site || "—")}</span></td>
-                <td>${esc(route)}</td>
-                <td><strong>${esc(c.registration || "—")}</strong></td>
-                <td><code>${esc(c.icao24)}</code></td>
-                <td>${esc(c.type || "Inconnu")}</td>
-                <td><code>${esc(c.callsign || "—")}</code></td>
-                <td>${esc(c.owner || "Inconnu / neuf")}</td>
-                <td>${badge}</td>
-              </tr>
-            `;
-          }).join("")
-        : `<tr><td colspan="9">Aucun 1er vol détecté pour le moment.</td></tr>`;
+      renderFilterCounts();
+      const base = getFiltered();
+      drawMap(base);
+      const filtered = base.filter(d => !country || country === d.cc);
+      if (currentView === "cards") renderCards(filtered);
+      else renderTable(filtered);
     }
 
-    document.getElementById("ff-search").addEventListener("input", (e) => {
-      ffQuery = e.target.value;
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    document.querySelectorAll(".pill[data-site]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill[data-site]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSite = btn.dataset.site;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".aircraft-pill[data-aircraft]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setAircraftFilter(btn.dataset.aircraft);
+      });
+    });
+
+    document.getElementById("btnCards").addEventListener("click", () => {
+      currentView = "cards";
+      document.getElementById("btnCards").classList.add("active");
+      document.getElementById("btnTable").classList.remove("active");
       render();
     });
 
-    document.getElementById("ff-site-filters").addEventListener("click", (e) => {
-      if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#ff-site-filters button").forEach((b) => b.classList.remove("active"));
-      e.target.classList.add("active");
-      ffSite = e.target.dataset.zone;
+    document.getElementById("btnTable").addEventListener("click", () => {
+      currentView = "table";
+      document.getElementById("btnTable").classList.add("active");
+      document.getElementById("btnCards").classList.remove("active");
       render();
     });
 
-    document.getElementById("snap-filters").addEventListener("click", (e) => {
-      if (e.target.tagName !== "BUTTON") return;
-      document.querySelectorAll("#snap-filters button").forEach((b) => b.classList.remove("active"));
-      e.target.classList.add("active");
-      snapZone = e.target.dataset.zone;
-      render();
-    });
+const names = new Intl.DisplayNames('fr', {type:'region'});
+const label = cc => cc === '?' ? 'Destination inconnue' : names.of(cc);
+const selector = document.querySelector('#country');
+const chart = document.querySelector('#world');
+const svg = (tag, attrs, parent) => {
+  const node = document.createElementNS(chart.namespaceURI, tag);
+  for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  parent.append(node);
+  return node;
+};
+const land = Object.entries(borders).map(([cc,d]) => svg('path',{d,'data-cc':cc},chart));
+const dots = svg('g',{},chart);
+let country = '';
+function choose(cc) {
+  country = country === cc ? '' : cc;
+  render();
+}
+selector.onchange = () => choose(selector.value);
+chart.onclick = e => {
+  const target = e.target.closest('[data-active]');
+  if (target) choose(target.dataset.cc);
+};
+function drawMap(list) {
+  const groups = new Map();
+  for (const d of list) {
+    if (!groups.has(d.cc)) groups.set(d.cc,[]);
+    groups.get(d.cc).push(d);
+  }
+  if (!groups.has(country)) country = '';
+  selector.replaceChildren(new Option('Toutes les destinations ('+list.length+')',''));
+  dots.replaceChildren();
+  const unknown = groups.get('?')?.length || 0;
+  document.querySelector('#mapStats').textContent =
+    (list.length-unknown)+' vols localisés · '+(groups.size-Number(unknown>0))+' pays et territoires · '+unknown+' sans destination';
+  for (const [cc,flights] of [...groups].sort((a,b)=>b[1].length-a[1].length || label(a[0]).localeCompare(label(b[0])))) {
+    const title = label(cc)+' · '+flights.length;
+    selector.add(new Option(title,cc));
+    if (cc==='?') continue;
+    const [,cx,cy] = airports[flights[0].iata];
+    const dot = svg('circle',{cx,cy,r:4+Math.sqrt(flights.length)*2,'data-cc':cc,'data-active':'',fill:country===cc?'#f59e0b':'#173e87'},dots);
+    svg('title',{},dot).textContent=title+' — '+flights.map(d=>d.registrations).join(', ');
+  }
+  selector.value=country;
+  for (const shape of land) {
+    const cc=shape.dataset.cc, count=groups.get(cc)?.length;
+    shape.toggleAttribute('data-active',!!count);
+    shape.setAttribute('fill',cc===country?'#fbbf24':count?'#66b4e8':'#d5e0ec');
+    shape.replaceChildren();
+    if(count) svg('title',{},shape).textContent=label(cc)+' · '+count;
+  }
+}
+function show(data, status) {
+  const payload = buildPayloadFromRaw({...data,scrapedAt:data.updatedAt || data.scrapedAt});
+  allDeliveries=payload.deliveries;
+  for (const d of allDeliveries) {
+    d.iata=d.route.split('→').at(-1).trim();
+    d.cc=airports[d.iata]?.[0] || '?';
+    d.summary=d.cc==='?'?label('?'):d.iata+' · '+label(d.cc);
+    for(const k of ['airline','route','type','registrations','msn']) {
+      d[k]=String(d[k]||'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+    }
+  }
+  document.querySelector('#sync').textContent=status+' · '+new Date(payload.scrapedAt).toLocaleString('fr-FR');
+  renderCounter(payload);
+  render();
+}
+async function refresh() {
+  try {
+    const res=await fetch('./deliveries-december.json',{cache:'no-store'});
+    if (!res.ok) throw Error(res.status);
+    const data=await res.json();
+    if (!data.stats?.tracker) throw Error('Scan en attente');
+    show(data,'Dernier relevé');
+  } catch {
+    document.querySelector('#sync').textContent='Actualisation indisponible · '+document.querySelector('#sync').textContent.split(' · ').at(-1);
+  }
+}
 
-    loadAll();
-  </script>
-</body>
-</html>
+show({"updatedAt": "2026-12-20T10:51:58.050Z", "decemberDeliveriesByMsn": {"REG-C-FHPH": {"key": "REG-C-FHPH", "msn": "55400", "type": "A220-300", "registrations": "C-FHPH", "airline": "Air Canada", "route": "YMX → YLW", "deliveredAt": "2026-12-16T21:35:17.000Z", "summary": "Air Canada · C-FHPH · YMX → YLW", "site": "YMX", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4t6fg44nu2u"}, "REG-A6-LRO": {"key": "REG-A6-LRO", "msn": "13269", "type": "A321-251NX/LR", "registrations": "A6-LRO", "airline": "Etihad Airways", "route": "XFW → AUH", "deliveredAt": "2026-12-16T20:23:31.000Z", "summary": "Etihad Airways · A6-LRO · XFW → AUH", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4t6fgpuba2i"}, "REG-CS-TUT": {"key": "REG-CS-TUT", "msn": "2158", "type": "A330-941", "registrations": "CS-TUT", "airline": "TAP - Air Portugal", "route": "TLS → LIS", "deliveredAt": "2026-12-16T18:05:14.000Z", "summary": "TAP - Air Portugal · CS-TUT · TLS → LIS", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4sqygsgco2x"}, "REG-CC-DOE": {"key": "REG-CC-DOE", "msn": "13440", "type": "A320-271N", "registrations": "CC-DOE", "airline": "JetSMART", "route": "BFM → SCL", "deliveredAt": "2026-12-16T16:56:08.000Z", "summary": "JetSMART · CC-DOE · BFM → SCL", "site": "BFM", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4skbuswlg25"}, "REG-A7-AJH": {"key": "REG-A7-AJH", "msn": "13502", "type": "A321-251NX", "registrations": "A7-AJH", "airline": "Qatar Airways", "route": "TLS → DOH", "deliveredAt": "2026-12-15T22:43:46.000Z", "summary": "Qatar Airways · A7-AJH · TLS → DOH", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4qnwlceeg2b"}, "REG-A6-EJF": {"key": "REG-A6-EJF", "msn": "13735", "type": "A320-251N", "registrations": "A6-EJF", "airline": "Etihad Airways", "route": "TLS → AUH", "deliveredAt": "2026-12-15T22:42:08.000Z", "summary": "Etihad Airways · A6-EJF · TLS → AUH", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4qnwjc42h2u"}, "REG-9M-MNR": {"key": "REG-9M-MNR", "msn": "2141", "type": "A330-941", "registrations": "9M-MNR", "airline": "Malaysia Airlines", "route": "TLS → KUL", "deliveredAt": "2026-12-15T17:11:17.000Z", "summary": "Malaysia Airlines · 9M-MNR · TLS → KUL", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4qajhgmft2r"}, "REG-B-KKT": {"key": "REG-B-KKT", "msn": "13693", "type": "A321-251NX", "registrations": "B-KKT", "airline": "Hong Kong Express", "route": "TLS → TAS → DAD → HKG", "deliveredAt": "2026-12-15T12:22:54.000Z", "summary": "Hong Kong Express · B-KKT · TLS → TAS → DAD → HKG", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4pj2eaxol2l"}, "REG-N74756": {"key": "REG-N74756", "msn": "13602", "type": "A321-252NX", "registrations": "N74756", "airline": "United Airlines", "route": "TLS → EDI → BGR → TPA", "deliveredAt": "2026-12-14T15:35:42.000Z", "summary": "United Airlines · N74756 · TLS → EDI → BGR → TPA", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4n3wksjpf24"}, "REG-HB-IFB": {"key": "REG-HB-IFB", "msn": "—", "type": "A350-900", "registrations": "HB-IFB", "airline": "Swiss", "route": "TLS → Swiss", "deliveredAt": "2026-12-14T15:33:04.000Z", "summary": "A350-900 (HB-IFB) · TLS → Swiss"}, "REG-HZ-RXFA": {"key": "REG-HZ-RXFA", "msn": "—", "type": "A321NX", "registrations": "HZ-RXFA", "airline": "Riyadh Air", "route": "XFW → Riyadh Air", "deliveredAt": "2026-12-14T11:31:04.000Z", "summary": "A321NX (HZ-RXFA) · XFW → Riyadh Air"}, "REG-B-32UD": {"key": "REG-B-32UD", "msn": "13636", "type": "A320-271N", "registrations": "B-32UD", "airline": "China Express Airlines", "route": "TLS → NQZ → CKG", "deliveredAt": "2026-12-13T13:48:06.000Z", "summary": "China Express Airlines · B-32UD · TLS → NQZ → CKG", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4ki4fyx742g"}, "REG-B-32T1": {"key": "REG-B-32T1", "msn": "13474", "type": "A320-271N", "registrations": "B-32T1", "airline": "China Express Airlines", "route": "TLS → NQZ → CKG", "deliveredAt": "2026-12-13T13:47:33.000Z", "summary": "China Express Airlines · B-32T1 · TLS → NQZ → CKG", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4ki4cwfiy2i"}, "REG-C-GXBS": {"key": "REG-C-GXBS", "msn": "13056", "type": "A321-271NY", "registrations": "C-GXBS", "airline": "Air Canada", "route": "XFW → YQG", "deliveredAt": "2026-12-12T13:24:28.000Z", "summary": "Air Canada · C-GXBS · XFW → YQG", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4i6e2esak2i"}, "REG-VT-NHY": {"key": "REG-VT-NHY", "msn": "13135", "type": "A321-251NX", "registrations": "VT-NHY", "airline": "IndiGo", "route": "XFW → AUH", "deliveredAt": "2026-12-12T13:22:01.000Z", "summary": "IndiGo · VT-NHY · XFW → AUH", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4hubzcyl72c"}, "REG-PR-ANR": {"key": "REG-PR-ANR", "msn": "2126", "type": "A330-941", "registrations": "PR-ANR", "airline": "AZUL Linhas Aereas Brasileiras", "route": "TLS → CNF", "deliveredAt": "2026-12-12T13:21:18.000Z", "summary": "AZUL Linhas Aereas Brasileiras · PR-ANR · TLS → CNF", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4huc3n7bs2k"}, "REG-N3327J": {"key": "REG-N3327J", "msn": "55521", "type": "A220-300", "registrations": "N3327J", "airline": "JetBlue Airways", "route": "BFM → MCO", "deliveredAt": "2026-12-11T22:01:31.000Z", "summary": "JetBlue Airways · N3327J · BFM → MCO", "site": "BFM", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4hqwq6ady2z"}, "REG-TC-LRM": {"key": "REG-TC-LRM", "msn": "13558", "type": "A321-271NX", "registrations": "TC-LRM", "airline": "Turkish Airlines", "route": "XFW → IST", "deliveredAt": "2026-12-11T19:28:45.000Z", "summary": "Turkish Airlines · TC-LRM · XFW → IST", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4gfebf2qe2o"}, "REG-B-32UH": {"key": "REG-B-32UH", "msn": "13729", "type": "A320-251N", "registrations": "B-32UH", "airline": "Colorful Guizhou Airlines", "route": "TLS → SKD → KWE", "deliveredAt": "2026-12-11T19:03:49.000Z", "summary": "Colorful Guizhou Airlines · B-32UH · TLS → SKD → KWE", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4gbyvf5x22f"}, "REG-CS-TVU": {"key": "REG-CS-TVU", "msn": "13640", "type": "A320-251N", "registrations": "CS-TVU", "airline": "TAP - Air Portugal", "route": "XFW → LIS", "deliveredAt": "2026-12-11T19:03:14.000Z", "summary": "TAP - Air Portugal · CS-TVU · XFW → LIS", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4hnlkmgx52j"}, "REG-OH-LWU": {"key": "REG-OH-LWU", "msn": "823", "type": "A350-941", "registrations": "OH-LWU", "airline": "Finnair", "route": "TLS → HEL", "deliveredAt": "2026-12-11T16:17:32.000Z", "summary": "Finnair · OH-LWU · TLS → HEL", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fxx5wsub2k"}, "REG-OD-MEH": {"key": "REG-OD-MEH", "msn": "2136", "type": "A330-941", "registrations": "OD-MEH", "airline": "MEA - Middle East Airlines", "route": "TLS → BEY", "deliveredAt": "2026-12-11T14:43:45.000Z", "summary": "MEA - Middle East Airlines · OD-MEH · TLS → BEY", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fral66mi25"}, "REG-9K-CBM": {"key": "REG-9K-CBM", "msn": "13686", "type": "A320-251N", "registrations": "9K-CBM", "airline": "Jazeera Airways", "route": "TLS → KWI", "deliveredAt": "2026-12-11T13:37:12.000Z", "summary": "Jazeera Airways · 9K-CBM · TLS → KWI", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fkjrsob72k"}, "REG-N74755": {"key": "REG-N74755", "msn": "13545", "type": "A321-252NX", "registrations": "N74755", "airline": "United Airlines", "route": "TLS → EDI → BGR → TPA", "deliveredAt": "2026-12-11T11:39:24.000Z", "summary": "United Airlines · N74755 · TLS → EDI → BGR → TPA", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fnv5loql2c"}, "REG-N310NY": {"key": "REG-N310NY", "msn": "12766", "type": "A321-253NY", "registrations": "N310NY", "airline": "American Airlines", "route": "XFW → DFW", "deliveredAt": "2026-12-11T11:38:50.000Z", "summary": "American Airlines · N310NY · XFW → DFW", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fdt6zvdt2c"}, "REG-AP-PAU": {"key": "REG-AP-PAU", "msn": "13710", "type": "A320-251N", "registrations": "AP-PAU", "airline": "AirBlue", "route": "TLS → KHI", "deliveredAt": "2026-12-11T01:17:21.000Z", "summary": "AirBlue · AP-PAU · TLS → KHI", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n43fcrfma32b"}, "REG-VH-X4T": {"key": "REG-VH-X4T", "msn": "55511", "type": "A220-300", "registrations": "VH-X4T", "airline": "QantasLink", "route": "YMX → YVR", "deliveredAt": "2026-12-11T01:15:17.000Z", "summary": "QantasLink · VH-X4T · YMX → YVR", "site": "YMX", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4b5pvo24k2c"}, "REG-HL8777": {"key": "REG-HL8777", "msn": "13609", "type": "A321-272NX", "registrations": "HL8777", "airline": "Jin Air", "route": "TLS → TAS → GMP", "deliveredAt": "2026-12-11T01:13:56.000Z", "summary": "Jin Air · HL8777 · TLS → TAS → GMP", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4bb2vzz732o"}, "REG-VT-NZD": {"key": "REG-VT-NZD", "msn": "13696", "type": "A320-251N", "registrations": "VT-NZD", "airline": "IndiGo", "route": "TLS → AUH → DEL", "deliveredAt": "2026-12-11T01:13:06.000Z", "summary": "IndiGo · VT-NZD · TLS → AUH → DEL", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4bb2xqz3v2g"}, "REG-VT-JRP": {"key": "REG-VT-JRP", "msn": "802", "type": "A350-1041", "registrations": "VT-JRP", "airline": "Air India", "route": "TLS → DEL", "deliveredAt": "2026-12-08T19:32:45.000Z", "summary": "Air India · VT-JRP · TLS → DEL", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n46txdticg2k"}, "REG-N94750": {"key": "REG-N94750", "msn": "13054", "type": "A321-252NX", "registrations": "N94750", "airline": "United Airlines", "route": "XFW → EDI → BGR → TPA", "deliveredAt": "2026-12-03T12:08:57.000Z", "summary": "United Airlines · N94750 · XFW → EDI → BGR → TPA", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3rgsk6dy425"}, "REG-N277BZ": {"key": "REG-N277BZ", "msn": "55509", "type": "A220-300", "registrations": "N277BZ", "airline": "Breeze Airways", "route": "BFM → TPA", "deliveredAt": "2026-12-02T17:03:27.000Z", "summary": "Breeze Airways · N277BZ · BFM → TPA", "site": "BFM", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3ph43da6e2i"}, "REG-CC-DOF": {"key": "REG-CC-DOF", "msn": "13465", "type": "A320-271N", "registrations": "CC-DOF", "airline": "JetSMART", "route": "BFM → SCL", "deliveredAt": "2026-12-01T19:53:37.000Z", "summary": "JetSMART · CC-DOF · BFM → SCL", "site": "BFM", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3n5dqhmik2j"}, "REG-TF-IAI": {"key": "REG-TF-IAI", "msn": "13346", "type": "A321-271NX", "registrations": "TF-IAI", "airline": "Icelandair", "route": "XFW → KEF", "deliveredAt": "2026-12-01T17:58:31.000Z", "summary": "Icelandair · TF-IAI · XFW → KEF", "site": "XFW", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mzykgyoh2z"}, "REG-9A-CAY": {"key": "REG-9A-CAY", "msn": "55507", "type": "A220-300", "registrations": "9A-CAY", "airline": "Croatia Airlines", "route": "YMX → CPH → ZAG", "deliveredAt": "2026-12-01T13:58:56.000Z", "summary": "Croatia Airlines · 9A-CAY · YMX → CPH → ZAG", "site": "YMX", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mmlhwpkf2f"}, "REG-TC-LHM": {"key": "REG-TC-LHM", "msn": "822", "type": "A350-941", "registrations": "TC-LHM", "airline": "Turkish Airlines", "route": "TLS → IST", "deliveredAt": "2026-12-01T13:58:06.000Z", "summary": "Turkish Airlines · TC-LHM · TLS → IST", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mmlckvlv2z"}, "REG-B-32UC": {"key": "REG-B-32UC", "msn": "13611", "type": "A320-271N", "registrations": "B-32UC", "airline": "China Express Airlines", "route": "TLS → NQZ → KWE", "deliveredAt": "2026-12-01T13:57:28.000Z", "summary": "China Express Airlines · B-32UC · TLS → NQZ → KWE", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mmlbizj72g"}, "REG-B-32UE": {"key": "REG-B-32UE", "msn": "13699", "type": "A320-251N", "registrations": "B-32UE", "airline": "China West Air", "route": "TLS → NQZ → CKG", "deliveredAt": "2026-12-01T13:56:49.000Z", "summary": "China West Air · B-32UE · TLS → NQZ → CKG", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mj7uegqm2g"}, "REG-A9C-TJ": {"key": "REG-A9C-TJ", "msn": "13678", "type": "A320-251N", "registrations": "A9C-TJ", "airline": "Gulf Air", "route": "TLS → BAH", "deliveredAt": "2026-12-01T12:16:50.000Z", "summary": "Gulf Air · A9C-TJ · TLS → BAH", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mfuklaiv2o"}, "REG-OE-LUJ": {"key": "REG-OE-LUJ", "msn": "13674", "type": "A320-251N", "registrations": "OE-LUJ", "airline": "easyJet Europe", "route": "TLS → BER", "deliveredAt": "2026-12-01T12:15:56.000Z", "summary": "easyJet Europe · OE-LUJ · TLS → BER", "site": "TLS", "dateSource": "historique", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mfulnxwh2z"}, "A350-820": {"key": "A350-820", "msn": "820", "type": "A350-1041", "registrations": "RP-C3551", "airline": "Philippine Airlines", "route": "TLS → MNL", "site": "TLS", "deliveredAt": "2026-12-19T18:01:10.000Z", "dateSource": "publication", "summary": "Philippine Airlines · RP-C3551 · TLS → MNL", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n523ohrgnb2v"}, "A320-13096": {"key": "A320-13096", "msn": "13096", "type": "A321-271NY", "registrations": "C-GXBU", "airline": "Air Canada", "route": "XFW → YQG", "site": "XFW", "deliveredAt": "2026-12-19T16:01:11.000Z", "dateSource": "publication", "summary": "Air Canada · C-GXBU · XFW → YQG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4zuxvzch32b"}, "A220-55512": {"key": "A220-55512", "msn": "55512", "type": "A220-300", "registrations": "N351DU", "airline": "Delta Air Lines", "route": "BFM → MSP", "site": "BFM", "deliveredAt": "2026-12-19T13:01:11.000Z", "dateSource": "publication", "summary": "Delta Air Lines · N351DU · BFM → MSP", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4zkw2oozq2m"}, "A320-13535": {"key": "A320-13535", "msn": "13535", "type": "A321-251NX", "registrations": "VT-NQF", "airline": "IndiGo", "route": "BFM → TER → ATH → DEL", "site": "BFM", "deliveredAt": "2026-12-19T13:01:09.000Z", "dateSource": "publication", "summary": "IndiGo · VT-NQF · BFM → TER → ATH → DEL", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4zkvyce4z2v"}, "A320-13657": {"key": "A320-13657", "msn": "13657", "type": "A321-251NX", "registrations": "B-KKS", "airline": "Hong Kong Express", "route": "TLS → TAS → HKG", "site": "TLS", "deliveredAt": "2026-12-19T12:01:04.000Z", "dateSource": "publication", "summary": "Hong Kong Express · B-KKS · TLS → TAS → HKG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4zhkkz2x525"}, "A330-2150": {"key": "A330-2150", "msn": "2150", "type": "A330-941", "registrations": "VN-A821", "airline": "VietJetAir", "route": "TLS → SGN", "site": "TLS", "deliveredAt": "2026-12-18T23:01:08.000Z", "dateSource": "publication", "summary": "VietJetAir · VN-A821 · TLS → SGN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4y3xwd7g72b"}, "A320-13512": {"key": "A320-13512", "msn": "13512", "type": "A321-271NX", "registrations": "VN-A205", "airline": "VietJetAir", "route": "TLS → NQZ → SGN", "site": "TLS", "deliveredAt": "2026-12-18T21:01:35.000Z", "dateSource": "publication", "summary": "VietJetAir · VN-A205 · TLS → NQZ → SGN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4xvc5yjdp2v"}, "A320-13501": {"key": "A320-13501", "msn": "13501", "type": "A321-271NX", "registrations": "VN-A207", "airline": "VietJetAir", "route": "TLS → NQZ → SGN", "site": "TLS", "deliveredAt": "2026-12-18T21:01:31.000Z", "dateSource": "publication", "summary": "VietJetAir · VN-A207 · TLS → NQZ → SGN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4xvbzkmpw2a"}, "A320-13555": {"key": "A320-13555", "msn": "13555", "type": "A321-271NX", "registrations": "VN-A206", "airline": "VietJetAir", "route": "TLS → NQZ → SGN", "site": "TLS", "deliveredAt": "2026-12-18T21:01:26.000Z", "dateSource": "publication", "summary": "VietJetAir · VN-A206 · TLS → NQZ → SGN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4xvbvg5ob2i"}, "A320-13253": {"key": "A320-13253", "msn": "13253", "type": "A321-271NX", "registrations": "VN-A204", "airline": "VietJetAir", "route": "XFW → NQZ → SGN", "site": "XFW", "deliveredAt": "2026-12-18T21:01:23.000Z", "dateSource": "publication", "summary": "VietJetAir · VN-A204 · XFW → NQZ → SGN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4xvbsc2nw2h"}, "A350-830": {"key": "A350-830", "msn": "830", "type": "A350-941", "registrations": "F-OLUI", "airline": "Aircalin - Air Caledonie International", "route": "TLS → CDG", "site": "TLS", "deliveredAt": "2026-12-18T17:01:22.000Z", "dateSource": "publication", "summary": "Aircalin - Air Caledonie International · F-OLUI · TLS → CDG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4xhumlnde2v"}, "A320-13500": {"key": "A320-13500", "msn": "13500", "type": "A321-251NX", "registrations": "B-HQF", "airline": "Cathay Pacific", "route": "XFW → NQZ → HKG", "site": "XFW", "deliveredAt": "2026-12-18T14:01:22.000Z", "dateSource": "publication", "summary": "Cathay Pacific · B-HQF · XFW → NQZ → HKG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4x5sqfs2h25"}, "A350-829": {"key": "A350-829", "msn": "829", "type": "A350-941", "registrations": "JA19XJ", "airline": "Japan Airlines", "route": "TLS → HND", "site": "TLS", "deliveredAt": "2026-12-17T23:01:18.000Z", "dateSource": "publication", "summary": "Japan Airlines · JA19XJ · TLS → HND", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4vljcjhtl2b"}, "A320-13386": {"key": "A320-13386", "msn": "13386", "type": "A321-252NX", "registrations": "B-58214", "airline": "Starlux Airlines", "route": "XFW → DWC → TPE", "site": "XFW", "deliveredAt": "2026-12-17T23:01:17.000Z", "dateSource": "publication", "summary": "Starlux Airlines · B-58214 · XFW → DWC → TPE", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4vljbisti2l"}, "A220-55518": {"key": "A220-55518", "msn": "55518", "type": "A220-300", "registrations": "N356DU", "airline": "Delta Air Lines", "route": "BFM → MSP", "site": "BFM", "deliveredAt": "2026-12-17T23:01:15.000Z", "dateSource": "publication", "summary": "Delta Air Lines · N356DU · BFM → MSP", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4vlj7b4cs2r"}, "A320-13690": {"key": "A320-13690", "msn": "13690", "type": "A320-251N", "registrations": "EI-NSI", "airline": "Aer Lingus", "route": "TLS → DUB", "site": "TLS", "deliveredAt": "2026-12-17T19:01:13.000Z", "dateSource": "publication", "summary": "Aer Lingus · EI-NSI · TLS → DUB", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4v63yszmk2u"}, "A320-13645": {"key": "A320-13645", "msn": "13645", "type": "A320-251N", "registrations": "B-32UK", "airline": "Xiamen Airlines", "route": "TSN → XMN", "site": "TSN", "deliveredAt": "2026-12-17T18:01:18.000Z", "dateSource": "publication", "summary": "Xiamen Airlines · B-32UK · TSN → XMN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4v2qu3hdu2a"}, "A320-13641": {"key": "A320-13641", "msn": "13641", "type": "A321-271NX", "registrations": "HA-LNK", "airline": "Wizz Air", "route": "TLS → BUD", "site": "TLS", "deliveredAt": "2026-12-17T18:01:14.000Z", "dateSource": "publication", "summary": "Wizz Air · HA-LNK · TLS → BUD", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4v2qql6hu2u"}, "A220-55508": {"key": "A220-55508", "msn": "55508", "type": "A220-300", "registrations": "F-HOZK", "airline": "Air France", "route": "YMX → CDG", "site": "YMX", "deliveredAt": "2026-12-16T19:01:18.000Z", "dateSource": "publication", "summary": "Air France · F-HOZK · YMX → CDG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4snn7zccw23"}, "A320-13581": {"key": "A320-13581", "msn": "13581", "type": "A321-251NX", "registrations": "B-32UQ", "airline": "China Eastern Airlines", "route": "TSN → PVG", "site": "TSN", "deliveredAt": "2026-12-15T14:01:09.000Z", "dateSource": "publication", "summary": "China Eastern Airlines · B-32UQ · TSN → PVG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4pmflxlhr2x"}, "A320-13630": {"key": "A320-13630", "msn": "13630", "type": "A320-251N", "registrations": "B-32UJ", "airline": "Spring Airlines", "route": "TSN → PVG", "site": "TSN", "deliveredAt": "2026-12-14T20:01:11.000Z", "dateSource": "publication", "summary": "Spring Airlines · B-32UJ · TSN → PVG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4nq2htsxd2v"}, "A350-812": {"key": "A350-812", "msn": "812", "type": "A350-941", "registrations": "HB-IFD", "airline": "Swiss", "route": "TLS → ZRH", "site": "TLS", "deliveredAt": "2026-12-14T17:01:07.000Z", "dateSource": "publication", "summary": "Swiss · HB-IFD · TLS → ZRH", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4nfyiqrk22l"}, "A320-13257": {"key": "A320-13257", "msn": "13257", "type": "A321-271NX", "registrations": "N702DH", "airline": "Delta Air Lines", "route": "XFW → KEF → IND", "site": "XFW", "deliveredAt": "2026-12-11T11:01:07.000Z", "dateSource": "publication", "summary": "Delta Air Lines · N702DH · XFW → KEF → IND", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4fahyt66r2c"}, "A320-13644": {"key": "A320-13644", "msn": "13644", "type": "A321-251NX", "registrations": "B-32UR", "airline": "China Eastern Airlines", "route": "TSN → PVG", "site": "TSN", "deliveredAt": "2026-12-10T19:01:17.000Z", "dateSource": "publication", "summary": "China Eastern Airlines · B-32UR · TSN → PVG", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4dktoikhw23"}, "A320-13603": {"key": "A320-13603", "msn": "13603", "type": "A320-271N", "registrations": "EC-OYD", "airline": "Iberia", "route": "TLS → MAD", "site": "TLS", "deliveredAt": "2026-12-10T17:01:09.000Z", "dateSource": "publication", "summary": "Iberia · EC-OYD · TLS → MAD", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4de4ujoj525"}, "A320-12979": {"key": "A320-12979", "msn": "12979", "type": "A321-271NY", "registrations": "N54323", "airline": "United Airlines", "route": "XFW → EDI → BGR → TPA", "site": "XFW", "deliveredAt": "2026-12-09T15:01:02.000Z", "dateSource": "publication", "summary": "United Airlines · N54323 · XFW → EDI → BGR → TPA", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n4amx5rs7p2z"}, "A220-55492": {"key": "A220-55492", "msn": "55492", "type": "A220-300", "registrations": "D2-TAP", "airline": "TAAG - Linhas Aereas de Angola Airlines", "route": "YMX → FAO → NBJ", "site": "YMX", "deliveredAt": "2026-12-09T07:01:05.000Z", "dateSource": "publication", "summary": "TAAG - Linhas Aereas de Angola Airlines · D2-TAP · YMX → FAO → NBJ", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n47s4wxoft2k"}, "A320-13420": {"key": "A320-13420", "msn": "13420", "type": "A321-251NX", "registrations": "G-ZXII", "airline": "easyJet", "route": "XFW → LGW", "site": "XFW", "deliveredAt": "2026-12-07T19:01:12.000Z", "dateSource": "publication", "summary": "easyJet · G-ZXII · XFW → LGW", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n43zgrjtxa2f"}, "A220-55485": {"key": "A220-55485", "msn": "55485", "type": "A220-300", "registrations": "C-FHPE", "airline": "Air Canada", "route": "YMX → YRQ", "site": "YMX", "deliveredAt": "2026-12-04T22:01:09.000Z", "dateSource": "publication", "summary": "Air Canada · C-FHPE · YMX → YRQ", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3us3rqlhd2c"}, "A320-13508": {"key": "A320-13508", "msn": "13508", "type": "A321-253NX", "registrations": "N481AN", "airline": "American Airlines", "route": "BFM → DFW", "site": "BFM", "deliveredAt": "2026-12-04T22:01:08.000Z", "dateSource": "publication", "summary": "American Airlines · N481AN · BFM → DFW", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3us3qmd4v24"}, "A320-13492": {"key": "A320-13492", "msn": "13492", "type": "A321-252NX", "registrations": "N74753", "airline": "United Airlines", "route": "XFW → EDI → BGR → TPA", "site": "XFW", "deliveredAt": "2026-12-04T14:01:08.000Z", "dateSource": "publication", "summary": "United Airlines · N74753 · XFW → EDI → BGR → TPA", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3txbgmh7j2j"}, "A220-55479": {"key": "A220-55479", "msn": "55479", "type": "A220-300", "registrations": "C-FHLG", "airline": "Air Canada", "route": "YMX → YRQ", "site": "YMX", "deliveredAt": "2026-12-03T21:01:12.000Z", "dateSource": "publication", "summary": "Air Canada · C-FHLG · YMX → YRQ", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3s6bnliwv2o"}, "A320-13667": {"key": "A320-13667", "msn": "13667", "type": "A320-271N", "registrations": "EC-OYE", "airline": "Iberia", "route": "TLS → MAD", "site": "TLS", "deliveredAt": "2026-12-03T15:01:02.000Z", "dateSource": "publication", "summary": "Iberia · EC-OYE · TLS → MAD", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3rk5n5euh2k"}, "A320-13643": {"key": "A320-13643", "msn": "13643", "type": "A320-251N", "registrations": "B-32U8", "airline": "China Eastern Airlines", "route": "TSN → NGB", "site": "TSN", "deliveredAt": "2026-12-03T12:01:04.000Z", "dateSource": "publication", "summary": "China Eastern Airlines · B-32U8 · TSN → NGB", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3ra3t3snq2z"}, "A320-13631": {"key": "A320-13631", "msn": "13631", "type": "A321-251NX", "registrations": "B-32U6", "airline": "China Eastern Airlines", "route": "TSN → NGB", "site": "TSN", "deliveredAt": "2026-12-02T04:01:00.000Z", "dateSource": "publication", "summary": "China Eastern Airlines · B-32U6 · TSN → NGB", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3nusingdb2b"}, "A320-13513": {"key": "A320-13513", "msn": "13513", "type": "A320-251NCJ", "registrations": "A6-RJP", "airline": "Royal Jet", "route": "XFW → BSL", "site": "XFW", "deliveredAt": "2026-12-01T14:01:02.000Z", "dateSource": "publication", "summary": "Royal Jet · A6-RJP · XFW → BSL", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3mfuitkbn25"}, "A320-13563": {"key": "A320-13563", "msn": "13563", "type": "A320-251N", "registrations": "B-32TM", "airline": "Xiamen Airlines", "route": "TSN → XMN", "site": "TSN", "deliveredAt": "2026-12-01T06:01:05.000Z", "dateSource": "publication", "summary": "Xiamen Airlines · B-32TM · TSN → XMN", "postUrl": "https://bsky.app/profile/did:plc:hunvjqxtdm4w2vhitn6uzhpx/post/3n3ll2bqzus2z"}}}, "Aperçu du relevé");
+refresh();setInterval(refresh, 300000);
+</script></body></html>
