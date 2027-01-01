@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:29:07.971Z",
+  "updatedAt": "2027-01-01T00:47:29.568Z",
   "counter": {
     "baselineBeforeDec": 709,
     "annualTarget": 870,
@@ -643,7 +643,7 @@
   },
   "aircraftHistoryCache": {},
   "quota": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "usedToday": 0,
     "remainingReported": 1120,
     "dailyLimit": 10000,
